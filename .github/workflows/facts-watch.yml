@@ -1,7 +1,8 @@
 name: Facts watch
 
-# Weekly: re-open the official AWS pages behind tests/facts.json and check the quoted text is still there.
-# When something changed, open (or update) one issue labelled "facts-watch"; when everything is back to normal, close it.
+# Weekly: re-open the official AWS pages behind tests/facts.json and check that the quoted text and watch terms are
+# still there. When something changed, open (or update) one issue labelled "facts-watch"; when everything is back to
+# normal, close it.
 on:
   schedule:
     - cron: '0 1 * * 1'   # Mondays 01:00 UTC (10:00 in Japan, 08:00 in Vietnam)
@@ -10,6 +11,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: write   # only for the keepalive step below (re-enable this workflow)
 
 concurrency:
   group: facts-watch
@@ -20,11 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # GitHub disables scheduled workflows after 60 days without repository activity. Enabling the workflow again
+      # through the API (a no-op while it is enabled) restarts that countdown, without pushing commits to main.
+      # If the workflow ever does get disabled, no run starts, so it must be enabled by hand in the Actions tab.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/facts-watch.yml/enable"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check source pages and quotes
+      - name: Check source pages, quotes and watch terms
         id: watch
         run: |
           set +e
@@ -43,5 +54,5 @@ jobs:
             if [ -n "$issue" ]; then gh issue edit "$issue" --body-file body.md
             else gh issue create --title "Facts watch: AWS source pages changed" --label facts-watch --body-file body.md; fi
           elif [ -n "$issue" ]; then
-            gh issue close "$issue" --comment "All source pages and quotes were found again ([run]($RUN_URL))."
+            gh issue close "$issue" --comment "All source pages, quotes and watch terms were found again ([run]($RUN_URL))."
           fi

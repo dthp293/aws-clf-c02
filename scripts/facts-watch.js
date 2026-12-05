@@ -1,11 +1,10 @@
 // Watches the official AWS pages behind tests/facts.json for changes.
-// For every source URL: is the page still reachable? For every fact with a verbatim quote: is the quote still on
-// that page? A missing quote usually means AWS changed the page (a new limit, a renamed service…), so that fact
-// needs a human re-check. Needs network access; not part of `npm test`.
+// For every source URL: is the page still reachable? For every fact with a verbatim quote or `watch` terms: is that
+// text still on one of the fact's source pages? Missing text usually means AWS changed the page (a new limit, a
+// renamed service…), so that fact needs a human re-check. Facts with neither a quote nor watch terms only get the
+// reachability check; the report says how many. Needs network access; not part of `npm test`.
 // Usage: node scripts/facts-watch.js [--report report.md]   (exit code 1 when something needs attention)
 const fs = require('fs'), path = require('path');
-const R = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tests', 'facts.json'), 'utf8'));
-const out = process.argv.includes('--report') ? process.argv[process.argv.indexOf('--report') + 1] : null;
 
 // &amp; last, so "&amp;lt;" stays "&lt;"
 const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -16,8 +15,22 @@ const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt
 const norm = s => decode(s).toLowerCase().replace(/[“”„"]/g, '"').replace(/[‘’`]/g, "'").replace(/[–—−]/g, '-')
   .replace(/[|•·]/g, ' ').replace(/\s+/g, ' ').trim();
 const pageText = html => norm(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
-// A quote may be abridged with "…" or quote a table row with "|": every fragment of 3+ words must be on the page.
-const fragments = q => norm(q).split(/\.\.\.|…| \| /).map(x => x.trim()).filter(x => x.split(' ').length >= 3);
+// A quote may be abridged with "…": every fragment of 3+ words must be on the page. (A table row quoted with "|" is one
+// fragment: norm drops the separators on both sides.)
+const fragments = q => norm(q).split(/\.\.\.|…/).map(x => x.trim()).filter(x => x.split(' ').length >= 3);
+
+// What must be on the page for a fact: its watch terms (exact terms, used when the quote summarizes a list or the
+// fact has no quote), otherwise the fragments of its quote. Empty: the fact only gets the reachability check.
+const needles = f => (f.watch || []).length ? f.watch.map(norm) : f.quote ? fragments(f.quote) : [];
+// texts: the normalized text of each source page of the fact that could be loaded. Returns what is missing ([] = fine).
+// Watch terms may come from different source pages, so each term must be on at least one of them. A quote comes from
+// one page, so one page must have all its fragments (the page that misses the fewest is reported).
+function missingFrom(f, texts) {
+  const need = needles(f);
+  if ((f.watch || []).length) return need.filter(x => !texts.some(t => t.includes(x)));
+  const perPage = texts.map(t => need.filter(x => !t.includes(x)));
+  return perPage.sort((a, b) => a.length - b.length)[0] || need;
+}
 
 async function get(url) {
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -32,41 +45,44 @@ async function get(url) {
   }
 }
 
-(async () => {
+async function main() {
+  const R = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tests', 'facts.json'), 'utf8'));
   const urls = [...new Set([...R.facts.flatMap(f => f.sources || []), ...R.deny.map(d => d.source)])];
   const pages = {};
   for (const u of urls) { pages[u] = await get(u); await new Promise(r => setTimeout(r, 300)); }
   const down = urls.filter(u => !(pages[u].status >= 200 && pages[u].status < 300));
-  // watch: exact terms that must stay on the page (for quotes that summarize a list); otherwise the quote's fragments
-  const quoted = R.facts.filter(f => f.quote || (f.watch || []).length);
+  const checked = R.facts.filter(f => needles(f).length);
   const missing = [];
-  for (const f of quoted) {
-    const u = f.sources[0], p = pages[u];
-    if (!p.text) continue;   // already listed as unreachable
-    const need = (f.watch || []).length ? f.watch.map(norm) : fragments(f.quote);
-    const gone = need.filter(x => !p.text.includes(x));
-    if (gone.length) missing.push({ f, u, gone });
+  for (const f of checked) {
+    const texts = f.sources.map(u => pages[u].text).filter(Boolean);
+    if (!texts.length) continue;   // every source of this fact is already listed as unreachable
+    const gone = missingFrom(f, texts);
+    if (gone.length) missing.push({ f, gone });
   }
-  const lines = [`Checked ${urls.length} source pages and ${quoted.length} verbatim quotes from \`tests/facts.json\`.`, ''];
+  const rest = R.facts.length - checked.length;
+  const lines = [`Loaded ${urls.length} source pages from \`tests/facts.json\`. Page content was checked for ${checked.length} of ${R.facts.length} facts (those with a verbatim quote or watch terms); for the other ${rest} facts, only that their source pages still load.`, ''];
   if (down.length) {
     lines.push(`### Pages that could not be loaded (${down.length})`, '');
     down.forEach(u => lines.push(`- ${u} (${pages[u].status ? 'HTTP ' + pages[u].status : pages[u].error})`));
     lines.push('');
   }
   if (missing.length) {
-    lines.push(`### Quotes no longer found on their page (${missing.length})`, '', 'The page may have changed. Re-check the fact, fix the content if needed, and update the quote in `tests/facts.json`.', '');
-    missing.forEach(({ f, u, gone }) => lines.push(`- **${f.id}** (${f.where}): "${f.quote || f.watch.join(', ')}" — missing: "${gone.slice(0, 3).join('", "').slice(0, 120)}" — ${u}`));
+    lines.push(`### Quotes or watch terms no longer found on their source pages (${missing.length})`, '', 'The page may have changed. Re-check the fact, fix the content if needed, and update the quote or watch terms in `tests/facts.json`.', '');
+    missing.forEach(({ f, gone }) => lines.push(`- **${f.id}** (${f.where}): "${f.quote || f.watch.join(', ')}" — missing: "${gone.slice(0, 3).join('", "').slice(0, 120)}" — ${f.sources.join(' , ')}`));
     lines.push('');
   }
-  if (!down.length && !missing.length) lines.push('Everything was found. No action needed.');
-  const report = lines.join('\n');
-  console.log(report);
-  if (out) fs.writeFileSync(out, report + '\n');
-  process.exit(down.length || missing.length ? 1 : 0);
-})().catch(e => {
-  // Still write a report, so the workflow can open an issue instead of failing without one
-  const report = `The check script failed before finishing: ${e && e.stack || e}`;
-  console.log(report);
-  if (out) fs.writeFileSync(out, report + '\n');
-  process.exit(2);
-});
+  if (!down.length && !missing.length) lines.push('Every page loaded, and every quote and watch term was found. No action needed.');
+  return { report: lines.join('\n'), code: down.length || missing.length ? 1 : 0 };
+}
+
+if (require.main === module) {
+  const out = process.argv.includes('--report') ? process.argv[process.argv.indexOf('--report') + 1] : null;
+  // On a crash, still write a report, so the workflow can open an issue instead of failing without one
+  main().catch(e => ({ report: `The check script failed before finishing: ${e && e.stack || e}`, code: 2 })).then(({ report, code }) => {
+    console.log(report);
+    if (out) fs.writeFileSync(out, report + '\n');
+    process.exit(code);
+  });
+} else {
+  module.exports = { decode, norm, pageText, fragments, needles, missingFrom };
+}
