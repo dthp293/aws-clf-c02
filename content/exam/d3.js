@@ -1,4 +1,4 @@
-/* Kho đề thi thử (held-out) — Domain 3: Cloud Technology and Services (66 câu, id bắt đầu bằng "x").
+/* Kho đề thi thử (held-out) — Domain 3: Cloud Technology and Services (70 câu, id bắt đầu bằng "x").
  * Chỉ dùng cho thi thử (window.CLF.examPool): không có trong bài học, luyện tập hay SRS, nên điểm thi phản ánh năng lực thật.
  * Trong content/tags.js các câu này có bài học = null. Cùng định dạng với content/questions/.
  * Tự viết theo Exam Guide CLF-C02 (đối chiếu 11/2026), KHÔNG sao chép đề chính thức. */
@@ -27,13 +27,13 @@
     en: "A systems administrator wants to stop all development Amazon EC2 instances every evening by using a shell script that runs from a scheduled job on a Linux server. The administrator does not want to write application code in a programming language. Which access method is MOST appropriate?",
     vi: "Quản trị viên muốn dừng toàn bộ EC2 môi trường dev mỗi tối bằng shell script chạy theo lịch trên một máy chủ Linux. Quản trị viên không muốn viết mã ứng dụng bằng ngôn ngữ lập trình. Cách truy cập nào PHÙ HỢP NHẤT?",
     opts: [
-      ["The AWS Command Line Interface (AWS CLI)", "AWS Command Line Interface (AWS CLI)"],
+      ["The AWS Command Line Interface", "AWS Command Line Interface"],
       ["The AWS Management Console", "AWS Management Console"],
       ["The AWS SDK for Java in a compiled program", "AWS SDK for Java trong một chương trình biên dịch"],
       ["The AWS Console Mobile Application", "Ứng dụng AWS Console Mobile"],
     ],
     ans: [0],
-    exp: "Shell script + tự động hóa + không viết code ứng dụng → AWS CLI. SDK dùng khi viết ứng dụng bằng ngôn ngữ lập trình; Console là giao diện thao tác tay.",
+    exp: "Shell script + tự động hóa + không viết code ứng dụng → AWS Command Line Interface (AWS CLI). SDK dùng khi viết ứng dụng bằng ngôn ngữ lập trình; Console là giao diện thao tác tay.",
     why: [
       "Đúng: lệnh AWS CLI có thể đặt trong shell script và chạy tự động theo lịch.",
       "Sai: Console là giao diện web để thao tác thủ công, không dùng trong script chạy tự động.",
@@ -865,21 +865,21 @@
   },
   {
     id: "x3-45", d: 3, lvl: 2,
-    en: "A security policy forbids opening inbound SSH port 22 on any Amazon EC2 instance and forbids sharing SSH keys. Administrators still need interactive shell access to the instances, and every session must be logged. Which AWS service should the company use?",
-    vi: "Chính sách bảo mật cấm mở cổng SSH 22 inbound trên mọi EC2 và cấm chia sẻ SSH key. Quản trị viên vẫn cần truy cập shell tương tác vào instance, và mọi phiên phải được ghi log. Công ty nên dùng dịch vụ nào?",
+    en: "A security policy forbids opening inbound SSH port 22 on any Amazon EC2 instance and forbids sharing SSH keys. Administrators still need interactive shell access to the instances, and every session must be logged. What should the company use?",
+    vi: "Chính sách bảo mật cấm mở cổng SSH 22 inbound trên mọi EC2 và cấm chia sẻ SSH key. Quản trị viên vẫn cần truy cập shell tương tác vào instance, và mọi phiên phải được ghi log. Công ty nên dùng gì?",
     opts: [
       ["AWS Systems Manager Session Manager", "AWS Systems Manager Session Manager"],
-      ["AWS CloudFormation", "AWS CloudFormation"],
-      ["Amazon Inspector", "Amazon Inspector"],
-      ["AWS Elastic Beanstalk", "AWS Elastic Beanstalk"],
+      ["AWS Systems Manager Run Command", "AWS Systems Manager Run Command"],
+      ["Amazon EC2 Instance Connect", "Amazon EC2 Instance Connect"],
+      ["AWS CloudShell", "AWS CloudShell"],
     ],
     ans: [0],
     exp: "Session Manager (một tính năng của AWS Systems Manager) cho phép mở shell tới instance qua Console hoặc CLI mà không cần mở cổng inbound, không cần bastion host hay SSH key; quyền điều khiển bằng IAM và phiên có thể ghi log vào CloudWatch Logs/S3.",
     why: [
       "Đúng: truy cập shell không cần cổng 22 hay SSH key, quản lý bằng IAM, có log phiên.",
-      "Sai: CloudFormation tạo hạ tầng bằng template, không cung cấp shell tương tác.",
-      "Sai: Inspector quét lỗ hổng, không cung cấp truy cập vào instance.",
-      "Sai: Elastic Beanstalk triển khai ứng dụng web, không thay thế truy cập shell an toàn.",
+      "Sai: Run Command chạy lệnh từ xa trên nhiều instance mà không cần SSH, nhưng không mở phiên shell tương tác.",
+      "Sai: EC2 Instance Connect vẫn kết nối qua SSH, nên security group phải cho phép SSH inbound (cổng 22), trái với chính sách.",
+      "Sai: CloudShell là shell trên trình duyệt để chạy lệnh AWS CLI, không phải phiên shell bên trong EC2 instance.",
     ],
   },
   {
@@ -1291,6 +1291,82 @@
       "Sai: Secure Browser chỉ dành cho website/ứng dụng web nội bộ, không cung cấp desktop đầy đủ.",
       "Sai: Connect là dịch vụ contact center (cuộc gọi, chat), không cung cấp máy tính để bàn.",
       "Sai: Lightsail là VPS đơn giản để chạy ứng dụng, không phải dịch vụ desktop cho người dùng cuối.",
+    ],
+  },
+  {
+    id: "x3-67", d: 3, lvl: 2,
+    en: "A food delivery company has a mobile app installed on millions of iOS and Android phones. When a courier picks up an order, the backend must make a short alert appear on that customer's phone, delivered through the push services of Apple and Google. Which AWS service should the backend use to send these alerts?",
+    vi: "Một công ty giao đồ ăn có ứng dụng di động cài trên hàng triệu điện thoại iOS và Android. Khi tài xế lấy đơn, backend phải làm hiện một thông báo ngắn trên điện thoại của đúng khách đó, gửi qua dịch vụ push của Apple và Google. Backend nên dùng dịch vụ AWS nào để gửi các thông báo này?",
+    opts: [
+      ["Amazon SNS", "Amazon SNS"],
+      ["Amazon SQS", "Amazon SQS"],
+      ["Amazon SES", "Amazon SES"],
+      ["AWS IoT Core", "AWS IoT Core"],
+    ],
+    ans: [0],
+    exp: "Amazon SNS không chỉ gửi email và SMS: nó còn gửi push notification thẳng tới ứng dụng trên thiết bị di động, thông qua các dịch vụ push như Apple Push Notification Service (APNs) và Firebase Cloud Messaging (FCM). Thông báo hiện trong ứng dụng dưới dạng message alert, badge hoặc âm thanh. Thấy \"mobile push\", \"push notification tới app\" → SNS.",
+    why: [
+      "Đúng: SNS gửi push notification thẳng tới ứng dụng trên thiết bị di động qua các dịch vụ push như APNs (Apple) và FCM (Google).",
+      "Sai: SQS giữ message trong hàng đợi để một ứng dụng khác poll lấy về; nó không đẩy thông báo tới ứng dụng trên điện thoại.",
+      "Sai: SES gửi và nhận email; khách sẽ nhận thư trong hộp mail chứ không phải thông báo đẩy của ứng dụng.",
+      "Sai: IoT Core kết nối và quản lý thiết bị IoT như cảm biến; nó không gửi thông báo tới ứng dụng di động qua dịch vụ push của Apple và Google.",
+    ],
+  },
+  {
+    id: "x3-68", d: 3, lvl: 2,
+    en: "An online retailer expects customer phone calls and chat messages to triple for six weeks around the holidays. It wants to add several hundred temporary support agents who work from home on their own computers, route each customer to an available agent, and remove the agents after the peak. The retailer wants to pay only for what it uses and does not want to buy telephony hardware. Which AWS service meets these requirements?",
+    vi: "Một nhà bán lẻ online dự kiến số cuộc gọi và tin nhắn chat của khách tăng gấp ba trong sáu tuần quanh mùa lễ. Họ muốn thêm vài trăm nhân viên hỗ trợ tạm thời làm việc tại nhà bằng máy tính cá nhân, chuyển mỗi khách tới một nhân viên đang rảnh, rồi bỏ số nhân viên này sau đợt cao điểm. Nhà bán lẻ chỉ muốn trả tiền cho phần đã dùng và không muốn mua thiết bị tổng đài. Dịch vụ AWS nào đáp ứng các yêu cầu này?",
+    opts: [
+      ["Amazon WorkSpaces", "Amazon WorkSpaces"],
+      ["Amazon Lex", "Amazon Lex"],
+      ["Amazon Connect", "Amazon Connect"],
+      ["Amazon SNS", "Amazon SNS"],
+    ],
+    ans: [2],
+    exp: "Amazon Connect là contact center đa kênh (thoại, chat, SMS, email…) trên cloud. Cuộc gọi được nối tới nhân viên qua internet bằng softphone trên máy tính; có thể thêm vài chục tới hàng chục nghìn nhân viên rồi giảm lại theo nhu cầu; và bạn chỉ trả tiền cho phần đã dùng. Tài liệu AWS hiện gọi dịch vụ này là Amazon Connect Customer; Exam Guide vẫn ghi Amazon Connect.",
+    why: [
+      "Sai: WorkSpaces cấp desktop ảo cho nhân viên, nhưng không nhận cuộc gọi, chat của khách hay phân phối chúng tới nhân viên.",
+      "Sai: Lex dùng để xây chatbot hội thoại; nó không cung cấp tổng đài hay chuyển khách tới nhân viên là người thật.",
+      "Đúng: Connect nhận cuộc gọi và chat, chuyển khách tới nhân viên, tăng giảm số nhân viên theo nhu cầu và chỉ tính tiền phần đã dùng.",
+      "Sai: SNS đẩy thông báo một chiều tới subscriber; nó không xử lý cuộc gọi, chat hai chiều giữa khách và nhân viên.",
+    ],
+  },
+  {
+    id: "x3-69", d: 3, lvl: 2,
+    en: "A team has automated its software releases: each code change is built, tested, and deployed to a staging environment. Company policy now requires the release to stop after staging until a QA lead approves or rejects it, and only approved changes may continue to production. Which AWS service models the stages of a release like this and offers a built-in manual approval step?",
+    vi: "Một nhóm đã tự động hóa việc phát hành phần mềm: mỗi thay đổi code được build, test và triển khai lên môi trường staging. Chính sách công ty nay yêu cầu bản phát hành phải dừng lại sau staging cho tới khi trưởng nhóm QA chấp thuận hoặc từ chối, và chỉ thay đổi được chấp thuận mới đi tiếp lên production. Dịch vụ AWS nào mô hình hóa các giai đoạn của một bản phát hành như vậy và có sẵn bước phê duyệt thủ công (manual approval)?",
+    opts: [
+      ["AWS CodeBuild", "AWS CodeBuild"],
+      ["AWS CloudFormation", "AWS CloudFormation"],
+      ["AWS Step Functions", "AWS Step Functions"],
+      ["AWS CodePipeline", "AWS CodePipeline"],
+    ],
+    ans: [3],
+    exp: "AWS CodePipeline mô hình hóa và tự động hóa các stage của quy trình phát hành phần mềm. Bạn có thể thêm một approval action vào stage, tại điểm muốn pipeline dừng lại để người có quyền IAM phù hợp approve hoặc reject. Approve thì pipeline chạy tiếp; reject (hoặc không ai trả lời trong 7 ngày) thì coi như action thất bại và pipeline không đi tiếp.",
+    why: [
+      "Sai: CodeBuild chỉ biên dịch code và chạy test trong bước build; nó không mô hình hóa cả bản phát hành nhiều stage hay dừng chờ người duyệt.",
+      "Sai: CloudFormation tạo tài nguyên hạ tầng từ template; nó không điều phối các bước build, test và phê duyệt của một bản phát hành.",
+      "Sai: Step Functions điều phối workflow của ứng dụng; dịch vụ dành cho quy trình phát hành phần mềm, có sẵn approval action, là CodePipeline.",
+      "Đúng: CodePipeline mô hình hóa các stage phát hành và có approval action làm pipeline dừng tới khi được approve hoặc reject.",
+    ],
+  },
+  {
+    id: "x3-70", d: 3, lvl: 2,
+    en: "A property management company wants tenants to report repairs by writing to an address in the company's own domain, such as repairs@example.com. Each incoming message must be stored in Amazon S3 and trigger an AWS Lambda function that opens a ticket, and the application must then send a confirmation reply to the tenant. The company does not want to run mail servers. Which AWS service should it use?",
+    vi: "Một công ty quản lý bất động sản muốn người thuê báo sửa chữa bằng cách viết thư tới một địa chỉ thuộc domain của công ty, ví dụ repairs@example.com. Mỗi thư đến phải được lưu vào Amazon S3 và kích hoạt một AWS Lambda function để mở ticket, sau đó ứng dụng phải gửi thư xác nhận lại cho người thuê. Công ty không muốn tự vận hành mail server. Nên dùng dịch vụ AWS nào?",
+    opts: [
+      ["Amazon SNS", "Amazon SNS"],
+      ["Amazon SES", "Amazon SES"],
+      ["Amazon SQS", "Amazon SQS"],
+      ["Amazon EventBridge", "Amazon EventBridge"],
+    ],
+    ans: [1],
+    exp: "Amazon SES không chỉ gửi email: nó gửi và nhận email bằng địa chỉ và domain của chính bạn. Thư nhận được có thể lưu vào Amazon S3 và kích hoạt AWS Lambda, ví dụ để tạo ticket hỗ trợ từ thư đến, và bạn không phải quản lý mail server. SNS cũng gửi được email nhưng chỉ tới địa chỉ đã xác nhận đăng ký topic, dành cho cảnh báo hệ thống nội bộ, và không nhận thư đến.",
+    why: [
+      "Sai: SNS chỉ đẩy thông báo tới subscriber đã xác nhận đăng ký topic; email của SNS dành cho cảnh báo hệ thống và SNS không nhận thư đến.",
+      "Đúng: SES gửi và nhận email bằng domain của bạn; thư nhận được có thể lưu vào S3 và kích hoạt Lambda function.",
+      "Sai: SQS là hàng đợi message giữa các thành phần ứng dụng; nó không có địa chỉ email để nhận thư và cũng không gửi thư trả lời.",
+      "Sai: EventBridge định tuyến sự kiện từ dịch vụ AWS, ứng dụng và SaaS tới target theo rule; nó không nhận hay gửi email.",
     ],
   },
 ]);

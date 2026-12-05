@@ -1,4 +1,4 @@
-/* Small helpers: HTML escaping, study-day dates (roll over at 04:00), shuffle, keyboard hook. */
+/* Small helpers: HTML escaping, study-day dates (roll over at 04:00), shuffle, progress export, keyboard hook. */
 'use strict';
 
 /* ───────── Helpers ───────── */
@@ -19,7 +19,13 @@ function downloadJson(name, text) {
   a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+// Xuất tiến độ ra file (cùng định dạng cho Cài đặt và thanh cảnh báo khi không lưu được)
 let onKey = null;
+// Enter / Space khi đang focus vào nút, liên kết hoặc phần tử có tabindex phải kích hoạt chính phần tử đó (hành vi mặc
+// định của trình duyệt), không được chấm / chuyển thẻ. Các phím khác (A–E, 1–4) vẫn là phím tắt của thẻ.
+// (Đáp án .opt và từ trong Luyện đọc đề .tok tự xử lý Space/Enter: xem session.js; Enter trên đáp án đã chọn = Kiểm tra.)
+const KEY_CONTROLS = 'a[href], button, summary, [role=button]:not(.tok), [tabindex]:not([tabindex="-1"]):not(.opt):not(.tok)';
+const onControl = e => (e.key === 'Enter' || e.key === ' ') && !!(e.target.closest && e.target.closest(KEY_CONTROLS));
 document.addEventListener('keydown', e => {
-  if (onKey && !e.target.matches('input, textarea, select') && !e.metaKey && !e.ctrlKey && !e.altKey) onKey(e);
+  if (onKey && !e.target.matches('input, textarea, select') && !onControl(e) && !e.metaKey && !e.ctrlKey && !e.altKey) onKey(e);
 });

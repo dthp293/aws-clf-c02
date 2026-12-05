@@ -24,8 +24,23 @@ function viewHome() {
       <div class="small">${t('home.domProgress', { seen: s.seen, total: s.total, acc: s.acc === null ? '—' : s.acc + '%' })}</div>
       <div class="row"><a class="btn" href="#/learn/${d.id}">${t('nav.learn')}</a><a class="btn" href="#/practice/${d.id}">${t('nav.practice')}</a></div></div>`;
   }).join('');
+  // Lần đầu dùng (chưa học xong bài đầu tiên và chưa ôn / thi gì): việc chính là "Bắt đầu bài đầu tiên", phần Cách dùng
+  // đưa lên đầu trang. Sau đó: bố cục thường (việc chính là Ôn hôm nay, Cách dùng ở cuối trang).
+  const l0 = COURSE[0];
+  const firstRun = !!l0 && !isDone(l0.id) && !learned && !Object.keys(S.free).length && !(S.exams || []).length && !S.exam;
+  const howto = `<h2>${t('home.howto')}</h2>
+    <div class="card small">
+      <p>${t('home.howto1')}</p>
+      <p>${t('home.howto2')}</p>
+      ${VI ? `<p>${t('home.howtoMode')}</p>` : ''}
+      <p>${t('home.howto3')}</p>
+      <p class="muted">${t('home.howto4')}</p>
+    </div>`;
   $app.innerHTML = `
     <h1>${t('home.title')}</h1>
+    ${firstRun ? `<div class="card row" style="justify-content:space-between">
+      <div>${t('home.firstRun')}<div class="small muted">${t('home.next', { id: esc(l0.id), title: esc(les(l0).title) })}</div></div>
+      <a class="btn primary" href="#/lesson/${esc(l0.id)}">${t('learn.startLesson', { id: esc(l0.id) })}</a></div>${howto}` : backupNudge()}
     <div class="grid">
       <div class="card stat"><b>${due}</b><span class="muted small">${t('home.due')}</span></div>
       <div class="card stat"><b>${nl}</b><span class="muted small">${t('home.new')}</span></div>
@@ -37,12 +52,12 @@ function viewHome() {
     </div>
     <div class="card row" style="justify-content:space-between">
       <div>${due + nl ? t('home.todayN', { n: due + nl }) : t('home.todayDone')}</div>
-      <a class="btn primary" href="#/review">${due + nl ? t('home.startReview') : t('home.viewSchedule')}</a>
+      <a class="btn ${firstRun ? '' : 'primary'}" href="#/review">${due + nl ? t('home.startReview') : t('home.viewSchedule')}</a>
     </div>
     ${pace ? `<div class="card row" style="justify-content:space-between"><div class="small">${t('home.pace', pace)}${pace.over ? ' ' + t('home.paceOver') : ''}</div>
       <button class="btn" id="pace">${t('home.paceApply', { n: pace.n })}</button></div>` : ''}
     ${(() => {
-      const nl = nextLesson(); if (!COURSE.length) return '';
+      const nl = nextLesson(); if (!COURSE.length || firstRun) return '';
       const dn = COURSE.filter(l => isDone(l.id)).length;
       return `<div class="card row" style="justify-content:space-between">
         <div>${t('home.course', { done: dn, total: COURSE.length })}${nl ? `<div class="small muted">${t('home.next', { id: esc(nl.id), title: esc(les(nl).title) })}</div>` : ''}</div>
@@ -56,14 +71,8 @@ function viewHome() {
     })()}
     <h2>${t('home.byDomain')}</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${domains}</div>
-    <h2>${t('home.howto')}</h2>
-    <div class="card small">
-      <p>${t('home.howto1')}</p>
-      <p>${t('home.howto2')}</p>
-      ${VI ? `<p>${t('home.howtoMode')}</p>` : ''}
-      <p>${t('home.howto3')}</p>
-      <p class="muted">${t('home.howto4')}</p>
-    </div>`;
+    ${firstRun ? '' : howto}`;
+  bindBackupNudge(viewHome);
   const pb = document.getElementById('pace');
   if (pb) pb.onclick = () => { S.settings.newPerDay = pace.n; save(); viewHome(); };
 }

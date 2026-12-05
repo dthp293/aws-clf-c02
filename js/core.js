@@ -30,7 +30,9 @@ const DEFAULTS = {
   cards: {},          // id → trạng thái SRS (lịch chính: Ôn hôm nay, Luyện tập, quiz bài học)
   free: {},           // id → trạng thái SRS của "Luyện tập tự do" (lịch riêng, tách hẳn khỏi cards)
   stats: {},          // questionId → { a: số lần trả lời, c: số lần đúng }
-  settings: { ui: 'vi', lang: 'en-first', newPerDay: 15, kw: true, examDate: '', esl: false },
+  // lastExport / backupSnooze: thời điểm xuất dữ liệu gần nhất / bấm "Để sau" ở lời nhắc sao lưu (0 = chưa). Nằm trong
+  // settings để một bản app cũ còn trong cache (giữ nguyên các khóa lạ của settings) không làm mất.
+  settings: { ui: 'vi', lang: 'en-first', newPerDay: 15, kw: true, examDate: '', esl: false, lastExport: 0, backupSnooze: 0 },
   newLog: { date: '', count: 0 },
   activity: {},       // 'YYYY-MM-DD' → số lượt ôn
   done: {},           // lessonId → thời điểm đánh dấu đã học
@@ -48,11 +50,19 @@ const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
 const LANGS = ['bi', 'en-first', 'en-only'];   // chế độ song ngữ (chỉ bản tiếng Việt)
 const UI_LANGS = ['vi', 'en', 'ja'];           // ngôn ngữ giao diện + nội dung giải thích
+// Lần đầu mở (chưa có dữ liệu lưu): chọn ngôn ngữ giao diện theo danh sách ngôn ngữ của trình duyệt, không khớp thì 'vi'.
+// (index.html có một bản rút gọn của luật này để ẩn thanh điều hướng trong lúc nạp en/ja.)
+function firstLang(list) {
+  for (const l of Array.isArray(list) ? list : []) { const b = String(l).toLowerCase().split('-')[0]; if (UI_LANGS.includes(b)) return b; }
+  return 'vi';
+}
 /* Chuẩn hóa dữ liệu (từ localStorage hoặc file nhập): mỗi khóa đúng kiểu, số là Number, sai thì về mặc định */
 function normalize(s) {
   if (!isObj(s)) s = {};
   const out = clone(DEFAULTS);
-  const objMap = (v, f) => { const o = {}; if (isObj(v)) Object.keys(v).forEach(k => { const x = f(v[k]); if (x !== undefined) o[k] = x; }); return o; };
+  // Bỏ qua __proto__ / constructor / prototype: một file nhập cố ý có các khóa này không được đổi prototype của dữ liệu
+  const UNSAFE = new Set(['__proto__', 'constructor', 'prototype']);
+  const objMap = (v, f) => { const o = {}; if (isObj(v)) Object.keys(v).forEach(k => { if (UNSAFE.has(k)) return; const x = f(v[k]); if (x !== undefined) o[k] = x; }); return o; };
   const ac = v => {
     if (!isObj(v)) return undefined;
     const o = { a: num(v.a), c: num(v.c) };
@@ -88,6 +98,7 @@ function normalize(s) {
     newPerDay: Number.isFinite(npd) ? Math.max(0, Math.min(100, npd)) : out.settings.newPerDay,
     kw: st.kw === undefined ? out.settings.kw : !!st.kw,
     esl: !!st.esl,
+    lastExport: Math.max(0, num(st.lastExport)), backupSnooze: Math.max(0, num(st.backupSnooze)),
     examDate: typeof st.examDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(st.examDate) ? st.examDate : ''
   };
   if (isObj(s.newLog) && typeof s.newLog.date === 'string') out.newLog = { date: s.newLog.date, count: num(s.newLog.count) };
@@ -114,7 +125,7 @@ function normalize(s) {
   }
   // Dữ liệu do bản app MỚI HƠN ghi (v lớn hơn): giữ các khóa bản này chưa biết, để một bản cũ còn trong cache không
   // xóa mất chúng. Dữ liệu khác (kể cả file nhập) chỉ giữ các khóa đã biết.
-  if (num(s.v) > STATE_V) Object.keys(s).forEach(k => { if (!(k in out) && !['__proto__', 'constructor', 'prototype'].includes(k)) out[k] = s[k]; });
+  if (num(s.v) > STATE_V) Object.keys(s).forEach(k => { if (!(k in out) && !UNSAFE.has(k)) out[k] = s[k]; });
   out.v = Math.max(STATE_V, num(s.v));
   return out;
 }
@@ -135,18 +146,36 @@ let logSig = '';
 const sigOf = l => l.length + ':' + JSON.stringify(l[l.length - 1] || null);
 let S = load();
 function load() {
-  let s = null;
-  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* ignore */ }
+  let s = null, raw = null;
+  try { raw = localStorage.getItem(KEY); s = JSON.parse(raw); } catch (e) { /* ignore */ }
   // nhật ký lưu riêng: vẫn giữ kể cả khi dữ liệu tiến độ chính bị mất / hỏng (để không bị ghi đè)
   try { const l = JSON.parse(localStorage.getItem(LOG_KEY)); if (Array.isArray(l)) s = { ...(isObj(s) ? s : {}), log: l }; } catch (e) { /* ignore */ }
   const out = normalize(s);
+  // Chưa từng lưu gì → ngôn ngữ theo trình duyệt; đã có dữ liệu lưu thì lựa chọn đã lưu luôn được giữ
+  if (raw === null && typeof navigator !== 'undefined') out.settings.ui = firstLang(navigator.languages || [navigator.language]);
   logSig = sigOf(out.log);
   return out;
 }
 function save() {
   const { log, ...rest } = S;
-  try { localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) { /* ignore */ }
+  try { localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) { saveFailed(); }
   const sig = sigOf(log || []);
-  if (sig !== logSig) { try { localStorage.setItem(LOG_KEY, JSON.stringify(log || [])); logSig = sig; } catch (e) { /* ignore */ } }
+  if (sig !== logSig) { try { localStorage.setItem(LOG_KEY, JSON.stringify(log || [])); logSig = sig; } catch (e) { saveFailed(); } }
   try { updateBadge(); } catch (e) { /* ignore */ }
+}
+/* Không ghi được vào localStorage (hết dung lượng, trình duyệt chặn lưu trữ): tiến độ chỉ còn trong bộ nhớ của tab này.
+   Hiện MỘT lần (mỗi lần mở trang) thanh cảnh báo có nút xuất file, để người học kịp lưu tiến độ trước khi đóng tab. */
+let saveWarned = false;
+function saveFailed() {
+  if (saveWarned) return;
+  saveWarned = true;
+  try {
+    const bar = document.createElement('div'), text = document.createElement('span'), exp = document.createElement('button'), close = document.createElement('button');
+    bar.id = 'savewarn'; bar.setAttribute('role', 'alert');
+    text.textContent = t('save.failed');
+    exp.textContent = t('save.export'); exp.onclick = () => exportProgress();
+    close.textContent = '✕'; close.className = 'x'; close.setAttribute('aria-label', t('save.dismiss')); close.onclick = () => bar.remove();
+    [text, exp, close].forEach(c => bar.appendChild(c));
+    document.body.appendChild(bar);
+  } catch (e) { /* ignore */ }
 }

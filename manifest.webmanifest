@@ -1,8 +1,7 @@
 {
-  "name": "CLF-C02 Study — Ôn thi AWS Cloud Practitioner",
+  "name": "CLF-C02 Study",
   "short_name": "CLF-C02",
-  "description": "Ôn thi AWS Certified Cloud Practitioner (CLF-C02): bài học, SRS, thi thử. Dùng được offline.",
-  "lang": "vi",
+  "description": "AWS Certified Cloud Practitioner (CLF-C02) exam prep: lessons, spaced repetition, mock exams. Works offline. Tiếng Việt / English / 日本語.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

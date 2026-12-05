@@ -191,13 +191,13 @@ Object.assign(L.services,{
 "Amazon Quick":{desc:"BI: dashboards and data visualization. Renamed AWS Quick on November 9, 2026 (earlier QuickSight); the Exam Guide still says Amazon Quick.",confuse:""},
 "Amazon EventBridge":{desc:"Serverless event bus: routes events by rules and runs jobs on a schedule.",confuse:"SNS, SQS"},
 "AWS Step Functions":{desc:"Orchestrates multi-step workflows.",confuse:"EventBridge"},
-"Amazon Connect":{desc:"Contact center in the cloud.",confuse:""},
+"Amazon Connect":{desc:"Contact center in the cloud. AWS documentation now calls this product Amazon Connect Customer (Amazon Connect is now the name of a family of agentic AI solutions); the Exam Guide still says Amazon Connect.",confuse:""},
 "Amazon SES":{desc:"Sends marketing and transactional email.",confuse:"SNS"},
 "AWS CodeBuild / CodePipeline":{desc:"CodeBuild: build and test. CodePipeline: orchestrates CI/CD.",confuse:""},
 "AWS X-Ray":{desc:"Traces requests to debug distributed applications.",confuse:"CloudWatch, CloudTrail"},
 "Amazon WorkSpaces":{desc:"Virtual desktops (DaaS).",confuse:"WorkSpaces Applications (AppStream 2.0)"},
 "Amazon WorkSpaces Applications (AppStream 2.0)":{desc:"Streams desktop applications to a browser. Renamed from AppStream 2.0 in November 2025.",confuse:"WorkSpaces"},
-"Amazon WorkSpaces Secure Browser":{desc:"A secure browser for accessing internal websites and SaaS.",confuse:"WorkSpaces"},
+"Amazon WorkSpaces Secure Browser":{desc:"A secure browser for accessing internal websites and SaaS. Closed to new customers since October 29, 2026 (existing customers keep using it); the Exam Guide still lists it.",confuse:"WorkSpaces"},
 "AWS Amplify":{desc:"Build and host full-stack web/mobile apps.",confuse:"Elastic Beanstalk"},
 "AWS IoT Core":{desc:"Connects and manages IoT devices.",confuse:""},
 "Amazon API Gateway":{desc:"Create, publish, and secure APIs.",confuse:"ELB"},
@@ -217,7 +217,10 @@ Object.assign(L.services,{
 "AWS Prescriptive Guidance":{desc:"Proven strategies, guides, and patterns.",confuse:""},
 "AWS Professional Services":{desc:"AWS's own team of experts that helps with large projects.",confuse:"APN"},
 "AWS Partner Network (APN)":{desc:"The partner network: system integrators and ISVs.",confuse:"Professional Services"},
-"AWS Trust & Safety":{desc:"Receives reports of abuse of AWS resources.",confuse:""}
+"AWS Trust & Safety":{desc:"Receives reports of abuse of AWS resources.",confuse:""},
+"Amazon Lightsail":{desc:"Simple VPS for small websites: a bundle of a virtual server, SSD storage, and the other pieces you need for a low, predictable monthly price.",confuse:"EC2 (more flexible, billed per component)"},
+"Amazon S3 Glacier":{desc:"S3 storage classes for low-cost, long-term data that is rarely accessed: Glacier Instant Retrieval (milliseconds), Flexible Retrieval (minutes to 12 hours), Deep Archive (lowest cost, retrieval within 12–48 hours).",confuse:"S3 Standard-IA (infrequent access, but not archival)"},
+"AWS Auto Scaling":{desc:"Configures scaling in one place (scaling plans) for several resource types: EC2 Auto Scaling groups, Spot Fleets, Amazon ECS, DynamoDB, and Aurora replicas.",confuse:"Amazon EC2 Auto Scaling (scales EC2 only)"}
 });
 L.lessons[1]=[
 {t:"About the CLF-C02 exam (per the Exam Guide)",h:`
@@ -413,9 +416,9 @@ L.lessons[3]=[
 <tr><td>Data warehouse</td><td>Amazon Redshift</td></tr></table>`},
 {t:"Other service categories (Task 3.8)",h:`
 <ul><li><b>Application integration</b>: EventBridge (event bus, schedules), SNS (pub/sub notifications), SQS (queues), Step Functions (workflows).</li>
-<li><b>Business applications</b>: Amazon Connect (contact center), Amazon SES (sending email).</li>
+<li><b>Business applications</b>: Amazon Connect (contact center; AWS documentation now calls it Amazon Connect Customer), Amazon SES (sending email).</li>
 <li><b>Developer tools</b>: CodeBuild (build/test), CodePipeline (CI/CD), X-Ray (tracing), AWS CLI.</li>
-<li><b>End-user computing</b>: WorkSpaces (virtual desktops), WorkSpaces Applications, formerly AppStream 2.0 (application streaming), WorkSpaces Secure Browser (secure browser).</li>
+<li><b>End-user computing</b>: WorkSpaces (virtual desktops), WorkSpaces Applications, formerly AppStream 2.0 (application streaming), WorkSpaces Secure Browser (secure browser; closed to new customers since October 29, 2026).</li>
 <li><b>Frontend web & mobile</b>: AWS Amplify. <b>IoT</b>: AWS IoT Core.</li>
 <li><b>Customer enablement</b>: AWS Support.</li></ul>`},
 {t:"More on networking (Task 3.5)",h:`
@@ -427,7 +430,7 @@ L.lessons[3]=[
 <tr><td>AWS PrivateLink</td><td>Private access to services, without going over the internet</td></tr>
 <tr><td>Site-to-Site VPN / Client VPN</td><td>Connect a whole network / individual users</td></tr></table>`},
 {t:"Management & governance",h:`
-<table><tr><th>Service</th><th>What it does</th></tr>
+<table><tr><th>Service</th><th>What it does</th></tr><tr><td>Tag Editor / AWS Resource Groups</td><td>Tag resources in bulk; group resources by tag</td></tr>
 <tr><td>AWS Control Tower</td><td>Multi-account landing zone built on best practices</td></tr>
 <tr><td>AWS Organizations</td><td>Manages multiple accounts, SCPs, consolidated billing</td></tr>
 <tr><td>AWS Service Catalog</td><td>A catalog of approved internal IT products</td></tr>

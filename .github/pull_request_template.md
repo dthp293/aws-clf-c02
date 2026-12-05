@@ -34,7 +34,7 @@
 - [ ] `npm run check` passes (ESLint + tests; CI runs the same)
 - [ ] Opened the site locally and checked the changed screens
 - [ ] Translations updated for changed question/lesson ids (en, ja), or not needed
-- [ ] `sw.js`: new files added to `FILES` and `VERSION` bumped, or not needed
+- [ ] `sw.js`: `VERSION` bumped if any file in `FILES` changed (and new files added to `FILES`), or not needed
 
 ## Notes
 

@@ -9,6 +9,60 @@ const gradeBtns = (id, set, ...b) => { const base = b.length ? b[0] : deck()[id]
   return `<div class="grades ${set.length === 3 ? 'g3' : ''}">${set.map(g =>
     `<button class="btn ${GL[g][1]}" data-g="${g}">${t(GL[g][0])}<small>${fmtIvl(nextCard(base, g, Date.now(), id))}</small></button>`).join('')}</div>`; };
 
+/* ───────── Bàn phím, trình đọc màn hình: lựa chọn đáp án, focus, thông báo ─────────
+   Mỗi lựa chọn là một radio (câu một đáp án) hoặc checkbox (câu nhiều đáp án): tới bằng Tab, chọn bằng Space/Enter,
+   bên cạnh phím tắt A–F. Trang vẽ lại bằng innerHTML sau mỗi lần chọn nên phải đặt lại focus (keepFocus). */
+const optsAttrs = multi => `role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="qtext"`;
+const optAttrs = (multi, on, locked) => `role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on ? 'true' : 'false'}" ${locked ? 'aria-disabled="true"' : 'tabindex="0"'}`;
+const optSel = oi => `.opt[data-i="${oi}"][tabindex]`;
+// Bộ chọn để tìm lại phần tử đang focus sau khi vẽ lại (lựa chọn, nút data-a / data-g, ô số câu của đề thi, từ của bài luyện đọc)
+function focusKey(el) {
+  const d = el.dataset || {};
+  if (d.i !== undefined) return optSel(d.i);
+  const k = ['a', 'g', 'j', 'w'].find(x => d[x] !== undefined);
+  return k ? `[data-${k}="${d[k]}"]:not([disabled])` : null;
+}
+// Vẽ lại mà không làm mất focus: về đúng phần tử cũ; nếu nó không còn (ví dụ nút Kiểm tra sau khi chấm) thì tới kết quả /
+// đề bài mới, để người dùng bàn phím không bị đưa về đầu trang. pref: lựa chọn vừa được chọn bằng phím tắt.
+// Chỉ làm khi focus đang nằm trong #app (người dùng chuột / phím tắt không focus gì thì không đổi gì).
+function keepFocus(draw, pref) {
+  const a = document.activeElement;
+  const inApp = !!a && a !== $app && typeof $app.contains === 'function' && $app.contains(a);
+  const sel = !inApp ? null : pref && a.dataset && a.dataset.i !== undefined ? pref : focusKey(a);
+  draw();
+  if (!inApp) return;
+  const el = (sel && $app.querySelector(sel)) || $app.querySelector('.result, .back') || $app.querySelector('.qtext, .front');
+  if (!el || typeof el.focus !== 'function') return;
+  if (!el.hasAttribute('tabindex') && !/^(BUTTON|A|INPUT)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
+// Đổi trang / hết phiên: focus tới tiêu đề h1 của trang (không có thì tới vùng nội dung), không cuộn trang
+function focusPage() {
+  const h = $app.querySelector('h1') || $app;
+  if (!h || typeof h.focus !== 'function') return;
+  h.setAttribute('tabindex', '-1');
+  h.focus({ preventScroll: true });
+}
+// Thông báo cho trình đọc màn hình (vùng aria-live cố định trong index.html; #app bị vẽ lại nên không dùng được)
+function announce(html) {
+  const l = document.getElementById('live');
+  if (l) l.textContent = String(html).replace(/<[^>]+>/g, '').trim();
+}
+// Space trên lựa chọn / từ đang focus = bấm vào nó. Enter cũng vậy, trừ khi lựa chọn đã được chọn: lúc đó Enter giữ
+// việc sẵn có của trang (Kiểm tra). Bắt ở pha capture để phím tắt chung (onKey) không chạy thêm lần nữa.
+// Bài luyện đọc: các từ của đề chung một điểm dừng Tab, đi giữa các từ bằng ← / →.
+document.addEventListener('keydown', e => {
+  const o = e.target && e.target.closest && e.target.closest('.opt[tabindex], .tok');
+  if (!o || e.metaKey || e.ctrlKey || e.altKey) return;
+  const step = o.dataset.w === undefined ? 0 : e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (step) {
+    const all = [...$app.querySelectorAll('.tok')], to = all[all.indexOf(o) + step];
+    if (to) { o.setAttribute('tabindex', '-1'); to.setAttribute('tabindex', '0'); to.focus(); }
+  } else if (!(e.key === ' ' || (e.key === 'Enter' && o.getAttribute('aria-checked') !== 'true'))) return;
+  else o.click();
+  e.preventDefault(); e.stopPropagation();
+}, true);
+
 /* ───────── Session ───────── */
 function runSession(items, title, opt = {}) {
   const st = { queue: items.filter(Boolean), i: 0, right: 0, wrong: 0, again: {}, retry: [], shown: 0 };
@@ -45,10 +99,18 @@ function runSession(items, title, opt = {}) {
       <h1>${t('session.done', { title: esc(title) })}</h1>
       <p>${ans ? t('session.summaryQ', { n: st.shown, right: st.right, wrong: st.wrong }) : t('session.summary', { n: st.shown })}</p>
       <p class="muted small">${t('session.note')}${opt.free ? ' ' + t('session.freeNote') : ''}</p>
-      <div class="row" style="justify-content:center"><a class="btn primary" href="#/">${t('btn.home')}</a>${opt.free
+      <div class="row" style="justify-content:center">${lessonLinks(opt.lesson)}<a class="btn ${opt.lesson ? '' : 'primary'}" href="#/">${t('btn.home')}</a>${opt.free
         ? `<a class="btn" href="#/review/free">${t('session.freeMore')}</a>`
         : `<a class="btn" href="#/practice">${t('btn.morePractice')}</a><a class="btn" href="#/review/free">${t('review.freePractice')}</a>`}</div></div>`;
+    focusPage();
   }
+}
+
+// Hết phiên luyện câu hỏi của một bài học (opt.lesson): lối về bài đó và sang bài kế tiếp
+function lessonLinks(id) {
+  const i = id ? COURSE.findIndex(l => l.id === id) : -1; if (i < 0) return '';
+  const nx = COURSE[i + 1];
+  return `${nx ? `<a class="btn primary" href="#/lesson/${esc(nx.id)}">${t('session.nextLesson', { id: esc(nx.id) })}</a>` : ''}<a class="btn ${nx ? '' : 'primary'}" href="#/lesson/${esc(id)}">${t('session.backLesson', { id: esc(id) })}</a>`;
 }
 
 function renderQuestion(it, header, done) {
@@ -57,9 +119,11 @@ function renderQuestion(it, header, done) {
   const lang = qLang(), prev = deck()[it.id], isNew = !prev;
   let showVi = lang === 'bi', answered = false, ok = false;
   const sel = new Set();
+  announce('');
   draw();
 
-  function draw() {
+  function draw(pref) { keepFocus(paint, pref); }
+  function paint() {
     const viOk = VI && (lang !== 'en-only' || answered);
     const vi = showVi && viOk;
     const opts = order.map((oi, k) => {
@@ -67,7 +131,8 @@ function renderQuestion(it, header, done) {
       let cls = 'opt' + (sel.has(oi) ? ' sel' : '');
       if (answered) cls += right ? ' right' : sel.has(oi) ? ' wrong' : '';
       const mark = answered ? (right ? '✓' : sel.has(oi) ? '✗' : '') : String.fromCharCode(65 + k);
-      return `<li class="${cls}" data-i="${oi}"><span class="mark">${mark}</span><div>${hl(qOpt(q, oi))}
+      const sr = answered && (right || sel.has(oi)) ? `<span class="sr-only"> (${t(right ? 'q.srRight' : 'q.srWrong')})</span>` : '';
+      return `<li class="${cls}" data-i="${oi}" ${optAttrs(multi, sel.has(oi), answered)}><span class="mark" aria-hidden="true">${mark}</span><div>${hl(qOpt(q, oi))}${sr}
         ${vi ? `<div class="vi">${esc(o[1])}</div>` : ''}${answered ? `<div class="why">${esc(qWhy(q, oi))}</div>` : ''}</div></li>`;
     }).join('');
     const viBtn = (lang !== 'bi' && viOk) ? `<button class="btn" data-a="vi">${t(showVi ? 'q.hideVi' : 'q.showVi')}</button>` : '';
@@ -85,14 +150,14 @@ function renderQuestion(it, header, done) {
     $app.innerHTML = `${header}<div class="card ${multi ? 'multi' : ''} ${answered ? 'done' : ''}">
       <div class="qmeta"><span>${t('common.domain', { d: q.d })} · ${esc(domName(q.d))}${q.t ? ` · ${t('common.task', { t: q.t })}` : ''}</span>
         <span>${q.lvl === 2 ? `<span class="tag">${t('tag.hard')}</span> ` : ''}${isNew ? `<span class="tag">${t('tag.new')}</span> ` : ''}${multi ? `<span class="tag">${t('tag.choose', { n: need })}</span>` : ''}</span></div>
-      <div class="qtext">${hl(qStem(q))}</div>${vi ? `<div class="vi">${esc(q.vi)}</div>` : ''}
-      <ul class="opts">${opts}</ul>${bottom}</div>`;
+      <div class="qtext" id="qtext">${hl(qStem(q))}</div>${vi ? `<div class="vi">${esc(q.vi)}</div>` : ''}
+      <ul class="opts" ${optsAttrs(multi)}>${opts}</ul>${bottom}</div>`;
   }
   function toggle(oi) {
     if (answered) return;
     if (multi) { if (sel.has(oi)) sel.delete(oi); else if (sel.size < need) sel.add(oi); }
     else { sel.clear(); sel.add(oi); }
-    draw();
+    draw(optSel(oi));
   }
   function check() {
     if (answered || sel.size !== need) return;
@@ -102,6 +167,7 @@ function renderQuestion(it, header, done) {
     // Đúng thì xếp lịch "Tốt" ngay (rời trang lúc này vẫn được tính); bấm Khó/Dễ sẽ chấm lại từ trạng thái trước
     grade(it.id, ok ? 3 : 1);
     draw();
+    announce(t(ok ? 'q.correct' : 'q.wrong'));
   }
   $app.onclick = e => {
     if (e.target.closest('.kw')) return;
@@ -129,7 +195,8 @@ function renderFlash(it, header, done) {
   const r = it.ref, isV = it.type === 'v', isNew = !deck()[it.id];
   const example = isV && !qTranslated() ? ITEMS.find(i => i.type === 'q' && i.ref.en.toLowerCase().includes(r.term.toLowerCase()))?.ref : null;
   draw();
-  function draw() {
+  function draw() { keepFocus(paint); }
+  function paint() {
     const back = isV
       ? `<div><b>${esc(gMeaning(r))}</b></div>${gHint(r) ? `<div class="muted">💡 ${esc(gHint(r))}</div>` : ''}
          ${example ? `<div class="small muted" style="margin-top:12px;text-align:left">${t('flash.example')} <i>${hl(example.en)}</i></div>` : ''}`

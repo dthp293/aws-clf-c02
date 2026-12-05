@@ -11,10 +11,44 @@ function route() {
   try {
     const [path, arg] = location.hash.replace(/^#\/?/, '').split('/');
     const p = own(ROUTES, path) ? path : '';
-    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === p));
-    ROUTES[p](arg);
-    window.scrollTo(0, 0);
+    document.querySelectorAll('#nav a').forEach(a => navMark(a, a.dataset.r === (p === 'lesson' ? 'learn' : p)));
+    // Trang trả về một phần tử (ví dụ module của #/learn/<d>) → cuộn tới đó; còn lại về đầu trang
+    const target = ROUTES[p](arg);
+    pageChrome(p);
+    if (target && typeof target.scrollIntoView === 'function') {
+      // chừa chỗ cho thanh tiêu đề dính ở trên (cao bao nhiêu tùy màn hình): xem scroll-margin-top trong style.css
+      const top = document.querySelector && document.querySelector('.top'), de = document.documentElement;
+      if (top && top.offsetHeight && de && de.style && de.style.setProperty) de.style.setProperty('--top-h', top.offsetHeight + 'px');
+      target.scrollIntoView();
+    } else window.scrollTo(0, 0);
   } catch (err) { showRecovery(err); }
+}
+// Liên kết của trang đang mở trên thanh điều hướng: tô nổi + aria-current; trên màn hình hẹp (thanh cuộn ngang) cuộn nó vào tầm nhìn
+function navMark(a, on) {
+  a.classList.toggle('on', on);
+  if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  const nav = on && a.parentNode;
+  if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+}
+// Sau khi vẽ một trang: tiêu đề tab "<trang> · CLF-C02 Study" và focus tới h1 của trang (trình đọc màn hình đọc trang mới).
+// Lần vẽ đầu tiên sau khi tải thì giữ nguyên focus của trình duyệt.
+const PAGE_NAV = { '': 'nav.home', review: 'nav.review', practice: 'nav.practice', exam: 'nav.exam', learn: 'nav.learn', lesson: 'nav.learn', glossary: 'nav.glossary', settings: 'nav.settings' };
+let pageShown = false;
+function pageChrome(p) {
+  const h = p === 'lesson' && $app.querySelector('h1');
+  document.title = ((h && h.textContent || '').trim() || t(PAGE_NAV[p])) + ' · CLF-C02 Study';
+  if (pageShown) focusPage();
+  pageShown = true;
+}
+// Bản sao dữ liệu thô trong localStorage, gồm cả nhật ký ôn (lưu riêng ở LOG_KEY). Tiến độ còn đọc được thì ghép nhật ký
+// vào khóa log (đúng định dạng file xuất ở Cài đặt, nhập lại được); hỏng thì giữ nguyên văn trong khóa raw.
+function rawBackup() {
+  let raw = '', log = null, data = null;
+  try { raw = localStorage.getItem(KEY) || ''; } catch (e) { /* ignore */ }
+  try { const l = JSON.parse(localStorage.getItem(LOG_KEY)); if (Array.isArray(l)) log = l; } catch (e) { /* ignore */ }
+  try { data = JSON.parse(raw); } catch (e) { /* ignore */ }
+  if (isObj(data)) return JSON.stringify(log ? { ...data, log } : data);
+  return log ? JSON.stringify({ raw, log }) : raw;
 }
 /* Màn hình khôi phục khi dữ liệu hỏng làm app lỗi: cho xuất bản sao dữ liệu thô rồi xóa */
 function showRecovery(err) {
@@ -27,12 +61,11 @@ function showRecovery(err) {
       <button class="btn" id="rcExp">${t('rec.export')}</button>
       <button class="btn" id="rcReset" style="color:var(--bad)">${t('rec.reset')}</button></div></div>`;
   document.getElementById('rcExp').onclick = () => {
-    let raw = ''; try { raw = localStorage.getItem(KEY) || ''; } catch (e) { /* ignore */ }
-    downloadJson(`clf-c02-backup-${today()}.json`, raw);
+    downloadJson(`clf-c02-backup-${today()}.json`, rawBackup());
   };
   document.getElementById('rcReset').onclick = () => {
     if (!confirm(t('rec.confirm'))) return;
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(LOG_KEY); } catch (e) { /* ignore */ }
     S = clone(DEFAULTS); S.settings.ui = UI; save(); location.hash = '#/'; route();
   };
 }

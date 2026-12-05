@@ -1,10 +1,12 @@
 /* Service worker: cho phép dùng offline.
- * - Khi cài: tải sẵn toàn bộ file vào cache.
- * - Khi dùng: trả file từ cache ngay (nhanh, chạy offline), đồng thời tải bản mới
- *   ở nền để lần mở sau có nội dung cập nhật (stale-while-revalidate).
- * Thêm file mới vào website → thêm vào FILES và tăng VERSION.
+ * - Khi cài: tải sẵn toàn bộ file của app vào cache của phiên bản này (addAll: được tất cả hoặc không gì cả).
+ * - Khi dùng: file của app CHỈ lấy từ cache của phiên bản đó, không cập nhật ngầm từng file. Các file js/ dùng chung một
+ *   phạm vi toàn cục, nên nếu mạng chập chờn làm cache lẫn file mới với file cũ thì app có thể hỏng. Bản mới chỉ đến
+ *   qua VERSION mới: cài xong → thanh "Có nội dung mới" → skipWaiting (js/pwa.js).
+ * - File dịch i18n/en, i18n/ja: ưu tiên mạng (xem networkFirst bên dưới).
+ * Sửa bất kỳ file nào trong FILES, hoặc thêm file mới vào website (thêm vào FILES) → tăng VERSION.
  */
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = 'clf-c02-' + VERSION;
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
@@ -78,11 +80,12 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (LANG_FILE.test(new URL(req.url).pathname)) { e.respondWith(caches.open(CACHE).then(cache => networkFirst(e, cache))); return; }
+  // File của app: chỉ lấy từ cache của phiên bản này, KHÔNG cập nhật ngầm từng file (xem ghi chú đầu file)
   e.respondWith(caches.open(CACHE).then(async cache => {
     const cached = await cache.match(req, { ignoreSearch: true });
-    const fresh = fetchAndStore(e, cache);   // cập nhật ngầm cho lần mở sau
     if (cached) return cached;
-    const res = await fresh;
+    // Không có trong cache (file ngoài FILES): lấy từ mạng, không ghi vào cache
+    const res = await fetch(req).catch(() => null);
     if (res) return res;
     // Offline và chưa có trong cache: với trang HTML thì trả về trang chính
     if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();

@@ -112,7 +112,7 @@ function grade(id, g, redo) {
   save();
 }
 // Lượt học trong ngày (dùng cho chuỗi ngày liên tiếp): mỗi thẻ ôn, bài đánh dấu đã học, câu trong đề thi thử
-const logActivity = (n = 1) => { S.activity[today()] = (S.activity[today()] || 0) + n; };
+const logActivity = (n = 1) => { S.activity[today()] = (S.activity[today()] || 0) + n; keepStorage(); };
 // "Luyện được lúc này" trong một lịch = chưa học (mới) hoặc đã đến hạn
 const availIn = (dk, id) => !dk[id] || dk[id].due <= Date.now();
 const isAvail = id => availIn(S.cards, id);

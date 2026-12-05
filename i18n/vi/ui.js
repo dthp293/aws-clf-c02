@@ -61,7 +61,7 @@ Object.assign(L.ui,{
   'home.weakTasks': '🎯 Task cần ôn nhiều nhất', 'home.practiceNow': 'Luyện ngay', 'home.fullStats': 'Xem thống kê đầy đủ →',
   'home.byDomain': 'Tiến độ theo domain', 'home.howto': 'Cách dùng',
   'home.howto1': '📅 <b>Ôn hôm nay</b> trộn câu hỏi, từ vựng đề thi và thẻ dịch vụ theo <b>lặp lại ngắt quãng (SRS)</b>. Thẻ trả lời sai quay lại sau 10 phút. Thẻ đúng giãn dần thành 1, 4, 10... ngày. Thẻ đã học chỉ xuất hiện lại khi đến hạn; muốn luyện thêm ngoài lịch thì dùng <a href="#/review/free">Luyện tập tự do</a> (lịch riêng).',
-  'home.howto2': '🟨 Từ <span class="kw" tabindex="0" data-k="most cost-effective">được tô màu</span> trong đề là từ khóa quan trọng. Rê chuột hoặc chạm vào để xem nghĩa tiếng Việt và gợi ý.',
+  'home.howto2': '🟨 Từ <span class="kw" data-k="most cost-effective">được tô màu</span> trong đề là từ khóa quan trọng. Rê chuột hoặc chạm vào để xem nghĩa tiếng Việt và gợi ý.',
   'home.howto3': '🌐 Vào <a href="#/settings">Cài đặt</a> để chọn ngôn ngữ (Tiếng Việt / English / 日本語). Ở bản English và 日本語, câu hỏi và đáp án luôn hiển thị bằng tiếng Anh như đề thật.',
   'home.howto4': 'Tiến độ chỉ lưu trên trình duyệt này. Dùng Cài đặt → Xuất dữ liệu để sao lưu.',
 
@@ -131,6 +131,9 @@ Object.assign(L.ui,{
   'set.export': 'Xuất dữ liệu (.json)', 'set.import': 'Nhập dữ liệu', 'set.reset': 'Xóa toàn bộ tiến độ',
   'set.saved': 'Đã lưu.', 'set.npdKeep': 'Giữ nguyên {n} thẻ/ngày (ô trống không hợp lệ).',
   'set.imported': '✅ Đã nhập dữ liệu.', 'set.badFile': '❌ File không hợp lệ.',
+  'set.importConfirm': 'Thay toàn bộ dữ liệu hiện tại bằng file này?\n\nFile: {cards} thẻ đã học, {exams} bài thi thử, ngôn ngữ {lang}\nHiện tại: {curCards} thẻ đã học, {curExams} bài thi thử\n\nKhông thể hoàn tác.',
+  'save.failed': '⚠️ Không lưu được tiến độ trên trình duyệt này (bộ nhớ đầy hoặc bị chặn). Hãy xuất file để khỏi mất tiến độ.',
+  'save.export': 'Xuất dữ liệu', 'save.dismiss': 'Đóng',
   'set.resetConfirm': 'Xóa toàn bộ tiến độ học (thẻ SRS, lịch Luyện tập tự do, thống kê, bài đã học, lịch sử thi thử, bài thi dở)? Cài đặt được giữ lại. Không thể hoàn tác.',
   'set.resetDone': 'Đã xóa tiến độ.',
 
@@ -168,10 +171,10 @@ Object.assign(L.ui,{
   'ready.yes': '🎯 Sẵn sàng đi thi', 'ready.title': '🎯 Mức sẵn sàng',
   'ready.age': 'Dữ liệu mới nhất: {date}.',
   'ready.domN': '{n} câu',
-  'ready.needDomain': 'Domain {d} cần thêm khoảng {n} câu gặp lần đầu để ước tính đủ chắc chắn.',
+  'ready.needDomain': 'Domain {d} cần thêm khoảng {n} câu gặp lần đầu để ước tính đủ chắc chắn (kết quả cũ được tính nhẹ hơn, nên số câu trong bảng có thể đã đủ mà vẫn cần thêm câu mới).',
   'ready.lowDomain': 'Có domain có cận dưới dưới {lo}%: hãy ôn domain đó rồi thi thử tiếp.',
   'ready.lowTotal': 'Cận dưới của ước tính còn dưới {lo}%: hãy ôn các task bên trên rồi thi thử tiếp.',
-  'ready.needMore': 'Cần thêm khoảng {n} câu gặp lần đầu (làm thêm thi thử) để ước tính đủ chắc chắn.',
+  'ready.needMore': 'Cần thêm khoảng {n} câu gặp lần đầu (làm thêm thi thử) để ước tính đủ chắc chắn. Kết quả cũ được tính nhẹ hơn kết quả gần đây.',
   'ready.risky': 'Task cần ôn:',
   'ready.basis': 'Khoảng tin cậy 80%, dựa trên {n} câu gặp lần đầu.',
   'ready.range': '{lo}–{hi}%',
@@ -248,5 +251,13 @@ Object.assign(L.ui,{
   'lesson.quizLeft': '{n} câu còn lại đã học và chưa đến hạn ôn.',
   'lesson.quizNone': 'Cả {n} câu của bài này đã học và chưa đến hạn ôn.',
   'lesson.quizNext': 'Câu tiếp theo đến hạn: <b>{when}</b>.',
-  'lesson.quizFree': 'Muốn luyện thêm: <a href="#/review/free">Luyện tập tự do</a>.'
+  'lesson.quizFree': 'Muốn luyện thêm: <a href="#/review/free">Luyện tập tự do</a>.',
+  // Trình đọc màn hình, kết thúc quiz bài học, lần đầu dùng, lời nhắc sao lưu
+  'q.srRight': 'đáp án đúng', 'q.srWrong': 'bạn đã chọn, sai',
+  'session.nextLesson': 'Bài tiếp theo: {id} →', 'session.backLesson': '← Về bài {id}',
+  'home.firstRun': '👋 <b>Mới bắt đầu?</b> Học bài đầu tiên trước, rồi mỗi ngày vào <b>Ôn hôm nay</b>.',
+  'backup.ago': 'Lần sao lưu gần nhất: <b>{n} ngày trước</b>. Tiến độ chỉ lưu trên trình duyệt này.',
+  'backup.never': 'Bạn chưa sao lưu tiến độ lần nào. Tiến độ chỉ lưu trên trình duyệt này.',
+  'backup.export': 'Xuất dữ liệu', 'backup.later': 'Để sau',
+  'backup.last': 'Lần xuất gần nhất: {date}.', 'backup.none': 'Bạn chưa xuất dữ liệu lần nào.'
 });})();

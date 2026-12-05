@@ -25,7 +25,7 @@ for (const f of fs.readdirSync(APP_DIR).filter(f => f.endsWith('.js'))) {
 }
 
 module.exports = [
-  { ignores: ['node_modules/**', 'content/**', 'i18n/**'] },
+  { ignores: ['node_modules/**', 'content/**', 'i18n/**', '.claude/**'] },
   {
     files: ['js/**/*.js'],
     languageOptions: {

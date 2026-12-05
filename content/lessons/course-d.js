@@ -404,7 +404,7 @@
 <h3>3. Ứng dụng doanh nghiệp và công cụ lập trình viên</h3>
 <h4>Business applications (ứng dụng doanh nghiệp)</h4>
 <ul>
-<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý.</li>
+<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý. Tài liệu AWS hiện gọi sản phẩm này là <b>Amazon Connect Customer</b> (Amazon Connect nay là tên chung của một nhóm giải pháp AI); Exam Guide và đề thi vẫn dùng tên Amazon Connect.</li>
 <li><b>Amazon SES</b> (Simple Email Service): gửi email hàng loạt, cả email marketing lẫn email giao dịch như xác nhận đơn hàng.</li>
 </ul>
 <h4>Developer tools (công cụ cho lập trình viên)</h4>
@@ -422,7 +422,7 @@
 <ul>
 <li><b>Amazon WorkSpaces</b>: cung cấp <b>máy tính để bàn ảo</b> (virtual desktop) Windows hoặc Linux. Nhân viên đăng nhập từ bất kỳ thiết bị nào và thấy cả một "máy tính" đầy đủ.</li>
 <li><b>Amazon AppStream 2.0</b> (nay là <b>Amazon WorkSpaces Applications</b>, đổi tên từ 11/2025; <b>Exam Guide và đề thi dùng tên cũ AppStream 2.0</b>): <b>stream một ứng dụng</b> cụ thể tới trình duyệt người dùng, không cấp cả máy tính.</li>
-<li><b>Amazon WorkSpaces Secure Browser</b> (trước đây là WorkSpaces Web): cho nhân viên một <b>trình duyệt an toàn</b> để vào các trang web nội bộ, dữ liệu không nằm lại trên máy cá nhân.</li>
+<li><b>Amazon WorkSpaces Secure Browser</b> (trước đây là WorkSpaces Web): cho nhân viên một <b>trình duyệt an toàn</b> để vào các trang web nội bộ, dữ liệu không nằm lại trên máy cá nhân. Từ 29/10/2026 AWS <b>ngừng nhận khách hàng mới</b> cho dịch vụ này (khách cũ vẫn dùng bình thường; AWS gợi ý chuyển sang WorkSpaces Applications với image Chrome tự quản lý). Exam Guide vẫn liệt kê nên đề vẫn có thể hỏi.</li>
 </ul>
 <h4>AWS Amplify</h4>
 <p><b>Amplify</b> giúp lập trình viên frontend (phần giao diện) và mobile nhanh chóng <b>xây dựng, triển khai và host</b> ứng dụng web/mobile full-stack, có sẵn đăng nhập, lưu trữ, API.</p>
@@ -721,9 +721,9 @@
 
 <div class="box example"><b>🍰 Ví dụ: BánhNgon</b><p>BánhNgon giờ có các tài khoản riêng cho Hà Nội, TP.HCM, Nhật Bản, thử nghiệm và production. Minh dùng <b>Control Tower</b> để dựng landing zone, bên dưới là <b>Organizations</b> gộp một hóa đơn chung. Một <b>SCP</b> chặn tài khoản thử nghiệm dùng các loại máy đắt tiền. Nhân viên mới muốn có máy chủ thử nghiệm thì chọn từ <b>Service Catalog</b>. Mùa Trung thu, Minh vào <b>Service Quotas</b> xin tăng giới hạn số máy EC2. <b>Systems Manager</b> tự vá tất cả máy chủ mỗi tuần. <b>Trusted Advisor</b> báo có mấy ổ EBS không gắn vào đâu, xóa đi tiết kiệm tiền; <b>Compute Optimizer</b> gợi ý hạ cỡ máy chạy web. Một hôm website chậm, Minh mở <b>AWS Health Dashboard</b> thấy AWS đang báo sự cố ở một AZ. Phòng kế toán dùng <b>License Manager</b> theo dõi license Windows Server. Mạng dùng chung được chia sẻ cho các tài khoản qua <b>AWS RAM</b>.</p></div>
 
-<h3>5. Bảng "cần gì → dùng gì"</h3>
+<p><b>Tag</b> là cặp key-value gắn vào tài nguyên (ví dụ Project=Web) để tổ chức, tìm kiếm và lọc tài nguyên. <b>Tag Editor</b> tìm tài nguyên ở một hoặc nhiều Region, kể cả tài nguyên <b>chưa có tag</b>, rồi thêm, sửa, xóa tag cho nhiều tài nguyên cùng lúc. <b>AWS Resource Groups</b> gom các tài nguyên trong cùng một Region thành một nhóm, dựa trên tag hoặc một CloudFormation stack, để xem và quản lý chung. Lưu ý: muốn tag hiện trong báo cáo chi phí thì vẫn phải kích hoạt nó làm cost allocation tag (bài 4-3).</p><h3>5. Bảng "cần gì → dùng gì"</h3>
 <table>
-<tr><th>Nhu cầu</th><th>Dịch vụ</th></tr>
+<tr><th>Nhu cầu</th><th>Dịch vụ</th></tr><tr><td>Tìm tài nguyên và gắn tag hàng loạt; gom tài nguyên thành nhóm</td><td>Tag Editor / AWS Resource Groups</td></tr>
 <tr><td>Quản lý tập trung nhiều tài khoản, một hóa đơn chung</td><td>AWS Organizations (consolidated billing)</td></tr>
 <tr><td>Giới hạn tối đa quyền cho tài khoản/OU</td><td>Service Control Policy (SCP)</td></tr>
 <tr><td>Dựng nhanh landing zone nhiều tài khoản theo best practice</td><td>AWS Control Tower</td></tr>

@@ -18,7 +18,7 @@ i18n/<lang>/course-e.js  ... content/lessons/course-e.js
 i18n/<lang>/course-f.js  ... content/lessons/course-f.js
 
 Total per language: 16 files. The loader in js/main.js (list I18N_FILES in js/i18n.js) loads exactly these names
-(it does not matter which q-N.js file an id lives in, as long as all 552 ids exist).
+(it does not matter which q-N.js file an id lives in, as long as all 586 ids exist).
 L.q[id] fields: exp, why[] (all languages); ja also has q (question stem) and opts[] (options, same order as the source opts)
   because CLF-C02 is offered in Japanese; en shows the original English question.
 L.course[id] fields: title, goals[], html, summary[], terms[[term, meaning]]

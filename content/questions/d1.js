@@ -1,4 +1,4 @@
-/* Câu luyện tập — Domain 1: Cloud Concepts (72 câu). Dùng cho bài học, tab Luyện tập và ôn SRS.
+/* Câu luyện tập — Domain 1: Cloud Concepts (73 câu). Dùng cho bài học, tab Luyện tập và ôn SRS.
  * Tự viết theo Exam Guide CLF-C02, KHÔNG sao chép đề thi thật hay Official Practice Question Set (bộ đó có bản quyền).
  * Mỗi câu: id (không trùng, giữ nguyên khi sửa để không mất tiến độ), d = domain, lvl: 2 = câu nâng cao (nhiều đáp án,
  * đáp án nhiễu là dịch vụ dễ nhầm, câu tình huống dài, câu "NOT"), en/vi = đề, opts = [[English, Tiếng Việt], …],
@@ -318,13 +318,13 @@
     en: "A company wants to use its existing Microsoft Windows Server licenses on AWS to reduce costs. Which licensing approach is this?",
     vi: "Công ty muốn dùng license Windows Server đang có trên AWS để giảm chi phí. Đây là cách cấp phép nào?",
     opts: [
-      ["Bring your own license (BYOL)", "Mang license của bạn (BYOL)"],
+      ["Bring your own license", "Mang license sẵn có lên AWS"],
       ["License-included Amazon EC2 instances", "Instance EC2 đã bao gồm license"],
       ["Spot Instances", "Spot Instances"],
       ["AWS Free Tier", "AWS Free Tier"],
     ],
     ans: [0],
-    exp: "BYOL là dùng lại license đã mua. License-included là trả phí license trong giá instance.",
+    exp: "Bring your own license (BYOL) là dùng lại license đã mua. License-included là trả phí license trong giá instance.",
     why: [
       "Đúng: BYOL cho phép mang license Windows Server đã mua lên AWS (thường chạy trên Dedicated Hosts) để không phải trả phí license thêm lần nữa.",
       "Sai: giá instance đã bao gồm phí license mới, nên không tận dụng được license công ty đang có.",
@@ -443,7 +443,7 @@
     exp: "Application Migration Service (MGN) là công cụ chính để rehost server.",
     why: [
       "Đúng: Application Migration Service (MGN) replicate server vật lý/ảo và chạy lại trên EC2 gần như không cần sửa đổi.",
-      "Sai: dành cho database.",
+      "Sai: AWS DMS chỉ di chuyển database, không rehost cả máy chủ vật lý và máy ảo.",
       "Sai: dùng để chuyển đổi schema.",
       "Sai: dùng để triển khai code.",
     ],
@@ -482,8 +482,8 @@
     why: [
       "Đúng: Migration Hub gom trạng thái migration từ nhiều công cụ AWS và đối tác về một chỗ.",
       "Sai: thiết lập môi trường nhiều tài khoản.",
-      "Sai: giám sát metric.",
-      "Sai: vận hành instance.",
+      "Sai: CloudWatch giám sát metric và log của tài nguyên, không theo dõi tiến độ migration.",
+      "Sai: Systems Manager dùng để vận hành và vá instance, không tổng hợp tiến độ migration từ nhiều công cụ.",
     ],
   },
   {
@@ -519,9 +519,9 @@
     exp: "License thì chọn License Manager. Thường dùng cùng BYOL.",
     why: [
       "Đúng: License Manager theo dõi và áp quy tắc sử dụng license của Microsoft, Oracle... trên AWS và tại chỗ.",
-      "Sai: báo cáo tuân thủ.",
-      "Sai: mua phần mềm.",
-      "Sai: quản lý tài khoản.",
+      "Sai: Artifact cung cấp báo cáo tuân thủ của AWS, không quản lý license phần mềm.",
+      "Sai: Marketplace là nơi mua phần mềm của bên thứ ba, không theo dõi việc dùng license đã có.",
+      "Sai: Organizations quản lý nhiều tài khoản AWS, không quản lý license của nhà cung cấp phần mềm.",
     ],
   },
   {
@@ -1172,7 +1172,7 @@
     exp: "High availability: hệ thống luôn sẵn sàng với downtime tối thiểu, đạt được bằng dư thừa (nhiều instance, nhiều AZ) và tự phục hồi. Các lựa chọn khác mô tả elasticity, global reach và economies of scale.",
     why: [
       "Đúng: định nghĩa high availability.",
-      "Sai: đó là elasticity.",
+      "Sai: tự thêm bớt tài nguyên theo nhu cầu là elasticity, không phải high availability.",
       "Sai: đó là go global in minutes.",
       "Sai: đó là economies of scale.",
     ],
@@ -1403,6 +1403,25 @@
       "Sai: Savings Plans áp cho nhiều kích cỡ và loại instance.",
       "Sai: AWS không bắt buộc rightsizing; đó là best practice.",
       "Sai: Free Tier không liên quan tới rightsizing.",
+    ],
+  },
+  {
+    id: "d1-75", d: 1,
+    en: "A team defines a workload in an AWS tool and answers a set of questions about it. The tool then returns an improvement plan with a prioritized list of issues. Which tool is the team using?",
+    vi: "Một nhóm khai báo workload trong một công cụ của AWS và trả lời bộ câu hỏi về workload đó. Công cụ trả về một kế hoạch cải thiện kèm danh sách vấn đề đã xếp ưu tiên. Nhóm đang dùng công cụ nào?",
+    opts: [
+      ["AWS Well-Architected Tool", "AWS Well-Architected Tool"],
+      ["AWS Trusted Advisor", "AWS Trusted Advisor"],
+      ["AWS Compute Optimizer", "AWS Compute Optimizer"],
+      ["AWS Config", "AWS Config"],
+    ],
+    ans: [0],
+    exp: "AWS Well-Architected Tool: bạn khai báo workload, trả lời câu hỏi theo các trụ cột, công cụ so với best practice của Well-Architected Framework rồi đưa ra kế hoạch cải thiện. Công cụ này không tính thêm phí. Trusted Advisor thì tự kiểm tra tài khoản, không cần trả lời câu hỏi.",
+    why: [
+      "Đúng: Well-Architected Tool đánh giá câu trả lời của bạn và đưa ra kế hoạch cải thiện kèm danh sách vấn đề đã xếp ưu tiên.",
+      "Sai: Trusted Advisor tự động kiểm tra tài khoản và đưa khuyến nghị, không dựa trên việc bạn trả lời bộ câu hỏi.",
+      "Sai: Compute Optimizer phân tích mức sử dụng để đề xuất kích thước tài nguyên, không review cả workload bằng câu hỏi.",
+      "Sai: AWS Config ghi lại và đánh giá cấu hình tài nguyên theo rule, không lập kế hoạch cải thiện từ câu trả lời của bạn.",
     ],
   },
 ]);

@@ -274,7 +274,7 @@ L.course["3-11"]={title:"Application integration and other service groups",goals
 <h3>3. Business applications and developer tools</h3>
 <h4>Business applications</h4>
 <ul>
-<li><b>Amazon Connect</b>: set up a <b>contact center</b> (a customer service call center) in the cloud that takes calls and chats, with no physical phone system to buy.</li>
+<li><b>Amazon Connect</b>: set up a <b>contact center</b> (a customer service call center) in the cloud that takes calls and chats, with no physical phone system to buy. AWS documentation now calls this product <b>Amazon Connect Customer</b> (Amazon Connect is now the name of a family of agentic AI solutions); the Exam Guide and the exam still use the name Amazon Connect.</li>
 <li><b>Amazon SES</b> (Simple Email Service): send email in bulk, both marketing email and transactional email such as order confirmations.</li>
 </ul>
 <h4>Developer tools</h4>
@@ -292,7 +292,7 @@ L.course["3-11"]={title:"Application integration and other service groups",goals
 <ul>
 <li><b>Amazon WorkSpaces</b>: provides Windows or Linux <b>virtual desktops</b>. Employees sign in from any device and see a complete "computer".</li>
 <li><b>Amazon AppStream 2.0</b> (now <b>Amazon WorkSpaces Applications</b>, renamed in November 2025; <b>the Exam Guide and the exam use the old name AppStream 2.0</b>): <b>streams one specific application</b> to the user's browser, without handing out a whole computer.</li>
-<li><b>Amazon WorkSpaces Secure Browser</b> (formerly WorkSpaces Web): gives employees a <b>secure browser</b> for reaching internal websites, and no data stays behind on personal devices.</li>
+<li><b>Amazon WorkSpaces Secure Browser</b> (formerly WorkSpaces Web): gives employees a <b>secure browser</b> for reaching internal websites, and no data stays behind on personal devices. Since October 29, 2026 AWS <b>no longer accepts new customers</b> for this service (existing customers keep using it; AWS suggests WorkSpaces Applications with a self-managed Chrome image instead). The Exam Guide still lists it, so the exam may still ask about it.</li>
 </ul>
 <h4>AWS Amplify</h4>
 <p><b>Amplify</b> helps frontend (the user interface part) and mobile developers quickly <b>build, deploy and host</b> full-stack web/mobile applications, with sign-in, storage and APIs ready to use.</p>
@@ -477,9 +477,9 @@ L.course["3-14"]={title:"Management and governance: Organizations, Control Tower
 
 <div class="box example"><b>🍰 Example: BanhNgon Bakery</b><p>BanhNgon now has separate accounts for Hanoi, Ho Chi Minh City, Japan, testing and production. Minh uses <b>Control Tower</b> to set up the landing zone, with <b>Organizations</b> underneath combining everything into one bill. An <b>SCP</b> blocks the test account from using expensive instance types. A new employee who wants a test server picks one from <b>Service Catalog</b>. For the Mid-Autumn season, Minh goes to <b>Service Quotas</b> to request a higher limit on EC2 instances. <b>Systems Manager</b> patches all the servers automatically every week. <b>Trusted Advisor</b> reports a few unattached EBS volumes, which can be deleted to save money; <b>Compute Optimizer</b> suggests downsizing the web servers. One day the website is slow, and Minh opens <b>AWS Health Dashboard</b> to find AWS reporting an incident in one AZ. The accounting department uses <b>License Manager</b> to track Windows Server licenses. The common network is shared with all the accounts through <b>AWS RAM</b>.</p></div>
 
-<h3>5. "What you need → what to use" table</h3>
+<p>A <b>tag</b> is a key-value pair attached to a resource (for example Project=Web) that helps you organize, search for, and filter resources. <b>Tag Editor</b> finds resources in one or more Regions, including resources that have <b>no tags</b>, and then adds, edits, or deletes tags on many resources at once. <b>AWS Resource Groups</b> collects resources in the same Region into a group, based on tags or on a CloudFormation stack, so you can view and manage them together. Note: for a tag to appear in cost reports, you still have to activate it as a cost allocation tag (lesson 4-3).</p><h3>5. "What you need → what to use" table</h3>
 <table>
-<tr><th>Need</th><th>Service</th></tr>
+<tr><th>Need</th><th>Service</th></tr><tr><td>Find resources and tag them in bulk; collect resources into groups</td><td>Tag Editor / AWS Resource Groups</td></tr>
 <tr><td>Central management of many accounts, one shared bill</td><td>AWS Organizations (consolidated billing)</td></tr>
 <tr><td>Maximum limit on permissions for an account/OU</td><td>Service Control Policy (SCP)</td></tr>
 <tr><td>Quickly set up a best-practice multi-account landing zone</td><td>AWS Control Tower</td></tr>

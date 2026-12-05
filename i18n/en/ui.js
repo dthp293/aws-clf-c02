@@ -61,7 +61,7 @@ Object.assign(L.ui,{
   'home.weakTasks': '🎯 Tasks that need the most work', 'home.practiceNow': 'Practice now', 'home.fullStats': 'See full statistics →',
   'home.byDomain': 'Progress by domain', 'home.howto': 'How to use this site',
   'home.howto1': '📅 <b>Today</b> mixes questions, exam keywords and service cards using <b>spaced repetition (SRS)</b>. Cards you get wrong come back after 10 minutes. Cards you get right are spaced out to 1, 4, 10... days. Studied cards only come back when they are due; to practice more outside the schedule, use <a href="#/review/free">Free practice</a> (separate schedule).',
-  'home.howto2': '🟨 <span class="kw" tabindex="0" data-k="most cost-effective">Highlighted</span> words in a question are important keywords. Hover over or tap one to see what it means and what it usually hints at.',
+  'home.howto2': '🟨 <span class="kw" data-k="most cost-effective">Highlighted</span> words in a question are important keywords. Hover over or tap one to see what it means and what it usually hints at.',
   'home.howto3': '🌐 Go to <a href="#/settings">Settings</a> to change the language (Tiếng Việt / English / 日本語). Questions and answer options are always shown in English, just like the real exam.',
   'home.howto4': 'Progress is saved only in this browser. Use Settings → Export data to back it up.',
 
@@ -131,6 +131,9 @@ Object.assign(L.ui,{
   'set.export': 'Export data (.json)', 'set.import': 'Import data', 'set.reset': 'Erase all progress',
   'set.saved': 'Saved.', 'set.npdKeep': 'Kept {n} cards/day (an empty value is not valid).',
   'set.imported': '✅ Data imported.', 'set.badFile': '❌ Invalid file.',
+  'set.importConfirm': 'Replace all current data with this file?\n\nFile: {cards} cards studied, {exams} mock exams, language {lang}\nCurrent: {curCards} cards studied, {curExams} mock exams\n\nThis cannot be undone.',
+  'save.failed': '⚠️ Your progress could not be saved in this browser (storage is full or blocked). Export a file so you do not lose it.',
+  'save.export': 'Export data', 'save.dismiss': 'Close',
   'set.resetConfirm': 'Erase all study progress (SRS cards, Free practice schedule, statistics, completed lessons, mock exam history, exam in progress)? Settings are kept. This cannot be undone.',
   'set.resetDone': 'Progress erased.',
 
@@ -168,10 +171,10 @@ Object.assign(L.ui,{
   'ready.yes': '🎯 Ready for the exam', 'ready.title': '🎯 Readiness',
   'ready.age': 'Latest data: {date}.',
   'ready.domN': '{n} {n?answer:answers}',
-  'ready.needDomain': 'Domain {d} needs about {n} more first-time {n?answer:answers} for a reliable estimate.',
+  'ready.needDomain': 'Domain {d} needs about {n} more first-time {n?answer:answers} for a reliable estimate (older answers count for less, so the count in the table can look enough while more recent answers are still needed).',
   'ready.lowDomain': 'A domain\'s lower bound is below {lo}%: review that domain, then take another mock exam.',
   'ready.lowTotal': 'The lower bound is still below {lo}%: review the tasks above, then take another mock exam.',
-  'ready.needMore': 'About {n} more first-time {n?answer:answers} (more mock exams) are needed for a reliable estimate.',
+  'ready.needMore': 'About {n} more first-time {n?answer:answers} (more mock exams) are needed for a reliable estimate. Older answers count for less than recent ones.',
   'ready.risky': 'Tasks to review:',
   'ready.basis': '80% interval, based on {n} first-time {n?answer:answers}.',
   'ready.range': '{lo}–{hi}%',
@@ -248,5 +251,13 @@ Object.assign(L.ui,{
   'lesson.quizLeft': 'The other {n} {n?question has:questions have} been studied and {n?is:are} not due yet.',
   'lesson.quizNone': 'All {n} {n?question:questions} in this lesson {n?has:have} been studied and {n?is:are} not due yet.',
   'lesson.quizNext': 'Next one due: <b>{when}</b>.',
-  'lesson.quizFree': 'For more practice: <a href="#/review/free">Free practice</a>.'
+  'lesson.quizFree': 'For more practice: <a href="#/review/free">Free practice</a>.',
+  // Screen readers, end of a lesson quiz, first run, backup reminder
+  'q.srRight': 'correct answer', 'q.srWrong': 'your answer, incorrect',
+  'session.nextLesson': 'Next lesson: {id} →', 'session.backLesson': '← Back to lesson {id}',
+  'home.firstRun': '👋 <b>New here?</b> Start with the first lesson, then come back to <b>Today</b> every day.',
+  'backup.ago': 'Last backup: <b>{n} {n?day:days} ago</b>. Progress is saved only in this browser.',
+  'backup.never': 'You have not backed up your progress yet. It is saved only in this browser.',
+  'backup.export': 'Export data', 'backup.later': 'Later',
+  'backup.last': 'Last export: {date}.', 'backup.none': 'You have not exported your data yet.'
 });})();

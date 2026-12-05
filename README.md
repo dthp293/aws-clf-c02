@@ -7,7 +7,7 @@ A self-study website for the **AWS Certified Cloud Practitioner (CLF-C02)** exam
 👉 **Open the site:** https://dthp293.github.io/aws-clf-c02/
 
 - **39 lessons** (about 57,000 words): IT basics, the 4 exam domains, and 5 optional hands-on labs.
-- **357 practice questions**, plus a **separate pool of 195 mock-exam questions**: enough for 3 completely fresh 65-question exams that never show up in practice.
+- **387 practice questions**, plus a **separate pool of 199 mock-exam questions**: enough for 3 completely fresh 65-question exams that never show up in practice.
 - **Spaced repetition (SRS)** review, 65-question / 90-minute mock exams, and stats per task statement.
 - Works **offline** on your phone (PWA). No account needed; your progress stays on your device.
 - **Interface languages:** Tiếng Việt / English / 日本語, chosen in Settings.
@@ -53,12 +53,15 @@ A self-study website for the **AWS Certified Cloud Practitioner (CLF-C02)** exam
 
 ### 🏠 Home page
 
+- **First visit:** until you finish the first lesson or study anything, the main button is **Start learning: lesson 0-1** and the short how-to is at the top. After that the page looks as described below.
 - **Cards due / new cards today:** what is in today's **Today** session. Press **Start review** to begin.
 - **Cards studied**, **day streak**, and **days until the exam** (if you entered an exam date).
 - **Latest mock exam:** the score of your last exam and your **estimated readiness**. Press it to see the result.
 - **Pace advice:** only shown when you have an exam date and your new-card limit is too low. In the last 7 days before the exam it no longer suggests new cards.
 - **🎯 Tasks that need the most work:** the 3 tasks with the lowest recent accuracy, each with **Practice now**.
 - **Progress by domain:** questions studied and accuracy (from the last 3 answers to each question).
+- **💾 Backup reminder:** shown when you have progress and have not exported it for 14 days. Press **Export data** to save a file, or **Later** to hide it for 14 days.
+- **On a phone:** the menu at the top is a single row; swipe it sideways to reach the other pages.
 
 ### 📚 Lessons
 
@@ -67,6 +70,7 @@ A self-study website for the **AWS Certified Cloud Practitioner (CLF-C02)** exam
   - explanations from first principles, everyday examples and a running story about the *BanhNgon Bakery*
   - **🎯 What the exam asks** and **⚠️ Common trap** boxes
   - a summary and a term list
+- **Lesson quiz:** when you finish the practice questions of a lesson, the end screen links back to that lesson and on to the next one.
 - **📋 Quick summary:** short cheat sheets to review after the full lessons.
 - **🛠️ Hands-on labs (optional):** 5 labs on a real AWS account. **Always follow the clean-up steps at the end of each lab** to avoid charges, and read the Free Tier warning in lab 5-1.
 
@@ -77,6 +81,7 @@ Each session mixes questions, exam vocabulary and AWS service cards: **due** car
 **Answering a card:**
 
 - **Question:** choose your answer (keys A–F) and press **Check** (Enter).
+  - **Keyboard only:** Tab moves through the answer options; Space (or Enter) selects the focused option, and Enter on an option that is already selected checks the answer. Screen readers announce each option as a radio button or checkbox, and whether your answer was right.
   - **Right:** the card is scheduled **Good** right away, so leaving now still counts. If it felt hard or too easy, press **Hard** or **Easy**; each button shows when you will see the card again. Enter = **Good** and moves on.
   - **Wrong:** read the explanation for each option, then press **Continue** (Enter). The card comes back after **10 minutes**; if the session ends first, it waits for the next session.
 - **Vocabulary / service card:** recall the meaning, press **Flip card** (Space), then grade yourself **Again / Hard / Good / Easy** (keys 1–4).
@@ -127,13 +132,14 @@ When you've cleared your reviews and want more, open **Today → Free practice**
 **Before the exam**
 
 - **Format:** 65 questions in 90 minutes, split **16 / 19 / 22 / 8** across the 4 domains. The tasks within each domain follow the same mix too. Turn on **ESL +30 minutes** if you requested that accommodation when booking the exam.
-- **Question pool:** questions come from a **separate pool of 195** that **never appears in practice**, so your score reflects what you know, not what you remember.
+- **Question pool:** questions come from a **separate pool of 199** that **never appears in practice**, so your score reflects what you know, not what you remember.
 - **Fresh exams:** the pool has enough for **3 completely fresh exams**, and the Mock exam page shows how many are left. Each exam uses up its new questions, so **save fresh exams for the last 1–2 weeks** to measure readiness.
 
 **During the exam**
 
 - **Navigation:** move freely between questions and **flag** the ones you want to review.
-  - **Shortcuts:** A–F to choose, ←/→ to move, **M** to flag.
+  - **Shortcuts:** A–F to choose, ←/→ to move, **M** to flag. Tab + Space/Enter also selects an option.
+  - **Always in view:** the bar with the question number, the timer, **Flag** and **Submit exam** stays at the top while you scroll. On a phone the site menu is hidden until the exam ends.
   - A multiple-response question with too few choices gets a dashed border, and you are reminded when you submit.
 - **Time runs out while you are on the page:** the exam is submitted, as in the real exam.
 - **Abandoned** (closed tab, sleeping computer… when time ran out):
@@ -165,6 +171,7 @@ When you've cleared your reviews and want more, open **Today → Free practice**
 
 ### 🌐 Interface language (Tiếng Việt / English / 日本語)
 
+- **First visit:** the site opens in your browser's language if it is Vietnamese, English or Japanese; otherwise in Vietnamese. Once you choose a language, your choice is kept.
 - **How to switch:** choose it under **Settings → 🌐 Language**. The page reloads; your progress is kept and shared across languages.
 - **English edition:** questions and options stay in the original English, as in the real exam.
 - **日本語 edition:** questions and options are also in Japanese, using AWS's official Japanese terminology, because CLF-C02 is offered in Japanese. The English reading drill is not available in this edition.
@@ -174,7 +181,7 @@ When you've cleared your reviews and want more, open **Today → Free practice**
 
 ### 🔤 Exam vocabulary
 
-- **Highlighted keywords** in questions: hover or tap one to see its meaning and the services it usually points to.
+- **Highlighted keywords** in questions: hover or tap one to see its meaning and the services it usually points to. With a keyboard, look the word up on the Glossary page.
 - **Glossary** page: exam keywords and 100+ AWS services, each with a "often confused with" note.
 
 ### 📱 Install on your phone and use offline
@@ -188,7 +195,8 @@ When you've cleared your reviews and want more, open **Today → Free practice**
 
 Progress is stored **only in the browser/device you use** and does not sync between devices.
 
-- **Back up:** use **Settings → Export data (.json)**.
+- **Back up:** use **Settings → Export data (.json)**. Settings shows the date of your last export, and the home page reminds you after 14 days without one.
+- **Keeping the data:** after your first study session (or when you install the app) the site asks the browser not to clear its data automatically. Firefox asks you to allow this; other browsers decide by themselves. It is not a replacement for a backup.
 - **Move to another device:** use **Import data** there to continue.
 - **Back up regularly.** On iPhone, the system may delete a site's data if the app isn't opened for a long time.
 - **Several tabs on the same device** stay in sync: when one tab saves, the others reload your progress (a session in progress in another tab starts again from the new data).
@@ -249,6 +257,7 @@ That runs ESLint and every test in `tests/`. npm is only used for lint and tests
 | `i18n/en/`, `i18n/ja/` | English / Japanese editions. Each has `ui.js` (UI), `data.js` (domains, vocabulary, services, quick summaries), `q-1.js` … `q-8.js` (explanations; the ja edition also has the question text and options) and `course-a.js` … `course-f.js` (lessons). Details: `i18n/FILES.txt` |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA and offline mode |
 | `tests/`, `eslint.config.js`, `package.json` | Automated checks (`npm run check`), run by GitHub Actions on every PR (`.github/workflows/ci.yml`). Not used by the site. |
+| `scripts/` | Maintainer tools: `facts-watch.js` (weekly check of the AWS source pages), `i18n-stamp.js` (`npm run i18n:stamp`), `sw-stamp.js` (`npm run sw:stamp`). Not used by the site. |
 
 ### Adding a question
 
@@ -264,17 +273,20 @@ Each question is an object:
 - **`why`:** must have as many entries as `opts`, in the same order. Each entry gives a reason, not just "Wrong.".
 - **Where:** add it to `content/questions/d<N>.js` for its domain, or `content/exam/d<N>.js` for the mock-exam pool (id starting with `x`).
 - **Tags:** add the question to `content/tags.js`, e.g. `"d3-200": ["3.6", "3-6"]` (task statement, lesson). Mock-exam pool questions (ids starting with `x`) use `null` as the lesson.
-- **New file:** add a `<script>` tag to `index.html` (content before `js/`), add the file to `FILES` in `sw.js`, and bump `VERSION`. Any change to a file the site loads also needs a `VERSION` bump so installed apps update.
+- **New file:** add a `<script>` tag to `index.html` (content before `js/`), add the file to `FILES` in `sw.js`, bump `VERSION` and run `npm run sw:stamp`.
+- **Service worker version:** installed apps serve the files in `FILES` (code, styles, Vietnamese content, `i18n/vi/ui.js`, icons) only from the cache of their `VERSION`, so any change to one of them needs a `VERSION` bump in `sw.js`, then `npm run sw:stamp`. `tests/sw-stamp.test.js` fails if you forget. The `i18n/en` and `i18n/ja` files are not in `FILES` and need no bump.
+- **Security:** `index.html` has a Content Security Policy that allows only the site's own scripts and its one inline script, by hash. Don't add inline `on…=` handlers or scripts from other sites; if you edit the inline script, update the hash (`tests/csp.test.js` prints the new one).
 - **Translations:**
   - Add `"d3-200": { exp: "…", why: ["…", …] }` to any `i18n/<lang>/q-*.js` file; the `ja` entry also needs `q` and `opts`.
   - Until then, the English/Japanese editions show the Vietnamese explanation.
   - `npm test` lists any question that is still missing a translation.
+  - After changing text that is translated (explanations, lessons, glossary, service cards, quick summaries), update `i18n/en` and `i18n/ja` and run `npm run i18n:stamp`. `npm test` fails while a translation is older than its Vietnamese source (`tests/i18n-stamps.json`); see CONTRIBUTING.md, "Keeping translations in sync".
 
 ### Content accuracy
 
-- **Fact register:** `tests/facts.json` records what was checked against official AWS pages: every sentence with a concrete value (number, limit, price, date, plan name or feature) and every answer key a blind solver questioned. Each entry has its source URLs and says how it was checked: `checks: 2` means a second checker confirmed it with a verbatim quote, `checks: 1` means one checker against the topic pages, and `indirect` means only indirect official support was found. All other statements (concepts, comparisons, service-to-use-case mappings) were screened in full by four reviewers; only the few they flagged or were unsure about were verified online (`concept:` entries). `tests/facts.test.js` fails if an outdated value listed under `deny` (for example Lambda's old 15-minute limit) appears again.
+- **Fact register:** `tests/facts.json` records what was checked against official AWS pages: every sentence with a concrete value (number, limit, price, date, plan name or feature) and every answer key a blind solver questioned. Each entry has its source URLs and says how it was checked: `checks: 2` means a second checker confirmed it with a verbatim quote, `checks: 1` means one checker against the topic pages, and `indirect` means only indirect official support was found. All other statements (concepts, comparisons, service-to-use-case mappings) were screened in full by four reviewers; only the few they flagged or were unsure about were verified online (`concept:` entries). `tests/facts.test.js` fails if an outdated value listed under `deny` (for example Lambda's old 15-minute limit) appears again, or if a fact points to a question, lesson or card that no longer exists.
 - **Consistency test:** `tests/content-vi.test.js` checks the Vietnamese content: answer keys, the "(Choose TWO.)" markers, the per-option reasons and the tags.
-- **Weekly watch:** a scheduled GitHub Action re-opens the AWS source pages and checks that the quoted text is still there. When AWS changes a page, it opens a `facts-watch` issue listing the facts to re-check.
+- **Weekly watch:** a scheduled GitHub Action re-opens the AWS source pages and checks that each fact's verbatim quote or `watch` terms are still there (facts with neither are only checked for their page still loading; the report says how many). When AWS changes a page, it opens a `facts-watch` issue listing the facts to re-check.
 - **How to re-check:** see CONTRIBUTING.md, "Checking content accuracy".
 
 ### Translations (i18n)
@@ -285,7 +297,7 @@ Each question is an object:
   - A file that fails to load is skipped and Vietnamese is used instead.
 - Each file writes into `window.CLF_I18N[lang]` = `{ ui, q, course, lessons, glossary, services, domains }`.
 - **UI strings** use `t('key', { params })`, which looks up the chosen language, then Vietnamese, then returns the key itself. `{name}` is a parameter and `{n?one:many}` picks singular/plural. **New strings need the same key in all three** `i18n/vi|en|ja/ui.js` files.
-- **Caching:** changing files in `i18n/` also needs a `VERSION` bump in `sw.js`. The `i18n/en` and `i18n/ja` files aren't in `FILES`; the service worker caches them only when a user picks that language.
+- **Caching:** only `i18n/vi/ui.js` is in `FILES`, so only a change to it needs a `VERSION` bump (plus `npm run sw:stamp`). The `i18n/en` and `i18n/ja` files are fetched network-first and cached only when a user picks that language, so they need no bump.
 
 ### Deploy
 
@@ -297,3 +309,9 @@ The repo is published with **GitHub Pages** from the `main` branch root. Merging
 
 - This is personal study material, **not official AWS documentation**. AWS often renames services, Support plans and Free Tier rules, so check against the [CLF-C02 Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) and AWS's official pages.
 - No material guarantees a pass. Combine this site with **AWS Skill Builder** (Cloud Practitioner Essentials, Official Practice Question Set) and hands-on practice in an AWS account.
+
+## License
+
+- **Code** (`js/`, `sw.js`, `index.html`, `style.css`, `tests/`, `scripts/`): [MIT](LICENSE).
+- **Study content** (`content/`, `i18n/`: lessons, questions, explanations and their translations): [CC BY 4.0](LICENSE-CONTENT.md). You may reuse and adapt it, including commercially, with credit to dthp293 and a link to this repository.
+- Unofficial project, not affiliated with AWS. AWS and the AWS service names are trademarks of Amazon.com, Inc. or its affiliates.
