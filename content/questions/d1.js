@@ -440,7 +440,7 @@
       ["AWS Elastic Beanstalk", "AWS Elastic Beanstalk"],
     ],
     ans: [0],
-    exp: "Application Migration Service (MGN) là công cụ chính để rehost server.",
+    exp: "Application Migration Service (MGN) là công cụ chính để rehost server. Từ 6/2026 dịch vụ đổi tên thành AWS Transform MGN (chức năng không đổi); đề thi vẫn có thể dùng tên cũ.",
     why: [
       "Đúng: Application Migration Service (MGN) replicate server vật lý/ảo và chạy lại trên EC2 gần như không cần sửa đổi.",
       "Sai: AWS DMS chỉ di chuyển database, không rehost cả máy chủ vật lý và máy ảo.",
@@ -464,7 +464,7 @@
       "Đúng: Application Discovery Service thu thập cấu hình, mức sử dụng và phụ thuộc của server tại chỗ để lập kế hoạch migration.",
       "Sai: ghi lại API calls trên AWS.",
       "Sai: theo dõi cấu hình tài nguyên AWS.",
-      "Sai: MGN thực hiện việc replicate và chuyển server (rehost), không phải bước khảo sát thu thập thông tin trước migration.",
+      "Sai: MGN (nay là AWS Transform MGN) thực hiện việc replicate và chuyển server (rehost), không phải bước khảo sát thu thập thông tin trước migration.",
     ],
   },
   {
@@ -678,7 +678,7 @@
     why: [
       "Đúng: Migration Evaluator phân tích hạ tầng hiện tại và dự toán chi phí trên AWS để làm business case.",
       "Sai: theo dõi tiến độ migration (ngừng nhận khách hàng mới từ 11/2025).",
-      "Sai: thực hiện rehost server.",
+      "Sai: thực hiện rehost server (nay là AWS Transform MGN).",
       "Sai: khuyến nghị cho tài nguyên đã chạy trên AWS.",
     ],
   },
@@ -735,7 +735,7 @@
       ["All Availability Zones of a Region share one building to keep latency low", "Mọi Availability Zone của một Region dùng chung một tòa nhà để giảm độ trễ"],
     ],
     ans: [0, 1, 2],
-    exp: "AZ = một hoặc nhiều data center tách biệt, có điện/mạng/kết nối dư phòng và độc lập; các AZ trong Region nối với nhau bằng mạng độ trễ thấp nên chạy đa AZ dễ dàng; Region cô lập với nhau. Nhưng AWS KHÔNG tự nhân bản tài nguyên của bạn — bạn phải tự thiết kế multi-AZ.",
+    exp: "AZ = một hoặc nhiều data center tách biệt, có điện/mạng/kết nối dự phòng và độc lập; các AZ trong Region nối với nhau bằng mạng độ trễ thấp nên chạy đa AZ dễ dàng; Region cô lập với nhau. Nhưng AWS KHÔNG tự nhân bản tài nguyên của bạn — bạn phải tự thiết kế multi-AZ.",
     why: [
       "Đúng: AZ tách biệt về điện, mạng, kết nối nên một sự cố không làm sập các AZ khác.",
       "Đúng: mạng nối các AZ có độ trễ thấp, băng thông cao, cho phép đồng bộ dữ liệu giữa các AZ.",

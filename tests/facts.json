@@ -49,6 +49,12 @@
    "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
    "pattern": "t4g\\.small[\\s,、]*(and |và |と)?c7i-flex\\.large",
    "window": 100
+  },
+  {
+   "id": "oe-refine-operations",
+   "why": "No Well-Architected version names an OE principle \"Refine operations frequently\"; the name is \"Refine operations procedures frequently\"",
+   "source": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/oe-design-principles.html",
+   "pattern": "refine operations frequently"
   }
  ],
  "facts": [
@@ -5061,6 +5067,87 @@
    "note": "Added Dec 2026 after the full-content review.",
    "sources": [
     "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F639",
+   "where": "lesson 1-4, q x1-07 exp, q x1-14 exp, q x1-11 why4",
+   "claim": "Operational Excellence (bản 2025-02-25): 8 design principles, gồm Organize teams around business outcomes, Refine operations procedures frequently, Use managed services.",
+   "result": "fixed",
+   "quote": "Refine operations procedures frequently",
+   "watch": [
+    "Organize teams around business outcomes",
+    "Refine operations procedures frequently",
+    "Use managed services"
+   ],
+   "note": "Added Dec 2026 after the deep content review. The latest framework page has no OE design principles (oe-design-principles.html is 404); only the 2025-02-25 version lists them. No version uses \"Refine operations frequently\".",
+   "sources": [
+    "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/oe-design-principles.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F640",
+   "where": "lesson 1-4, q x1-11 exp",
+   "claim": "Bản Well-Architected mới nhất trình bày Operational Excellence theo 7 capability thay vì design principles.",
+   "result": "fixed",
+   "quote": "organizes its guidance into seven capabilities",
+   "note": "Added Dec 2026 after the deep content review.",
+   "sources": [
+    "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F641",
+   "where": "q d3-38 exp, q x1-22 exp, service AWS Application Migration Service",
+   "claim": "AWS Application Migration Service đổi tên thành AWS Transform MGN (6/2026).",
+   "result": "fixed",
+   "quote": "AWS Transform MGN (MGN) automates the migration of physical, virtual, and cloud servers to AWS",
+   "note": "Added Dec 2026 after the deep content review. Announced Jun 8, 2026 (What's New: aws-transform-mgn-rebrand). The CLF-C02 in-scope list still uses the old name.",
+   "sources": [
+    "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F642",
+   "where": "quick 1/4",
+   "claim": "Relocate là cách migration nhanh nhất; Rehost không được AWS mô tả là nhanh nhất.",
+   "result": "fixed",
+   "quote": "Relocate is the quickest way to migrate and operate your workload in the cloud",
+   "note": "Added Dec 2026 after the deep content review.",
+   "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F643",
+   "where": "quick 4/3",
+   "claim": "Developer, Business và Enterprise On-Ramp ngừng từ 1/1/2027; khách hàng Enterprise On-Ramp được nâng lên Enterprise Support; Enterprise Support vẫn là gói hiện hành.",
+   "result": "fixed",
+   "watch": [
+    "Developer Support will be discontinued January 1, 2027",
+    "Business Support will be discontinued January 1, 2027",
+    "On January 1, 2027, AWS will discontinue Enterprise On-Ramp"
+   ],
+   "note": "Added Dec 2026 after the deep content review.",
+   "sources": [
+    "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F644",
+   "where": "quick 1/1",
+   "claim": "Economies of scale: mức dùng của hàng trăm nghìn khách hàng được gộp lại nên giá pay-as-you-go thấp hơn.",
+   "result": "fixed",
+   "quote": "Because usage from hundreds of thousands of customers is aggregated in the cloud",
+   "note": "Added Dec 2026 after the deep content review.",
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
    ],
    "checks": 1
   }

@@ -57,7 +57,7 @@
   { name: "AWS Backup", d: 3, vi: "Sao lưu tập trung cho nhiều dịch vụ.", confuse: "Elastic Disaster Recovery" },
   { name: "AWS Elastic Disaster Recovery", d: 3, vi: "Replicate server liên tục, phục hồi nhanh khi có thảm họa.", confuse: "AWS Backup" },
   { name: "AWS DMS / AWS SCT", d: 3, vi: "DMS: chuyển dữ liệu DB (có replicate liên tục). SCT: chuyển đổi schema giữa các loại DB.", confuse: "Nhầm lẫn giữa DMS và SCT" },
-  { name: "AWS Application Migration Service", d: 3, vi: "Rehost (lift-and-shift) server lên AWS.", confuse: "DMS" },
+  { name: "AWS Application Migration Service", d: 3, vi: "Rehost (lift-and-shift) server lên AWS. Từ 6/2026 đổi tên thành AWS Transform MGN.", confuse: "DMS" },
   { name: "AWS Application Discovery Service", d: 3, vi: "Thu thập thông tin server tại chỗ để lập kế hoạch migration. Ngừng nhận khách hàng mới từ 11/2025 (thay bằng AWS Transform).", confuse: "Migration Evaluator" },
   { name: "AWS Migration Hub", d: 3, vi: "Theo dõi tiến độ migration tập trung. Ngừng nhận khách hàng mới từ 11/2025 (thay bằng AWS Transform).", confuse: "" },
   { name: "Migration Evaluator", d: 3, vi: "Xây dựng business case, dự toán chi phí khi chuyển lên AWS.", confuse: "Pricing Calculator" },

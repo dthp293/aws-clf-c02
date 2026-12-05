@@ -31,7 +31,7 @@
   { term: "provisioning", vi: "cấp phát, chuẩn bị sẵn tài nguyên", hint: "“without provisioning” → serverless" },
   { term: "serverless", vi: "không cần quản lý máy chủ", hint: "Lambda, Fargate, DynamoDB, S3" },
   { term: "rarely accessed", vi: "hiếm khi truy cập", hint: "S3 IA / Glacier" },
-  { term: "archive", vi: "lưu trữ lâu dài", hint: "S3 Glacier" },
+  { term: "archive", vi: "lưu trữ lâu dài", hint: "Các lớp S3 Glacier (Instant / Flexible Retrieval / Deep Archive)" },
   { term: "retrieval time", vi: "thời gian lấy dữ liệu ra", hint: "Chấp nhận chờ lâu → Glacier Deep Archive" },
   { term: "MOST cost-effective", vi: "tiết kiệm chi phí nhất", hint: "Chọn đáp án rẻ nhất mà vẫn đáp ứng yêu cầu" },
   { term: "fully managed", vi: "AWS quản lý hoàn toàn", hint: "" },
