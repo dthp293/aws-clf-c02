@@ -257,6 +257,7 @@ That runs ESLint and every test in `tests/`. npm is only used for lint and tests
 | `i18n/en/`, `i18n/ja/` | English / Japanese editions. Each has `ui.js` (UI), `data.js` (domains, vocabulary, services, quick summaries), `q-1.js` … `q-8.js` (explanations; the ja edition also has the question text and options) and `course-a.js` … `course-f.js` (lessons). Details: `i18n/FILES.txt` |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA and offline mode |
 | `tests/`, `eslint.config.js`, `package.json` | Automated checks (`npm run check`), run by GitHub Actions on every PR (`.github/workflows/ci.yml`). Not used by the site. |
+| `scripts/` | Maintainer tools: `facts-watch.js` (weekly check of the AWS source pages), `i18n-stamp.js` (`npm run i18n:stamp`), `sw-stamp.js` (`npm run sw:stamp`). Not used by the site. |
 
 ### Adding a question
 
@@ -272,7 +273,9 @@ Each question is an object:
 - **`why`:** must have as many entries as `opts`, in the same order. Each entry gives a reason, not just "Wrong.".
 - **Where:** add it to `content/questions/d<N>.js` for its domain, or `content/exam/d<N>.js` for the mock-exam pool (id starting with `x`).
 - **Tags:** add the question to `content/tags.js`, e.g. `"d3-200": ["3.6", "3-6"]` (task statement, lesson). Mock-exam pool questions (ids starting with `x`) use `null` as the lesson.
-- **New file:** add a `<script>` tag to `index.html` (content before `js/`), add the file to `FILES` in `sw.js`, and bump `VERSION`. Any change to a file the site loads also needs a `VERSION` bump so installed apps update.
+- **New file:** add a `<script>` tag to `index.html` (content before `js/`), add the file to `FILES` in `sw.js`, bump `VERSION` and run `npm run sw:stamp`.
+- **Service worker version:** installed apps serve the files in `FILES` (code, styles, Vietnamese content, `i18n/vi/ui.js`, icons) only from the cache of their `VERSION`, so any change to one of them needs a `VERSION` bump in `sw.js`, then `npm run sw:stamp`. `tests/sw-stamp.test.js` fails if you forget. The `i18n/en` and `i18n/ja` files are not in `FILES` and need no bump.
+- **Security:** `index.html` has a Content Security Policy that allows only the site's own scripts and its one inline script, by hash. Don't add inline `on…=` handlers or scripts from other sites; if you edit the inline script, update the hash (`tests/csp.test.js` prints the new one).
 - **Translations:**
   - Add `"d3-200": { exp: "…", why: ["…", …] }` to any `i18n/<lang>/q-*.js` file; the `ja` entry also needs `q` and `opts`.
   - Until then, the English/Japanese editions show the Vietnamese explanation.
@@ -294,7 +297,7 @@ Each question is an object:
   - A file that fails to load is skipped and Vietnamese is used instead.
 - Each file writes into `window.CLF_I18N[lang]` = `{ ui, q, course, lessons, glossary, services, domains }`.
 - **UI strings** use `t('key', { params })`, which looks up the chosen language, then Vietnamese, then returns the key itself. `{name}` is a parameter and `{n?one:many}` picks singular/plural. **New strings need the same key in all three** `i18n/vi|en|ja/ui.js` files.
-- **Caching:** changing files in `i18n/` also needs a `VERSION` bump in `sw.js`. The `i18n/en` and `i18n/ja` files aren't in `FILES`; the service worker caches them only when a user picks that language.
+- **Caching:** only `i18n/vi/ui.js` is in `FILES`, so only a change to it needs a `VERSION` bump (plus `npm run sw:stamp`). The `i18n/en` and `i18n/ja` files are fetched network-first and cached only when a user picks that language, so they need no bump.
 
 ### Deploy
 

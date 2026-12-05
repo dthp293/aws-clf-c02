@@ -189,6 +189,7 @@ Kiểm tra trước khi tạo PR (giống CI trên GitHub): `npm install` một 
 | `i18n/en/`, `i18n/ja/` | Bản English / 日本語: `ui.js` (giao diện), `data.js` (domain, từ vựng, dịch vụ, tóm tắt nhanh), `q-1.js` … `q-8.js` (giải thích câu hỏi), `course-a.js` … `course-f.js` (bài học). Chi tiết: `i18n/FILES.txt` |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA và chế độ offline |
 | `tests/`, `eslint.config.js`, `package.json` | Kiểm tra tự động (`npm run check`), chạy trên GitHub Actions ở mỗi PR (`.github/workflows/ci.yml`). Website không dùng tới |
+| `scripts/` | Công cụ cho người duy trì: `facts-watch.js` (kiểm tra hằng tuần các trang nguồn AWS), `i18n-stamp.js` (`npm run i18n:stamp`), `sw-stamp.js` (`npm run sw:stamp`). Website không dùng tới |
 
 ### Thêm câu hỏi
 Mỗi câu là một object:
@@ -201,7 +202,9 @@ Mỗi câu là một object:
 - `why` phải có số phần tử bằng `opts` và cùng thứ tự; mỗi dòng nêu lý do, không chỉ ghi "Sai.".
 - Câu luyện tập thêm vào `content/questions/d<N>.js` theo domain; câu cho kho thi thử (id bắt đầu bằng `x`) thêm vào `content/exam/d<N>.js`.
 - Thêm nhãn trong `content/tags.js`: `"d3-200": ["3.6", "3-6"]` (task statement, bài học). Với câu trong kho thi thử (id bắt đầu bằng `x`), bài học phải là `null`.
-- Thêm **file mới** thì phải thêm thẻ `<script>` vào `index.html` (nội dung đặt trước `js/`), thêm tên file vào `FILES` trong `sw.js`, và tăng `VERSION`. Sửa bất kỳ file nào website nạp cũng phải tăng `VERSION` để app đã cài cập nhật.
+- Thêm **file mới** thì phải thêm thẻ `<script>` vào `index.html` (nội dung đặt trước `js/`), thêm tên file vào `FILES` trong `sw.js`, tăng `VERSION` rồi chạy `npm run sw:stamp`.
+- **Phiên bản service worker:** app đã cài chỉ lấy các file trong `FILES` (code, CSS, nội dung tiếng Việt, `i18n/vi/ui.js`, icon) từ bộ nhớ đệm của đúng `VERSION`, nên sửa bất kỳ file nào trong đó cũng phải tăng `VERSION` trong `sw.js` rồi chạy `npm run sw:stamp`. Quên thì `tests/sw-stamp.test.js` báo lỗi. File `i18n/en`, `i18n/ja` không nằm trong `FILES` nên không cần tăng.
+- **Bảo mật:** `index.html` có Content Security Policy, chỉ cho chạy script của chính site và một script inline (theo hash). Không thêm handler inline `on…=` hay script từ site khác; sửa script inline thì cập nhật hash (`tests/csp.test.js` in ra hash mới).
 - Câu mới chưa có bản dịch thì bản English / 日本語 hiển thị giải thích tiếng Việt; thêm `"d3-200": { exp: "…", why: ["…", …] }` vào một file `i18n/<lang>/q-*.js` bất kỳ (bản `ja` thêm cả `q` và `opts`: đề và các lựa chọn bằng tiếng Nhật). `npm test` sẽ báo câu nào còn thiếu bản dịch.
 - Sau khi sửa phần văn bản có bản dịch (giải thích, bài học, từ vựng, thẻ dịch vụ, tóm tắt nhanh), cập nhật `i18n/en` và `i18n/ja` rồi chạy `npm run i18n:stamp`. `npm test` báo lỗi khi bản dịch cũ hơn nguồn tiếng Việt (`tests/i18n-stamps.json`); xem mục "Keeping translations in sync" trong CONTRIBUTING.md.
 
@@ -216,7 +219,7 @@ Mỗi câu là một object:
 - Khi mở trang, app (`js/main.js`) đọc `settings.ui` (`vi` | `en` | `ja`). Với `en`/`ja`, app chèn 16 thẻ `<script>` của `i18n/<lang>/` (danh sách `I18N_FILES` trong `js/i18n.js`, trùng với `i18n/FILES.txt`) rồi mới vẽ trang. File nào lỗi thì bỏ qua và dùng tiếng Việt.
 - Mỗi file ghi vào `window.CLF_I18N[lang]` = `{ ui, q, course, lessons, glossary, services, domains }`.
 - Chuỗi giao diện dùng `t('khóa', { tham số })`: tìm ở ngôn ngữ đang chọn → tiếng Việt → chính khóa. Cú pháp `{tên}` là tham số, `{n?một:nhiều}` chọn số ít/số nhiều. **Thêm chuỗi mới thì thêm cùng khóa vào cả 3 file** `i18n/vi|en|ja/ui.js`.
-- Đổi nội dung các file trong `i18n/` cũng phải tăng `VERSION` trong `sw.js`. File `i18n/en`, `i18n/ja` không nằm trong `FILES`: service worker chỉ lưu chúng khi người dùng chọn ngôn ngữ đó.
+- Trong `i18n/`, chỉ `i18n/vi/ui.js` nằm trong `FILES`, nên chỉ sửa file này mới phải tăng `VERSION` (và chạy `npm run sw:stamp`). File `i18n/en`, `i18n/ja` được tải từ mạng trước, chỉ được lưu khi người dùng chọn ngôn ngữ đó, nên không cần tăng.
 
 ### Deploy
 Repo dùng **GitHub Pages** (nhánh `main`, thư mục gốc). Chỉ cần `git push` là website tự cập nhật sau khoảng 1 phút.
