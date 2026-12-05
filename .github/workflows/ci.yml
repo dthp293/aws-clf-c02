@@ -9,10 +9,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  # Cancel an older run only for pull requests (a new push replaces it). On main every merge keeps its own run, so
-  # each commit that GitHub Pages deploys has a CI result.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Pull requests share one group per PR, so a new push cancels the older run. Each push to main gets its own group
+  # (the run id): a concurrency group keeps only one pending run and replaces it when a newer one arrives, even with
+  # cancel-in-progress off, so a shared group for main would still drop the CI result of a merge in a quick series.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   check:
