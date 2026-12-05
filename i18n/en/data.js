@@ -217,7 +217,10 @@ Object.assign(L.services,{
 "AWS Prescriptive Guidance":{desc:"Proven strategies, guides, and patterns.",confuse:""},
 "AWS Professional Services":{desc:"AWS's own team of experts that helps with large projects.",confuse:"APN"},
 "AWS Partner Network (APN)":{desc:"The partner network: system integrators and ISVs.",confuse:"Professional Services"},
-"AWS Trust & Safety":{desc:"Receives reports of abuse of AWS resources.",confuse:""}
+"AWS Trust & Safety":{desc:"Receives reports of abuse of AWS resources.",confuse:""},
+"Amazon Lightsail":{desc:"Simple VPS for small websites: a bundle of a virtual server, SSD storage, and the other pieces you need for a low, predictable monthly price.",confuse:"EC2 (more flexible, billed per component)"},
+"Amazon S3 Glacier":{desc:"S3 storage classes for low-cost, long-term data that is rarely accessed: Glacier Instant Retrieval (milliseconds), Flexible Retrieval (minutes to 12 hours), Deep Archive (lowest cost, retrieval within 12–48 hours).",confuse:"S3 Standard-IA (infrequent access, but not archival)"},
+"AWS Auto Scaling":{desc:"Configures scaling in one place (scaling plans) for several resource types: EC2 Auto Scaling groups, Spot Fleets, Amazon ECS, DynamoDB, and Aurora replicas.",confuse:"Amazon EC2 Auto Scaling (scales EC2 only)"}
 });
 L.lessons[1]=[
 {t:"About the CLF-C02 exam (per the Exam Guide)",h:`
@@ -427,7 +430,7 @@ L.lessons[3]=[
 <tr><td>AWS PrivateLink</td><td>Private access to services, without going over the internet</td></tr>
 <tr><td>Site-to-Site VPN / Client VPN</td><td>Connect a whole network / individual users</td></tr></table>`},
 {t:"Management & governance",h:`
-<table><tr><th>Service</th><th>What it does</th></tr>
+<table><tr><th>Service</th><th>What it does</th></tr><tr><td>Tag Editor / AWS Resource Groups</td><td>Tag resources in bulk; group resources by tag</td></tr>
 <tr><td>AWS Control Tower</td><td>Multi-account landing zone built on best practices</td></tr>
 <tr><td>AWS Organizations</td><td>Manages multiple accounts, SCPs, consolidated billing</td></tr>
 <tr><td>AWS Service Catalog</td><td>A catalog of approved internal IT products</td></tr>
