@@ -60,7 +60,9 @@ function firstLang(list) {
 function normalize(s) {
   if (!isObj(s)) s = {};
   const out = clone(DEFAULTS);
-  const objMap = (v, f) => { const o = {}; if (isObj(v)) Object.keys(v).forEach(k => { const x = f(v[k]); if (x !== undefined) o[k] = x; }); return o; };
+  // Bỏ qua __proto__ / constructor / prototype: một file nhập cố ý có các khóa này không được đổi prototype của dữ liệu
+  const UNSAFE = new Set(['__proto__', 'constructor', 'prototype']);
+  const objMap = (v, f) => { const o = {}; if (isObj(v)) Object.keys(v).forEach(k => { if (UNSAFE.has(k)) return; const x = f(v[k]); if (x !== undefined) o[k] = x; }); return o; };
   const ac = v => {
     if (!isObj(v)) return undefined;
     const o = { a: num(v.a), c: num(v.c) };
@@ -123,7 +125,7 @@ function normalize(s) {
   }
   // Dữ liệu do bản app MỚI HƠN ghi (v lớn hơn): giữ các khóa bản này chưa biết, để một bản cũ còn trong cache không
   // xóa mất chúng. Dữ liệu khác (kể cả file nhập) chỉ giữ các khóa đã biết.
-  if (num(s.v) > STATE_V) Object.keys(s).forEach(k => { if (!(k in out) && !['__proto__', 'constructor', 'prototype'].includes(k)) out[k] = s[k]; });
+  if (num(s.v) > STATE_V) Object.keys(s).forEach(k => { if (!(k in out) && !UNSAFE.has(k)) out[k] = s[k]; });
   out.v = Math.max(STATE_V, num(s.v));
   return out;
 }
