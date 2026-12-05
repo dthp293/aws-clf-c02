@@ -41,10 +41,11 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v4.4.0, pinned by SHA (Dependabot updates it)
+      # Actions are pinned by commit SHA; Dependabot updates the SHA and the "# vX.Y.Z" comment together (keep that exact form).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false   # the token is not left in .git/config while the script fetches web pages
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v4.4.0, pinned by SHA (Dependabot updates it)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Check source pages, quotes and watch terms
