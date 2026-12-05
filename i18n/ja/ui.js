@@ -61,7 +61,7 @@ Object.assign(L.ui,{
   'home.weakTasks': '🎯 重点的に取り組むべきタスク', 'home.practiceNow': '今すぐ演習', 'home.fullStats': '詳しい統計を見る →',
   'home.byDomain': '分野別の進捗', 'home.howto': 'このサイトの使い方',
   'home.howto1': '📅 <b>今日の学習</b>では、問題・試験キーワード・サービスカードを<b>間隔反復 (SRS)</b> で組み合わせて出題します。間違えたカードは 10 分後に再出題され、正解したカードは 1 日、4 日、10 日…と間隔が延びていきます。学習済みのカードは期限が来たときだけ再出題されます。スケジュール外でさらに演習したい場合は<a href="#/review/free">自由演習</a>（専用スケジュール）を使ってください。',
-  'home.howto2': '🟨 問題文中の<span class="kw" tabindex="0" data-k="most cost-effective">ハイライト</span>された語は重要なキーワードです。マウスを重ねるかタップすると、その意味と、何を示唆することが多いかを確認できます。',
+  'home.howto2': '🟨 問題文中の<span class="kw" data-k="most cost-effective">ハイライト</span>された語は重要なキーワードです。マウスを重ねるかタップすると、その意味と、何を示唆することが多いかを確認できます。',
   'home.howto3': '🌐 言語（Tiếng Việt / English / 日本語）は<a href="#/settings">設定</a>で変更できます。日本語版では、問題文と選択肢も本試験の日本語版と同じく AWS の公式日本語用語で表示されます（サービス名は英語のまま）。',
   'home.howto4': '学習の進捗はこのブラウザにのみ保存されます。バックアップするには「設定 → データをエクスポート」を使ってください。',
 
@@ -131,6 +131,9 @@ Object.assign(L.ui,{
   'set.export': 'データをエクスポート (.json)', 'set.import': 'データをインポート', 'set.reset': 'すべての進捗を消去',
   'set.saved': '保存しました。', 'set.npdKeep': '1 日 {n} 枚のままにしました（空欄は無効です）。',
   'set.imported': '✅ データをインポートしました。', 'set.badFile': '❌ 無効なファイルです。',
+  'set.importConfirm': '現在のデータをすべてこのファイルの内容に置き換えますか？\n\nファイル: 学習済みカード {cards} 枚、模擬試験 {exams} 回、言語 {lang}\n現在: 学習済みカード {curCards} 枚、模擬試験 {curExams} 回\n\nこの操作は元に戻せません。',
+  'save.failed': '⚠️ このブラウザに進捗を保存できませんでした（保存容量の不足、または保存がブロックされています）。進捗を失わないよう、ファイルにエクスポートしてください。',
+  'save.export': 'データをエクスポート', 'save.dismiss': '閉じる',
   'set.resetConfirm': '学習の進捗（SRS カード、自由演習のスケジュール、統計、完了したレッスン、模擬試験の履歴、進行中の模擬試験）をすべて消去しますか？ 設定は保持されます。この操作は元に戻せません。',
   'set.resetDone': '進捗を消去しました。',
 
@@ -248,5 +251,13 @@ Object.assign(L.ui,{
   'lesson.quizLeft': '残りの {n} 問は学習済みで、まだ復習の期限が来ていません。',
   'lesson.quizNone': 'このレッスンの {n} 問はすべて学習済みで、まだ復習の期限が来ていません。',
   'lesson.quizNext': '次の期限: <b>{when}</b>。',
-  'lesson.quizFree': 'さらに演習するには: <a href="#/review/free">自由演習</a>。'
+  'lesson.quizFree': 'さらに演習するには: <a href="#/review/free">自由演習</a>。',
+  // スクリーンリーダー、レッスンの演習終了時、初回利用、バックアップのお知らせ
+  'q.srRight': '正解', 'q.srWrong': 'あなたの解答・不正解',
+  'session.nextLesson': '次のレッスン: {id} →', 'session.backLesson': '← レッスン {id} に戻る',
+  'home.firstRun': '👋 <b>はじめての方へ:</b> まず最初のレッスンを学習し、その後は毎日<b>今日の学習</b>に取り組みましょう。',
+  'backup.ago': '前回のバックアップ: <b>{n} 日前</b>。学習の進捗はこのブラウザにのみ保存されます。',
+  'backup.never': 'まだ進捗をバックアップしていません。進捗はこのブラウザにのみ保存されます。',
+  'backup.export': 'データをエクスポート', 'backup.later': 'あとで',
+  'backup.last': '前回のエクスポート: {date}。', 'backup.none': 'まだデータをエクスポートしていません。'
 });})();
