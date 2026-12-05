@@ -7,7 +7,7 @@ Website tự học cá nhân để ôn thi **AWS Certified Cloud Practitioner (C
 👉 **Mở website:** https://dthp293.github.io/aws-clf-c02/
 
 - 39 bài học (khoảng 57.000 từ): nền tảng IT → 4 domain của đề thi → 5 bài thực hành
-- 357 câu luyện tập + 195 câu **kho đề thi thử riêng** (đủ cho 3 đề 65 câu hoàn toàn mới, không lẫn vào phần luyện tập)
+- 387 câu luyện tập + 199 câu **kho đề thi thử riêng** (đủ cho 3 đề 65 câu hoàn toàn mới, không lẫn vào phần luyện tập)
 - Ôn tập theo **lặp lại ngắt quãng (SRS)**, thi thử 65 câu / 90 phút, thống kê theo task statement
 - Chạy **offline** trên điện thoại (PWA), không cần tài khoản, dữ liệu lưu ngay trên máy
 - Giao diện **Tiếng Việt / English / 日本語** (chọn trong Cài đặt)
@@ -52,15 +52,19 @@ Website tự học cá nhân để ôn thi **AWS Certified Cloud Practitioner (C
 ## 3. Hướng dẫn sử dụng
 
 ### 🏠 Trang chủ
+- **Lần đầu mở:** khi chưa học xong bài đầu tiên và chưa ôn gì, nút chính là **Bắt đầu học: bài 0-1** và phần Cách dùng nằm ở đầu trang. Sau đó trang hiển thị như mô tả bên dưới.
 - **Thẻ đến hạn ôn / thẻ mới hôm nay:** số thẻ của phiên Ôn hôm nay. Bấm **Bắt đầu ôn** để vào phiên.
 - **Thẻ đã học**, **ngày liên tiếp** (chuỗi ngày có học), **ngày đến kỳ thi** (nếu đã nhập ngày thi).
 - **Thi thử gần nhất:** % đúng của đề gần nhất và **ước tính mức sẵn sàng**. Bấm để xem kết quả.
 - **Gợi ý tốc độ học:** chỉ hiện khi có ngày thi và số thẻ mới hiện tại không kịp. Trong 7 ngày cuối trước kỳ thi, app không gợi ý thêm thẻ mới.
 - **🎯 Task cần ôn nhiều nhất:** 3 task có tỷ lệ đúng gần đây thấp nhất, kèm nút **Luyện ngay**.
 - **Tiến độ theo domain:** số câu đã học và tỷ lệ đúng (theo 3 lần trả lời gần nhất của mỗi câu).
+- **💾 Nhắc sao lưu:** hiện khi bạn đã có tiến độ mà 14 ngày chưa xuất dữ liệu. Bấm **Xuất dữ liệu** để lưu file, hoặc **Để sau** để ẩn trong 14 ngày.
+- **Trên điện thoại:** menu ở đầu trang nằm trên một hàng; vuốt ngang để tới các trang còn lại.
 
 ### 📚 Bài học
 - **Khóa học:** học theo thứ tự. Mỗi bài có: mục tiêu → giải thích từ gốc, ví dụ đời thường, câu chuyện tiệm bánh *BánhNgon* xuyên suốt → khung **🎯 Đề thi hay hỏi** và **⚠️ Bẫy hay gặp** → tóm tắt và bảng thuật ngữ.
+- **Luyện câu của bài:** làm xong các câu luyện tập của một bài, màn hình kết thúc có lối về bài đó và sang bài tiếp theo.
 - **📋 Tóm tắt nhanh:** bảng tra cứu ngắn gọn để ôn lại sau khi đã học bài chi tiết.
 - **🛠️ Thực hành (tùy chọn):** 5 bài thực hành trên tài khoản AWS thật. **Luôn làm theo phần dọn dẹp ở cuối mỗi bài** để tránh phát sinh chi phí. Đọc kỹ cảnh báo về Free Tier ở bài 5-1.
 
@@ -69,6 +73,7 @@ Mỗi phiên trộn câu hỏi, từ vựng đề thi và thẻ dịch vụ AWS:
 
 **Cách làm một thẻ:**
 - **Câu hỏi:** chọn đáp án (phím A–F), bấm **Kiểm tra** (Enter).
+  - **Chỉ dùng bàn phím:** Tab đi qua các lựa chọn; Space (hoặc Enter) chọn lựa chọn đang focus, Enter trên lựa chọn đã chọn sẽ kiểm tra đáp án. Trình đọc màn hình đọc mỗi lựa chọn là nút radio hoặc checkbox, và báo kết quả đúng/sai.
   - **Đúng:** app tự xếp lịch **Tốt** ngay, nên rời trang lúc này vẫn được tính. Thấy câu khó hay quá dễ thì bấm **Khó** hoặc **Dễ**; mỗi nút ghi ngày sẽ ôn lại. Enter = **Tốt** và sang thẻ tiếp.
   - **Sai:** đọc giải thích của từng đáp án rồi bấm **Tiếp tục** (Enter). Thẻ hẹn ôn lại sau **10 phút**; nếu phiên kết thúc trước đó, thẻ chờ tới phiên sau.
 - **Từ vựng / dịch vụ:** tự nhớ nghĩa, bấm **Lật thẻ** (Space), rồi tự chấm **Lại / Khó / Tốt / Dễ** (phím 1–4).
@@ -98,11 +103,11 @@ Khi đã ôn xong mà vẫn muốn luyện thêm, mở **Ôn hôm nay → Luyệ
 ### 📝 Thi thử
 **Trước khi thi**
 - Đề gồm 65 câu / 90 phút, chia đúng tỷ trọng **16 / 19 / 22 / 8** câu theo 4 domain, và các task trong mỗi domain cũng theo đúng tỷ lệ. Bật **ESL +30 phút** nếu bạn đăng ký hỗ trợ này khi đặt lịch thi.
-- Câu hỏi lấy từ **kho đề riêng 195 câu**, **không xuất hiện khi luyện tập**, nên điểm phản ánh năng lực chứ không phải trí nhớ. Kho đủ cho **3 đề hoàn toàn mới**; trang Thi thử cho biết còn bao nhiêu.
+- Câu hỏi lấy từ **kho đề riêng 199 câu**, **không xuất hiện khi luyện tập**, nên điểm phản ánh năng lực chứ không phải trí nhớ. Kho đủ cho **3 đề hoàn toàn mới**; trang Thi thử cho biết còn bao nhiêu.
 - Mỗi đề làm xong sẽ dùng hết các câu mới của nó, nên hãy **để dành đề mới cho 1–2 tuần cuối** để đo mức sẵn sàng.
 
 **Trong khi thi**
-- Chuyển qua lại giữa các câu, **đánh dấu** câu để xem lại. Phím tắt: A–F chọn đáp án, ←/→ chuyển câu, **M** đánh dấu. Câu chọn nhiều đáp án mà chọn chưa đủ hiện viền nét đứt và được nhắc khi nộp bài.
+- Chuyển qua lại giữa các câu, **đánh dấu** câu để xem lại. Phím tắt: A–F chọn đáp án, ←/→ chuyển câu, **M** đánh dấu (cũng có thể dùng Tab + Space/Enter để chọn). Thanh ghi số câu, đồng hồ, nút **Đánh dấu** và **Nộp bài** luôn nằm ở đầu màn hình khi cuộn; trên điện thoại, menu của trang được ẩn cho tới khi thi xong. Câu chọn nhiều đáp án mà chọn chưa đủ hiện viền nét đứt và được nhắc khi nộp bài.
 - **Hết giờ** thì bài tự nộp, như thi thật.
 - **Bỏ dở** (đóng tab, máy ngủ… lúc hết giờ): nếu đã trả lời đủ ít nhất một nửa số câu thì bài được nộp, ngược lại bài bị hủy. Câu bạn chưa mở tới vẫn là câu mới.
 - **Hủy bài thi:** không lưu điểm, nhưng mọi câu đã xem vẫn được tính cho mức sẵn sàng (câu chưa trả lời đủ tính là sai). Vì vậy không thể chỉ làm câu chắc chắn rồi hủy.
@@ -119,6 +124,7 @@ Khi đã ôn xong mà vẫn muốn luyện thêm, mở **Ôn hôm nay → Luyệ
 - Ngưỡng đậu thật là 700/1000 trên thang điểm scaled, không quy đổi trực tiếp từ % đúng; nhắm 80% để có khoảng an toàn.
 
 ### 🌐 Ngôn ngữ giao diện (Tiếng Việt / English / 日本語)
+- Lần đầu mở, trang dùng ngôn ngữ của trình duyệt nếu đó là tiếng Việt, tiếng Anh hoặc tiếng Nhật; còn lại dùng tiếng Việt. Khi bạn đã chọn ngôn ngữ thì lựa chọn đó được giữ.
 - Chọn ở **Cài đặt → Ngôn ngữ giao diện**. Trang sẽ tải lại; tiến độ học giữ nguyên và dùng chung cho mọi ngôn ngữ.
 - Ở bản **English**: câu hỏi và đáp án giữ nguyên tiếng Anh như đề thật.
 - Ở bản **日本語**: câu hỏi và đáp án cũng được dịch sang tiếng Nhật, theo thuật ngữ chính thức của AWS (vì kỳ thi CLF-C02 có bản tiếng Nhật). Chế độ **Luyện đọc đề** (đọc đề tiếng Anh) không có ở bản này.
@@ -127,7 +133,7 @@ Khi đã ôn xong mà vẫn muốn luyện thêm, mở **Ôn hôm nay → Luyệ
 
 ### 🔤 Hỗ trợ tiếng Anh
 - **3 chế độ ngôn ngữ** (Cài đặt, chỉ ở bản Tiếng Việt): *Song ngữ* → *Ưu tiên tiếng Anh* (bấm để xem bản dịch) → *Chỉ tiếng Anh*.
-- **Từ khóa tô màu** trong đề: rê chuột hoặc chạm vào để xem nghĩa tiếng Việt và gợi ý dịch vụ.
+- **Từ khóa tô màu** trong đề: rê chuột hoặc chạm vào để xem nghĩa tiếng Việt và gợi ý dịch vụ. Dùng bàn phím thì tra từ ở trang Từ vựng.
 - Trang **Từ vựng**: tra cứu từ khóa đề thi và hơn 100 dịch vụ AWS, mỗi dịch vụ ghi kèm "hay nhầm với".
 
 ### 📱 Cài lên điện thoại và dùng offline
@@ -137,7 +143,8 @@ Khi đã ôn xong mà vẫn muốn luyện thêm, mở **Ôn hôm nay → Luyệ
 
 ### 💾 Sao lưu tiến độ (quan trọng)
 Tiến độ học **chỉ lưu trong trình duyệt/thiết bị đang dùng**, không tự đồng bộ giữa các máy.
-- **Cài đặt → Xuất dữ liệu (.json)** để sao lưu; **Nhập dữ liệu** trên máy khác để tiếp tục.
+- **Cài đặt → Xuất dữ liệu (.json)** để sao lưu; **Nhập dữ liệu** trên máy khác để tiếp tục. Trang Cài đặt ghi ngày xuất gần nhất, và Trang chủ nhắc bạn khi 14 ngày chưa xuất.
+- **Giữ dữ liệu:** sau phiên học đầu tiên (hoặc khi cài app), trang xin trình duyệt không tự xóa dữ liệu. Firefox sẽ hỏi bạn có cho phép không; trình duyệt khác tự quyết định. Việc này không thay cho sao lưu.
 - Nên xuất dữ liệu định kỳ. Trên iPhone, nếu lâu ngày không mở ứng dụng, hệ điều hành có thể xóa dữ liệu của trang.
 - Mở app ở **nhiều tab trên cùng máy** thì các tab tự đồng bộ: tab này lưu thì tab kia đọc lại ngay (một phiên ôn đang dở ở tab kia sẽ bắt đầu lại từ dữ liệu mới).
 
@@ -196,12 +203,13 @@ Mỗi câu là một object:
 - Thêm nhãn trong `content/tags.js`: `"d3-200": ["3.6", "3-6"]` (task statement, bài học). Với câu trong kho thi thử (id bắt đầu bằng `x`), bài học phải là `null`.
 - Thêm **file mới** thì phải thêm thẻ `<script>` vào `index.html` (nội dung đặt trước `js/`), thêm tên file vào `FILES` trong `sw.js`, và tăng `VERSION`. Sửa bất kỳ file nào website nạp cũng phải tăng `VERSION` để app đã cài cập nhật.
 - Câu mới chưa có bản dịch thì bản English / 日本語 hiển thị giải thích tiếng Việt; thêm `"d3-200": { exp: "…", why: ["…", …] }` vào một file `i18n/<lang>/q-*.js` bất kỳ (bản `ja` thêm cả `q` và `opts`: đề và các lựa chọn bằng tiếng Nhật). `npm test` sẽ báo câu nào còn thiếu bản dịch.
+- Sau khi sửa phần văn bản có bản dịch (giải thích, bài học, từ vựng, thẻ dịch vụ, tóm tắt nhanh), cập nhật `i18n/en` và `i18n/ja` rồi chạy `npm run i18n:stamp`. `npm test` báo lỗi khi bản dịch cũ hơn nguồn tiếng Việt (`tests/i18n-stamps.json`); xem mục "Keeping translations in sync" trong CONTRIBUTING.md.
 
 ### Độ chính xác của nội dung
 
-- **Sổ kiến thức:** `tests/facts.json` ghi lại những gì đã đối chiếu với trang chính thức của AWS: mọi câu có giá trị cụ thể (con số, giới hạn, giá, ngày tháng, tên gói hoặc tính năng) và mọi đáp án bị agent giải đề mù đặt nghi vấn. Mỗi mục có URL nguồn và cho biết cách kiểm tra: `checks: 2` là đã có người kiểm tra thứ hai xác nhận kèm trích dẫn nguyên văn, `checks: 1` là một người kiểm tra theo các trang của chủ đề, `indirect` là chỉ tìm được bằng chứng gián tiếp. Các câu còn lại (khái niệm, so sánh, dịch vụ nào dùng cho việc gì) đã được 4 người đọc soát toàn bộ; chỉ những câu bị đánh dấu hoặc không chắc mới được tra web lại (mục `concept:`). `tests/facts.test.js` báo lỗi nếu một giá trị lỗi thời trong danh sách `deny` xuất hiện lại (ví dụ giới hạn 15 phút cũ của Lambda).
+- **Sổ kiến thức:** `tests/facts.json` ghi lại những gì đã đối chiếu với trang chính thức của AWS: mọi câu có giá trị cụ thể (con số, giới hạn, giá, ngày tháng, tên gói hoặc tính năng) và mọi đáp án bị agent giải đề mù đặt nghi vấn. Mỗi mục có URL nguồn và cho biết cách kiểm tra: `checks: 2` là đã có người kiểm tra thứ hai xác nhận kèm trích dẫn nguyên văn, `checks: 1` là một người kiểm tra theo các trang của chủ đề, `indirect` là chỉ tìm được bằng chứng gián tiếp. Các câu còn lại (khái niệm, so sánh, dịch vụ nào dùng cho việc gì) đã được 4 người đọc soát toàn bộ; chỉ những câu bị đánh dấu hoặc không chắc mới được tra web lại (mục `concept:`). `tests/facts.test.js` báo lỗi nếu một giá trị lỗi thời trong danh sách `deny` xuất hiện lại (ví dụ giới hạn 15 phút cũ của Lambda), hoặc nếu một mục trỏ tới câu hỏi, bài học hay thẻ không còn tồn tại.
 - **Test nhất quán:** `tests/content-vi.test.js` kiểm tra nội dung tiếng Việt: đáp án, dấu "(Choose TWO.)", lý do cho từng lựa chọn và nhãn task.
-- **Theo dõi hằng tuần:** một GitHub Action chạy định kỳ mở lại các trang nguồn của AWS và kiểm tra câu trích dẫn còn trên trang không. Khi AWS thay đổi trang, nó mở một issue `facts-watch` liệt kê những điều cần kiểm tra lại.
+- **Theo dõi hằng tuần:** một GitHub Action chạy định kỳ mở lại các trang nguồn của AWS và kiểm tra câu trích dẫn nguyên văn hoặc các cụm từ `watch` của từng mục còn trên trang không (mục không có cả hai thì chỉ kiểm tra trang còn mở được; báo cáo ghi rõ số lượng). Khi AWS thay đổi trang, nó mở một issue `facts-watch` liệt kê những điều cần kiểm tra lại.
 - **Cách kiểm tra lại:** xem mục "Checking content accuracy" trong CONTRIBUTING.md.
 
 ### Đa ngôn ngữ (i18n)
