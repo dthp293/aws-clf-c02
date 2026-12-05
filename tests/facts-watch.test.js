@@ -1,7 +1,7 @@
 // Pure helpers of scripts/facts-watch.js (the weekly check of the AWS pages behind tests/facts.json).
 // No network: only the text normalization and the quote/watch matching are tested here.
 // Usage: node tests/facts-watch.test.js
-const { decode, norm, pageText, fragments, needles, missingFrom } = require('../scripts/facts-watch.js');
+const { decode, norm, pageText, fragments, needles, missingFrom, get, RETRY_STATUS } = require('../scripts/facts-watch.js');
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
 const eq = (a, b, m) => { const same = JSON.stringify(a) === JSON.stringify(b); ok(same, m + (same ? '' : ` — got ${JSON.stringify(a)}, expected ${JSON.stringify(b)}`)); };
@@ -46,5 +46,23 @@ eq(missingFrom({ quote: 'issued two minutes before the interruption' }, [p1, p2]
 eq(missingFrom({ quote: 'up to a 90% discount ... issued two minutes before' }, [p1, p2]).length, 1, 'missingFrom: a quote must be whole on one page (fragments spread over two pages do not pass)');
 eq(missingFrom({ quote: 'this text is gone' }, [p1, p2]), ['this text is gone'], 'missingFrom: a quote on no page is reported');
 
-console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
-process.exit(fails ? 1 : 0);
+// get(): temporary failures are retried after a pause; permanent ones are not; the retry budget caps the total
+const page = (status, text = '<p>ok</p>') => ({ ok: status >= 200 && status < 300, status, url: 'u', text: async () => text });
+const seq = list => { let i = 0; const calls = []; return { calls, fetch: async () => { const x = list[Math.min(i++, list.length - 1)]; calls.push(x); if (x instanceof Error) throw x; return page(x); } }; };
+const noWait = [], wait = ms => { noWait.push(ms); return Promise.resolve(); };
+(async () => {
+  let s = seq([404, 200]); let r = await get('u', s.fetch, wait, { left: 5 });
+  eq([r.status, r.attempts, s.calls.length], [200, 2, 2], 'get: a 404 that recovers is retried and counts as loaded');
+  s = seq([503, 502, 500]); r = await get('u', s.fetch, wait, { left: 5 });
+  eq([r.status, r.attempts], [500, 3], 'get: gives up after 3 attempts and reports the last status');
+  s = seq([new Error('reset'), 200]); r = await get('u', s.fetch, wait, { left: 5 });
+  eq([r.status, r.attempts], [200, 2], 'get: a network error is retried');
+  s = seq([403]); r = await get('u', s.fetch, wait, { left: 5 });
+  eq([r.status, r.attempts], [403, 1], 'get: a permanent error (403) is not retried');
+  const b = { left: 1 }; s = seq([404, 404, 404]); r = await get('u', s.fetch, wait, b);
+  eq([r.attempts, b.left], [2, 0], 'get: the shared retry budget caps retries across pages');
+  eq([RETRY_STATUS(404), RETRY_STATUS(429), RETRY_STATUS(503), RETRY_STATUS(403), RETRY_STATUS(200)], [true, true, true, false, false], 'RETRY_STATUS: 404, 429 and 5xx are retried');
+  eq(noWait.slice(0, 3), [5000, 5000, 20000], 'get: waits 5 s then 20 s between attempts');
+  console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
+  process.exit(fails ? 1 : 0);
+})();
