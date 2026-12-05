@@ -107,4 +107,7 @@
   { name: "AWS Professional Services", d: 4, vi: "Đội chuyên gia của AWS hỗ trợ dự án lớn.", confuse: "APN" },
   { name: "AWS Partner Network (APN)", d: 4, vi: "Mạng lưới đối tác: system integrators và ISVs.", confuse: "Professional Services" },
   { name: "AWS Trust & Safety", d: 4, vi: "Tiếp nhận báo cáo lạm dụng tài nguyên AWS.", confuse: "" },
+  { name: "Amazon Lightsail", d: 3, vi: "VPS đơn giản cho website nhỏ: gói gồm máy ảo, ổ SSD và các thành phần cần thiết với giá hằng tháng thấp, dễ dự đoán.", confuse: "EC2 (linh hoạt hơn, tính tiền theo từng thành phần)" },
+  { name: "Amazon S3 Glacier", d: 3, vi: "Các storage class của S3 để lưu dữ liệu lâu dài, ít truy cập, giá rẻ: Glacier Instant Retrieval (mili-giây), Flexible Retrieval (vài phút đến 12 giờ), Deep Archive (rẻ nhất, lấy trong 12–48 giờ).", confuse: "S3 Standard-IA (ít truy cập nhưng không phải lưu trữ dài hạn)" },
+  { name: "AWS Auto Scaling", d: 3, vi: "Cấu hình co giãn ở một nơi (scaling plan) cho nhiều loại tài nguyên: EC2 Auto Scaling group, Spot Fleet, Amazon ECS, DynamoDB, Aurora replica.", confuse: "Amazon EC2 Auto Scaling (chỉ co giãn EC2)" },
 ];

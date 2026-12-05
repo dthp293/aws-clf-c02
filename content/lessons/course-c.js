@@ -26,7 +26,7 @@
 <p>Bên trong mỗi Region có nhiều <b>Availability Zone</b> (AZ, vùng sẵn sàng). Một AZ là <b>một hoặc nhiều data center tách biệt</b>, có nguồn điện, hệ thống mạng và kết nối dự phòng riêng. Thông thường một Region có <b>ít nhất 3 AZ</b>.</p>
 <p>Điểm mấu chốt: các AZ trong cùng Region nằm cách nhau đủ xa để một sự cố (cháy, lụt, mất điện khu vực) ở AZ này không kéo theo AZ kia. Nói theo ngôn ngữ đề thi: các AZ <b>không dùng chung single point of failure</b> (điểm hỏng duy nhất). Đồng thời chúng vẫn đủ gần và nối với nhau bằng mạng tốc độ cao, độ trễ thấp, nên ứng dụng có thể chạy song song ở nhiều AZ một cách mượt mà.</p>
 
-<div class="flow"><span>Hạ tầng toàn cầu AWS</span><span>Region (vd: Singapore)</span><span>Nhiều AZ (thường ≥ 3)</span><span>Mỗi AZ = 1 hoặc nhiều data center</span></div>
+<p>Con số AWS công bố: mỗi Region có <b>tối thiểu 3 AZ</b>; các AZ cách nhau nhiều km nhưng đều nằm <b>trong phạm vi 100 km</b>, nối với nhau bằng cáp quang riêng có dự phòng. Vì vậy nếu cần một site dự phòng ở cách xa hàng trăm km (disaster recovery) thì phải dùng <b>Region thứ hai</b>, không phải thêm AZ. AWS cũng <b>không tự sao chép</b> tài nguyên sang Region khác: việc đó do bạn chủ động làm.</p><div class="flow"><span>Hạ tầng toàn cầu AWS</span><span>Region (vd: Singapore)</span><span>Nhiều AZ (thường ≥ 3)</span><span>Mỗi AZ = 1 hoặc nhiều data center</span></div>
 
 <h4>Multi-AZ: chống sự cố trong một Region</h4>
 <p>Nếu bạn chỉ chạy ứng dụng trên một máy chủ ở một AZ, khi AZ đó gặp sự cố thì ứng dụng "chết" theo. Cách làm chuẩn là đặt các bản sao ứng dụng ở <b>ít nhất 2 AZ</b>. Một AZ hỏng, AZ còn lại vẫn phục vụ khách. Đây chính là <b>high availability</b> (tính sẵn sàng cao).</p>
@@ -531,7 +531,7 @@
 <p>Lưu ý kỹ thuật: <b>mặc định</b> Auto Scaling chỉ dùng <b>EC2 status checks</b> (máy có đang chạy, phần cứng có lỗi không). Muốn Auto Scaling thay cả instance mà load balancer báo là không khỏe (ví dụ ứng dụng bị treo nhưng máy vẫn chạy), bạn phải <b>bật ELB health checks</b> cho Auto Scaling group.</p>
 <p>Tự phục hồi khi lỗi và tự điều chỉnh công suất theo nhu cầu chính là nguyên tắc của trụ cột <b>Reliability</b> trong Well-Architected Framework (bài 1-4): "automatically recover from failure", "stop guessing capacity", "scale horizontally". ELB + Auto Scaling trải nhiều AZ là cách hiện thực các nguyên tắc đó.</p>
 
-<h3>Elastic Load Balancing</h3>
+<p>Đừng nhầm tên: <b>Amazon EC2 Auto Scaling</b> chỉ co giãn số instance EC2. <b>AWS Auto Scaling</b> là dịch vụ riêng, dùng <b>scaling plan</b> để cấu hình co giãn ở một nơi cho nhiều loại tài nguyên: Auto Scaling group của EC2, Spot Fleet, task của Amazon ECS, bảng DynamoDB và Aurora read replica.</p><h3>Elastic Load Balancing</h3>
 <p>Khi có nhiều instance, khách truy cập vào đâu? Cần một "cửa vào" duy nhất phân phối yêu cầu cho các máy phía sau. Đó là <b>load balancer</b> (bộ cân bằng tải). Dịch vụ của AWS là <b>Elastic Load Balancing (ELB)</b>, được AWS quản lý và tự mở rộng theo lưu lượng.</p>
 <p>ELB liên tục làm <b>health check</b> (kiểm tra sức khỏe): định kỳ "hỏi thăm" từng instance. Instance nào không trả lời đúng sẽ bị coi là không khỏe, ELB ngừng gửi khách tới đó cho đến khi nó khỏe lại.</p>
 <p>Các loại load balancer chính:</p>

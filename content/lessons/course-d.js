@@ -721,9 +721,9 @@
 
 <div class="box example"><b>🍰 Ví dụ: BánhNgon</b><p>BánhNgon giờ có các tài khoản riêng cho Hà Nội, TP.HCM, Nhật Bản, thử nghiệm và production. Minh dùng <b>Control Tower</b> để dựng landing zone, bên dưới là <b>Organizations</b> gộp một hóa đơn chung. Một <b>SCP</b> chặn tài khoản thử nghiệm dùng các loại máy đắt tiền. Nhân viên mới muốn có máy chủ thử nghiệm thì chọn từ <b>Service Catalog</b>. Mùa Trung thu, Minh vào <b>Service Quotas</b> xin tăng giới hạn số máy EC2. <b>Systems Manager</b> tự vá tất cả máy chủ mỗi tuần. <b>Trusted Advisor</b> báo có mấy ổ EBS không gắn vào đâu, xóa đi tiết kiệm tiền; <b>Compute Optimizer</b> gợi ý hạ cỡ máy chạy web. Một hôm website chậm, Minh mở <b>AWS Health Dashboard</b> thấy AWS đang báo sự cố ở một AZ. Phòng kế toán dùng <b>License Manager</b> theo dõi license Windows Server. Mạng dùng chung được chia sẻ cho các tài khoản qua <b>AWS RAM</b>.</p></div>
 
-<h3>5. Bảng "cần gì → dùng gì"</h3>
+<p><b>Tag</b> là cặp key-value gắn vào tài nguyên (ví dụ Project=Web) để tổ chức, tìm kiếm và lọc tài nguyên. <b>Tag Editor</b> tìm tài nguyên ở một hoặc nhiều Region, kể cả tài nguyên <b>chưa có tag</b>, rồi thêm, sửa, xóa tag cho nhiều tài nguyên cùng lúc. <b>AWS Resource Groups</b> gom các tài nguyên trong cùng một Region thành một nhóm, dựa trên tag hoặc một CloudFormation stack, để xem và quản lý chung. Lưu ý: muốn tag hiện trong báo cáo chi phí thì vẫn phải kích hoạt nó làm cost allocation tag (bài 4-3).</p><h3>5. Bảng "cần gì → dùng gì"</h3>
 <table>
-<tr><th>Nhu cầu</th><th>Dịch vụ</th></tr>
+<tr><th>Nhu cầu</th><th>Dịch vụ</th></tr><tr><td>Tìm tài nguyên và gắn tag hàng loạt; gom tài nguyên thành nhóm</td><td>Tag Editor / AWS Resource Groups</td></tr>
 <tr><td>Quản lý tập trung nhiều tài khoản, một hóa đơn chung</td><td>AWS Organizations (consolidated billing)</td></tr>
 <tr><td>Giới hạn tối đa quyền cho tài khoản/OU</td><td>Service Control Policy (SCP)</td></tr>
 <tr><td>Dựng nhanh landing zone nhiều tài khoản theo best practice</td><td>AWS Control Tower</td></tr>

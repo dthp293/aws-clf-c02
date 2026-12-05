@@ -303,7 +303,7 @@
     {
       t: "Management & governance",
       h: `
-<table><tr><th>Dịch vụ</th><th>Chức năng</th></tr>
+<table><tr><th>Dịch vụ</th><th>Chức năng</th></tr><tr><td>Tag Editor / AWS Resource Groups</td><td>Gắn tag hàng loạt; gom tài nguyên thành nhóm theo tag</td></tr>
 <tr><td>AWS Control Tower</td><td>Landing zone nhiều tài khoản theo best practice</td></tr>
 <tr><td>AWS Organizations</td><td>Quản lý nhiều tài khoản, SCP, consolidated billing</td></tr>
 <tr><td>AWS Service Catalog</td><td>Danh mục IT nội bộ đã được duyệt</td></tr>
