@@ -1546,7 +1546,7 @@
       ["Enable automated backups with point-in-time recovery", "Bật automated backup với point-in-time recovery"],
     ],
     ans: [0],
-    exp: "Multi-AZ dùng cho high availability và failover tự động. Read replica dùng để tăng hiệu năng đọc. Backup dùng để khôi phục, phải làm thủ công.",
+    exp: "Multi-AZ dùng cho high availability và failover tự động. Read replica dùng để tăng hiệu năng đọc. Backup dùng để khôi phục; việc khôi phục từ backup phải làm thủ công (bản thân backup thì có thể tự động).",
     why: [
       "Đúng: Multi-AZ duy trì bản standby đồng bộ ở AZ khác và tự failover.",
       "Sai: read replica chủ yếu để đọc, lại cùng AZ nên không chịu được sự cố AZ.",

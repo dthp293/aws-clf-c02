@@ -15,7 +15,7 @@
       h: `
 <table><tr><th>Thuật ngữ</th><th>Ý nghĩa</th></tr>
 <tr><td><b>Trade fixed expense for variable expense</b></td><td>Không mua phần cứng trả trước, chỉ trả theo mức dùng</td></tr>
-<tr><td><b>Benefit from massive economies of scale</b></td><td>AWS mua số lượng lớn nên giá rẻ hơn cho mọi khách hàng</td></tr>
+<tr><td><b>Benefit from massive economies of scale</b></td><td>Mức dùng của hàng trăm nghìn khách hàng được gộp lại nên AWS đạt quy mô kinh tế lớn, giá pay-as-you-go thấp hơn tự làm</td></tr>
 <tr><td><b>Stop guessing capacity</b></td><td>Không cần đoán trước công suất, có thể co giãn theo nhu cầu</td></tr>
 <tr><td><b>Increase speed and agility</b></td><td>Tạo tài nguyên trong vài phút, thử nghiệm nhanh</td></tr>
 <tr><td><b>Stop spending money running and maintaining data centers</b></td><td>Tập trung vào kinh doanh, không lo vận hành data center</td></tr>
@@ -45,13 +45,13 @@
     {
       t: "Chiến lược migration (7R)",
       h: `
-<ul><li><b>Rehost</b> (lift-and-shift): chuyển nguyên trạng, nhanh nhất</li>
+<ul><li><b>Rehost</b> (lift-and-shift): chuyển nguyên trạng, không sửa ứng dụng</li>
 <li><b>Replatform</b>: tối ưu nhỏ, ví dụ chuyển DB sang RDS</li>
 <li><b>Refactor / Re-architect</b>: viết lại, ví dụ sang serverless</li>
 <li><b>Repurchase</b>: chuyển sang sản phẩm SaaS</li>
 <li><b>Retire</b>: tắt bỏ</li>
 <li><b>Retain</b>: giữ lại on-premises</li>
-<li><b>Relocate</b>: chuyển hạ tầng (ví dụ VMware) lên cloud</li></ul>`,
+<li><b>Relocate</b>: chuyển hạ tầng (ví dụ VMware) lên cloud mà không mua phần cứng mới hay sửa ứng dụng; AWS gọi đây là cách nhanh nhất</li></ul>`,
     },
     {
       t: "AWS CAF: 6 perspectives",
@@ -80,7 +80,7 @@
       t: "AWS CAF: lợi ích kinh doanh & tài nguyên migration (Task 1.3)",
       h: `
 <p>4 kết quả kinh doanh: <b>reduced business risk</b>, <b>improved ESG performance</b>, <b>increased revenue</b>, <b>increased operational efficiency</b>.</p>
-<p>Công cụ migration: Migration Evaluator (business case) → Application Discovery Service (thu thập thông tin) → Application Migration Service (rehost server) / DMS + SCT (database) → Migration Hub (theo dõi tiến độ).</p>
+<p>Công cụ migration: Migration Evaluator (business case) → Application Discovery Service (thu thập thông tin) → Application Migration Service (rehost server; nay là AWS Transform MGN) / DMS + SCT (database) → Migration Hub (theo dõi tiến độ).</p>
 <p class="note">Lưu ý: từ 7/11/2025, AWS Migration Hub và AWS Application Discovery Service ngừng nhận khách hàng mới (AWS Transform là dịch vụ kế nhiệm). Exam guide vẫn liệt kê hai dịch vụ này nên đề có thể hỏi theo mô tả cũ.</p>`,
     },
   ],
@@ -346,7 +346,7 @@
       t: "Support plans & Trusted Advisor",
       h: `
 <p>Exam Guide CLF-C02 hiện tại liệt kê các lựa chọn hỗ trợ: <b>Basic Support</b> (miễn phí, có sẵn cho mọi tài khoản), <b>AWS Business Support+</b>, <b>AWS Enterprise Support</b>, <b>AWS Unified Operations</b>, cùng kênh customer service và cộng đồng.</p>
-<p>Tên gói cũ có thể vẫn gặp trong tài liệu: Developer, Business, Enterprise On-Ramp, Enterprise. Gói càng cao thì phản hồi càng nhanh và có thêm chuyên gia riêng (ví dụ TAM, Technical Account Manager).</p>
+<p>Tên gói cũ có thể vẫn gặp trong tài liệu: Developer, Business, Enterprise On-Ramp (ngừng từ 1/1/2027; khách hàng Enterprise On-Ramp được nâng lên Enterprise Support). Gói càng cao thì phản hồi càng nhanh và có thêm chuyên gia riêng (ví dụ TAM, Technical Account Manager).</p>
 <ul><li><b>Trusted Advisor</b>: kiểm tra 6 nhóm: cost optimization, performance, security, fault tolerance, service limits, operational excellence. Gói trả phí có bộ kiểm tra đầy đủ hơn.</li></ul>
 <p class="note">AWS vừa đổi cơ cấu các gói Support. Hãy đối chiếu quyền lợi chi tiết với trang AWS Support Plans chính thức.</p>`,
     },

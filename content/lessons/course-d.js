@@ -380,7 +380,7 @@
 <tr><th></th><th>SQS Standard queue</th><th>SQS FIFO queue</th></tr>
 <tr><td>Thứ tự</td><td>Cố gắng giữ thứ tự (best-effort), có thể lệch</td><td><b>Đúng thứ tự gửi</b> (First-In-First-Out)</td></tr>
 <tr><td>Trùng lặp</td><td>Mỗi tin được giao <b>ít nhất một lần</b> (at-least-once), hiếm khi bị giao 2 lần</td><td>Xử lý <b>đúng một lần</b> (exactly-once), tự loại tin trùng</td></tr>
-<tr><td>Thông lượng</td><td>Gần như không giới hạn</td><td>Có giới hạn, thấp hơn Standard</td></tr>
+<tr><td>Thông lượng</td><td>Gần như không giới hạn</td><td>Có giới hạn, thấp hơn Standard (bật chế độ <i>high throughput</i> để vượt giới hạn mặc định)</td></tr>
 <tr><td>Dùng khi</td><td>Mặc định cho hầu hết việc</td><td>Lệnh giao dịch, thanh toán: thứ tự quan trọng, không được làm hai lần</td></tr>
 </table>
 <h4>Amazon SNS (Simple Notification Service)</h4>
@@ -404,7 +404,7 @@
 <h3>3. Ứng dụng doanh nghiệp và công cụ lập trình viên</h3>
 <h4>Business applications (ứng dụng doanh nghiệp)</h4>
 <ul>
-<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý. Tài liệu AWS hiện gọi sản phẩm này là <b>Amazon Connect Customer</b> (Amazon Connect nay là tên chung của một nhóm giải pháp AI); Exam Guide và đề thi vẫn dùng tên Amazon Connect.</li>
+<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý. Tài liệu AWS hiện gọi sản phẩm này là <b>Amazon Connect Customer</b> (Amazon Connect nay là tên chung của một nhóm giải pháp AI dạng agent); Exam Guide và đề thi vẫn dùng tên Amazon Connect.</li>
 <li><b>Amazon SES</b> (Simple Email Service): gửi email hàng loạt, cả email marketing lẫn email giao dịch như xác nhận đơn hàng.</li>
 </ul>
 <h4>Developer tools (công cụ cho lập trình viên)</h4>

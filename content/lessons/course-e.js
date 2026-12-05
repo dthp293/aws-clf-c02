@@ -297,7 +297,7 @@
 <h4>AWS Cost Explorer: phân tích quá khứ và dự báo</h4>
 <p><b>AWS Cost Explorer</b> hiển thị biểu đồ chi phí theo thời gian. Bạn lọc và nhóm theo dịch vụ, tài khoản thành viên (linked account), Region, tag… để xem tiền đi đâu. Nó còn <b>dự báo</b> chi phí trong tương lai dựa trên mức dùng trước đó. Cost Explorer cũng có báo cáo utilization/coverage của RI và Savings Plans (để xem), và <b>Savings Plans recommendations</b>: dựa vào lịch sử dùng thật của bạn để gợi ý nên cam kết bao nhiêu USD/giờ và tiết kiệm được bao nhiêu.</p>
 <h4>AWS Cost and Usage Report (CUR)</h4>
-<p><b>AWS Cost and Usage Report</b> (báo cáo chi phí và mức dùng) là nguồn dữ liệu <b>chi tiết nhất</b>: từng dòng mức dùng, từng tài nguyên, theo giờ hoặc theo ngày. Báo cáo được gửi vào một <b>S3 bucket</b> của bạn. Từ đó có thể phân tích bằng các công cụ như Amazon Athena hay Amazon Quick (trước đây là Amazon QuickSight). Hiện nay CUR được cấu hình qua tính năng Data Exports trong bảng điều khiển Billing.</p>
+<p><b>AWS Cost and Usage Report</b> (báo cáo chi phí và mức dùng) là nguồn dữ liệu <b>chi tiết nhất</b>: từng dòng mức dùng, từng tài nguyên, theo giờ hoặc theo ngày. Báo cáo được gửi vào một <b>S3 bucket</b> của bạn. Từ đó có thể phân tích bằng các công cụ như Amazon Athena hay AWS Quick (trước đây là Amazon Quick / Amazon QuickSight; Exam Guide vẫn ghi Amazon Quick). Hiện nay CUR được cấu hình qua tính năng Data Exports trong bảng điều khiển Billing.</p>
 <h4>Billing dashboard</h4>
 <p>Trang <b>Billing and Cost Management</b> (quản lý hóa đơn và chi phí) trong AWS Management Console là nơi xem tổng chi phí tháng này, hóa đơn các tháng trước, phương thức thanh toán, và vào các công cụ ở trên.</p>
 <table>
