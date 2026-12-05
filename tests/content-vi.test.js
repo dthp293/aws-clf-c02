@@ -21,7 +21,8 @@ const LEGACY_ID_DOMAIN = ['d1-12', 'd3-38', 'd3-39', 'd3-40', 'd3-73', 'd3-77', 
 ok(all.every(q => +q.id[1] === q.d || LEGACY_ID_DOMAIN.includes(q.id)), 'the domain in each id matches its d field (except known legacy ids)',
   all.filter(q => +q.id[1] !== q.d && !LEGACY_ID_DOMAIN.includes(q.id)).map(q => q.id));
 
-const shape = [], keyBad = [], chooseBad = [], whyBad = [], labelBad = [], textBad = [], dupOpt = [];
+const WHY_MIN = 25; // a reason must say why, not just name a topic ("Sai: streaming.")
+const shape = [], keyBad = [], chooseBad = [], whyBad = [], labelBad = [], whyShort = [], textBad = [], dupOpt = [];
 for (const q of all) {
   const n = q.opts.length;
   if (!(n >= 2 && n <= 6) || !q.opts.every(o => Array.isArray(o) && o.length === 2)) shape.push(q.id);
@@ -33,6 +34,7 @@ for (const q of all) {
   else q.why.forEach((w, i) => {
     const right = q.ans.includes(i), label = (String(w).match(/^\s*(Đúng|Sai)\b/) || [])[1];
     if (!label || (label === 'Đúng') !== right) labelBad.push(`${q.id}[${i}] ${label || 'no label'} but option is ${right ? 'correct' : 'wrong'}`);
+    if (String(w).trim().length < WHY_MIN) whyShort.push(`${q.id}[${i}] "${String(w).trim()}"`);
   });
   if (![q.en, q.vi, q.exp].every(s => typeof s === 'string' && s.trim()) || !q.opts.every(o => o[0].trim() && o[1].trim())) textBad.push(q.id);
   const en = q.opts.map(o => norm(o[0]));
@@ -43,6 +45,7 @@ ok(!keyBad.length, 'answer key: valid, distinct option indexes, not every option
 ok(!chooseBad.length, '"(Choose TWO/THREE.)" in the stem matches the number of correct answers', chooseBad);
 ok(!whyBad.length, 'one reason (why) per option', whyBad);
 ok(!labelBad.length, 'each reason starts with "Đúng" for a correct option and "Sai" for a wrong one', labelBad);
+ok(!whyShort.length, `every reason is a real sentence: at least ${WHY_MIN} characters including the "Đúng"/"Sai" label`, whyShort);
 ok(!textBad.length, 'stem, Vietnamese translation, explanation and every option are non-empty', textBad);
 ok(!dupOpt.length, 'no duplicate options inside a question', dupOpt);
 const stems = new Map(); const dupStem = [];
