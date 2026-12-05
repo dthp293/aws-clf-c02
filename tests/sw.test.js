@@ -2,7 +2,9 @@
 // - install precaches FILES (no en/ja translation files)
 // - en/ja translation files are network-first: a stale cached copy is never served while the network works
 // - offline (or a very slow network) falls back to the cached copy
-// - other files are cache-first and refreshed in the background
+// - app files come from the versioned cache only: no per-file background refresh (no mix of old and new scripts);
+//   a new copy arrives only with a new VERSION (install precaches everything, activate drops the old cache)
+// - a page that is not cached falls back to index.html when offline
 // - the cache write of a fresh copy is kept alive with waitUntil (not cut off when the worker stops)
 // - activate keeps cached en/ja files from the previous version and deletes old caches
 // Usage: node tests/sw.test.js [project root]
@@ -31,9 +33,9 @@ function makeEnv({ network }) {
     setTimeout: (f, ms) => { timers.push({ f, ms }); return timers.length; } };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') + ';self.__VERSION = VERSION; self.__FILES = FILES;', ctx);
-  const req = p => ({ url: 'https://site.test/' + p, method: 'GET', mode: 'no-cors' });
+  const req = (p, mode = 'no-cors') => ({ url: 'https://site.test/' + p, method: 'GET', mode });
   // dispatch a fetch event; returns the response the worker answered with
-  const fetchEv = async (p, { waitBackground = true } = {}) => { let out; const waits = []; listeners.fetch({ request: req(p), respondWith: pr => { out = pr; }, waitUntil: pr => waits.push(pr) }); const r = await out; if (waitBackground) await Promise.all(waits); return r; };
+  const fetchEv = async (p, { waitBackground = true, mode } = {}) => { let out; const waits = []; listeners.fetch({ request: req(p, mode), respondWith: pr => { out = pr; }, waitUntil: pr => waits.push(pr) }); const r = await out; if (waitBackground) await Promise.all(waits); return r; };
   const lifecycle = async t => { let w; listeners[t]({ waitUntil: p => { w = p; } }); await w; };
   return { self, caches, open, fetchEv, lifecycle, timers, cacheName: 'clf-c02-' + self.__VERSION };
 }
@@ -80,13 +82,39 @@ function makeEnv({ network }) {
   const slow = await Promise.race([p.then(x => x.body), new Promise(res => setTimeout(() => res('hung'), 200))]);
   ok(slow === 'cached:en', 'slow network: the cached copy is served when the timeout fires');
 
-  // other files: cache-first
+  // app files: from the versioned cache only, never refreshed one by one
   env = makeEnv({ network: online });
   const s4 = await env.open(env.cacheName);
   await s4.put('js/core.js', new Res('cached:core'));
+  seen.length = 0;
   r = await env.fetchEv('js/core.js');
-  ok(r.body === 'cached:core', 'app files are served from the cache first (and refreshed in the background)');
-  ok((await s4.match('js/core.js')).body === 'new:/js/core.js', 'the background refresh stores the new copy for next time (kept alive with waitUntil)');
+  ok(r.body === 'cached:core', 'app files are served from the versioned cache');
+  ok(!seen.length, 'a cached app file is not requested from the network (no background refresh)');
+  ok((await s4.match('js/core.js')).body === 'cached:core', 'the cached app file is not replaced outside an install (no mix of old and new scripts)');
+  r = await env.fetchEv('js/extra.js');
+  ok(r.body === 'new:/js/extra.js', 'online: a file that is not precached comes from the network');
+  ok(!(await s4.match('js/extra.js')), 'a file that is not precached is not added to the versioned cache');
+
+  // a whole deploy: every precached file stays at the installed version until a new VERSION installs
+  let deploy = 'A';
+  env = makeEnv({ network: async r => new Res(deploy + ':' + key(r)) });
+  await env.lifecycle('install');
+  deploy = 'B';
+  const got = [];
+  for (const f of env.self.__FILES) got.push((await env.fetchEv(f)).body);
+  ok(got.every(b => b.startsWith('A:')), 'after a deploy, every app file still comes from the installed version (all old, never mixed)');
+
+  // offline: precached files and the page still work; an unknown page falls back to index.html
+  const offEnv = makeEnv({ network: async () => { throw new Error('offline'); } });
+  const s5 = await offEnv.open(offEnv.cacheName);
+  await s5.put('index.html', new Res('cached:index'));
+  await s5.put('js/core.js', new Res('cached:core'));
+  r = await offEnv.fetchEv('js/core.js');
+  ok(r.body === 'cached:core', 'offline: a precached app file is served');
+  r = await offEnv.fetchEv('some/page', { mode: 'navigate' });
+  ok(r.body === 'cached:index', 'offline: a page that is not cached falls back to index.html');
+  r = await offEnv.fetchEv('js/missing.js');
+  ok(r.status === 0, 'offline: a file that is not cached is an error response');
 
   // activate: carry cached en/ja files over from the old version, delete old caches
   env = makeEnv({ network: online });

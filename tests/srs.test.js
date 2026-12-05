@@ -1,6 +1,6 @@
 // SRS rules: learned cards never shown before due; free practice uses its own schedule.
 // Usage: node tests/srs.test.js [project root]
-/* global window, location, __T */   // the app runs in this context; these are set up below as globals
+/* global window, location, document, __T */   // the app runs in this context; these are set up below as globals
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const { appBundle } = require('./lib/app.js');
 const ROOT = process.argv[2] || path.resolve(__dirname, '..');
@@ -16,10 +16,29 @@ const def = (k, v) => Object.defineProperty(globalThis, k, { value: v, writable:
 def('window', globalThis);
 def('localStorage', { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } });
 const els = {};
+const docListeners = {};   // document listeners of the last booted app ('keydown', 'click')
+// elements made with document.createElement: children are kept so a test can inspect what was added to <body>
+const mkNode = tag => ({ tag, children: [], attrs: {}, style: {}, dataset: {}, textContent: '', innerHTML: '', onclick: null, parent: null,
+  setAttribute(k, v) { this.attrs[k] = String(v); }, appendChild(c) { c.parent = this; this.children.push(c); return c; },
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(c => c !== this); }, click() {}, querySelector: () => null, querySelectorAll: () => [] });
+// downloads started by the app (downloadJson): the text of each file
+const downloads = [];
+def('Blob', function (parts) { this.text = parts.join(''); });
+URL.createObjectURL = b => { downloads.push(b.text); return 'blob:test'; };
+URL.revokeObjectURL = () => {};
 const el = id => els[id] || (els[id] = { id, innerHTML: '', textContent: '', hidden: true, style: {}, dataset: {}, onclick: null, value: '',
   querySelectorAll: () => [], querySelector: () => null, scrollIntoView() {}, classList: { toggle() {}, add() {}, remove() {} } });
 def('document', { getElementById: id => (id === 'app' || id === 'tip' || id === 'dueBadge' || els[id]) ? el(id) : (appHas(id) ? el(id) : null),
-  addEventListener() {}, querySelectorAll: () => [], createElement: () => el('tmp'), body: { appendChild() {} } });
+  // keep every listener and dispatch like a browser: capture listeners first, stopPropagation ends the dispatch
+  addEventListener: (type, fn, opt) => {
+    const list = docListeners['_' + type] || (docListeners['_' + type] = []);
+    list.push({ fn, capture: opt === true || !!(opt && opt.capture) });
+    docListeners[type] = ev => {
+      let stopped = false;
+      const e = Object.assign(ev, { stopPropagation() { stopped = true; }, stopImmediatePropagation() { stopped = true; } });
+      for (const l of [...list.filter(x => x.capture), ...list.filter(x => !x.capture)]) { if (stopped) break; l.fn(e); }
+    };
+  }, querySelectorAll: () => [], createElement: tag => mkNode(tag), body: mkNode('body') });
 function appHas(id) { return el('app').innerHTML.includes(`id="${id}"`); }
 def('location', { hash: '', protocol: 'file:', hostname: '' });
 const winListeners = {};   // window listeners of the last booted app (e.g. 'storage')
@@ -29,6 +48,8 @@ def('matchMedia', () => ({ matches: false }));
 def('confirm', () => true);
 def('alert', () => {});
 def('innerWidth', 1000); def('innerHeight', 800);
+// Node ≥ 21 has its own navigator (languages = ['en-US']): pin it, so a first visit (no saved state) boots in Vietnamese
+def('navigator', { languages: ['vi-VN'], userAgent: 'node', platform: 'x', maxTouchPoints: 0 });
 
 /* ── load in index.html order; expose app internals without changing js/*.js ── */
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -40,12 +61,14 @@ const HOOK = `
     renderFlash = (it, h, d) => { window.__cur = it; return rf(it, h, d); };
     renderRead = (it, h, d) => { window.__cur = it; window.__read = true; return rr(it, h, d); };
     window.__T = { get S() { return S; }, set S(v) { S = v; }, ITEMS, DEFAULTS, normalize, load, route, nextCard, grade, POOL_IDS, COURSE, D, dueItems, newItems, newLeft, clone,
-      readiness, paceAdvice, isWeakStat, spaceOut, viewHome, READY_MIN_N, save, examTick, daysToExam, pickExam }; }
+      readiness, paceAdvice, isWeakStat, spaceOut, viewHome, READY_MIN_N, save, examTick, daysToExam, pickExam, showRecovery }; }
 `;
 function boot(saved) {
   Object.keys(store).forEach(k => delete store[k]);
   if (saved !== undefined) store[KEY] = typeof saved === 'string' ? saved : JSON.stringify(saved);
   Object.keys(els).forEach(k => delete els[k]);
+  document.body.children = []; downloads.length = 0;
+  Object.keys(docListeners).forEach(k => delete docListeners[k]);   // listeners of the previous boot
   location.hash = '';
   window.__cur = null;
   for (const f of files) {
@@ -80,6 +103,7 @@ function answer(correct, g = 3) {
 function drain(max = 5000) { const seen = []; while (inSession() && max--) seen.push(answer(true)); return seen; }
 const card = (due, extra = {}) => ({ ef: 2.5, reps: 2, ivl: 4, lapses: 0, due, last: NOW - DAY, ...extra });
 const snap = o => JSON.stringify(o);
+const ymdOf = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
 let pass = 0, fail = 0;
 function test(name, fn) {
@@ -703,7 +727,7 @@ test('exam: draws follow the task mix in every exam; an exam submitted on return
     const c = {}; T.S.exam.ids.forEach(id => { const t = T.D.examPool.find(q => q.id === id).t; c[t] = (c[t] || 0) + 1; });
     counts.push(c); click('a', 'submit');
   }
-  assert.strictEqual(Object.keys(T.S.examSeen).length, 195, 'three exams use the whole pool once');
+  assert.strictEqual(Object.keys(T.S.examSeen).length, 195, 'three fresh exams use 3 × 65 different pool questions');
   Object.keys(counts[0]).forEach(k => assert(Math.abs((counts[2][k] || 0) - counts[0][k]) <= 1, `task ${k}: exam 3 ${counts[2][k]} vs exam 1 ${counts[0][k]}`));
   T = boot();
   go('#/exam'); el('start').onclick();
@@ -740,6 +764,286 @@ test('another tab saving: this tab reloads progress instead of overwriting it; a
   winListeners.storage({ key: KEY });
   assert.strictEqual(T.S.exam, null); assert.strictEqual(T.S.exams.length, 1);
   assert(!/data-a="submit"/.test(app().innerHTML), 'the exam screen is replaced');
+});
+
+/* ───── keyboard, deep links, saving and import safety ───── */
+// press a key through the app's global keydown hook; focus = what has keyboard focus ('body', 'button', 'link', 'input')
+function press(k, focus = 'body') {
+  let prevented = false;
+  const hit = { button: /button/, link: /\ba\b/, body: /^$/, input: /^$/ }[focus];
+  docListeners.keydown({ key: k, preventDefault() { prevented = true; },
+    target: { matches: sel => focus === 'input' && /input/.test(sel), closest: sel => (hit.test(sel) ? {} : null) } });
+  return prevented;
+}
+const selCount = () => (app().innerHTML.match(/class="opt sel/g) || []).length;
+test('keyboard: Enter/Space on a focused button or link is left to that element; card hotkeys still work', () => {
+  T = boot();
+  assert.strictEqual(typeof docListeners.keydown, 'function', 'keydown hook registered');
+  go('#/practice/1');
+  const it = window.__cur, q = it.ref; assert.strictEqual(it.type, 'q');
+  q.ans.forEach(i => click('opt', i));
+  assert.strictEqual(press('Enter', 'link'), false, 'Enter on a nav link is not taken by the card');
+  assert(/data-a="check"/.test(app().innerHTML), 'not checked by Enter on a link');
+  click('a', 'check');
+  assert(/data-g="4"/.test(app().innerHTML), 'answered correctly: grade buttons shown');
+  // focus is on the "Easy" grade button: Enter must not grade "Good" and move on
+  assert.strictEqual(press('Enter', 'button'), false, 'Enter on a button is not prevented (the browser clicks the button)');
+  assert.strictEqual(press(' ', 'button'), false);
+  assert.strictEqual(window.__cur, it, 'still on the same card');
+  assert(/data-g="4"/.test(app().innerHTML));
+  // focus on the page body: Enter advances as before
+  assert.strictEqual(press('Enter'), true);
+  assert.notStrictEqual(window.__cur, it, 'Enter on the body moves to the next card');
+  // letter hotkeys work from the body, and also while a button or link still has focus (e.g. the nav link just clicked)
+  go('#/practice/2');
+  assert.strictEqual(window.__cur.type, 'q'); assert.strictEqual(selCount(), 0);
+  press('a'); assert.strictEqual(selCount(), 1, 'A selects an option (focus on body)');
+  press('a', 'link'); assert.strictEqual(selCount(), window.__cur.ref.ans.length > 1 ? 0 : 1, 'letters still work with focus on a link');
+  const before = app().innerHTML;
+  press('b', 'input'); assert.strictEqual(app().innerHTML, before, 'typing in an input is ignored');
+  // flashcards: Enter/Space on a focused button does not flip or grade
+  go('#/review/free/all');
+  let n = 50; while (window.__cur.type === 'q' && n--) answer(true);
+  const fc = window.__cur; assert.notStrictEqual(fc.type, 'q', 'a flashcard is shown');
+  press(' ', 'button'); press('Enter', 'button');
+  assert(/data-a="flip"/.test(app().innerHTML), 'not flipped by Enter/Space on a button');
+  press('Enter'); assert(/data-g="3"/.test(app().innerHTML), 'Enter on the body flips');
+  press('Enter', 'button'); assert.strictEqual(window.__cur, fc, 'Enter on a grade button does not grade Good');
+  press('2', 'button'); assert.notStrictEqual(window.__cur, fc, 'number keys still grade');
+});
+test('reading drill: Enter reveals the options instead of running the previous card\'s handler', () => {
+  T = boot();
+  go('#/practice/read');
+  assert(window.__read, 'reading step shown');
+  const first = window.__cur;
+  assert.strictEqual(press('Enter'), true);
+  assert.strictEqual(window.__cur, first); assert(/data-a="check"/.test(app().innerHTML), 'Enter shows the options of the same card');
+  answer(true);   // finish card 1 with clicks: its question handler is now stale
+  const second = window.__cur;
+  assert.notStrictEqual(second, first); assert(window.__read && /data-a="reveal"/.test(app().innerHTML), 'card 2 starts at the reading step');
+  const stats = snap(T.S.stats), cards = snap(T.S.cards);
+  press('Enter');
+  assert.strictEqual(window.__cur, second, 'Enter does not skip the card');
+  assert(/data-a="check"/.test(app().innerHTML) && !/data-a="reveal"/.test(app().innerHTML), 'Enter reveals the options');
+  assert.strictEqual(snap(T.S.stats), stats); assert.strictEqual(snap(T.S.cards), cards);
+  press('A'); assert.strictEqual(selCount(), 1, 'after the reveal the question hotkeys work');
+});
+test('#/learn/<d> scrolls to the module after the route reset; other pages still go to the top', () => {
+  T = boot();
+  const calls = [], realScrollTo = globalThis.scrollTo;
+  globalThis.scrollTo = (x, y) => calls.push('top:' + x + ',' + y);
+  try {
+    el('mod-2').scrollIntoView = () => calls.push('mod-2');
+    go('#/learn/2');
+    assert(/id="mod-2"/.test(app().innerHTML));
+    assert.deepStrictEqual(calls, ['mod-2'], 'the module is scrolled into view and nothing resets the scroll afterwards');
+    calls.length = 0; go('#/learn');
+    assert.deepStrictEqual(calls, ['top:0,0']);
+    calls.length = 0; go('#/learn/99');
+    assert.deepStrictEqual(calls, ['top:0,0'], 'unknown module: top of the page');
+    calls.length = 0; go('#/learn/sum/2');
+    assert.deepStrictEqual(calls, ['top:0,0']);
+  } finally { globalThis.scrollTo = realScrollTo; }
+});
+test('save failure: one warning banner with a working export, not repeated on every save', () => {
+  T = boot();
+  go('#/review/free/1'); answer(true);
+  T.save();
+  assert.strictEqual(document.body.children.length, 0, 'no banner while saving works');
+  const realSet = localStorage.setItem;
+  localStorage.setItem = () => { const e = new Error('quota'); e.name = 'QuotaExceededError'; throw e; };
+  try {
+    answer(true); T.save(); T.save();
+    const bars = document.body.children.filter(c => c.id === 'savewarn');
+    assert.strictEqual(bars.length, 1, 'exactly one banner after several failed saves');
+    const [text, exp, close] = bars[0].children;
+    assert(/Không lưu được/.test(text.textContent)); assert.strictEqual(bars[0].attrs.role, 'alert');
+    assert(exp.textContent && close.attrs['aria-label']);
+    exp.onclick();
+    assert.strictEqual(downloads.length, 1);
+    const file = JSON.parse(downloads[0]);
+    assert.strictEqual(Object.keys(file.free).length, 2, 'the export holds the progress that could not be saved');
+    assert.strictEqual(file.log.length, 2, 'including the review log');
+    assert.strictEqual(Object.keys(T.normalize(file).free).length, 2, 'and it can be imported again');
+    close.onclick();
+    assert.strictEqual(document.body.children.length, 0, 'dismissed');
+    T.save();
+    assert.strictEqual(document.body.children.length, 0, 'not shown again after it was dismissed');
+  } finally { localStorage.setItem = realSet; }
+});
+// run the import handler with a file whose text() resolves synchronously (tests here are synchronous)
+function importFile(text, answerYes) {
+  const asked = [], realConfirm = globalThis.confirm;
+  globalThis.confirm = m => { asked.push(m); return answerYes; };
+  const settle = v => ({ then(f) { try { return settle(f(v)); } catch (e) { return { then() { return this; }, catch(g) { g(e); } }; } }, catch() {} });
+  const input = { files: [{ text: () => settle(text) }], value: 'backup.json' };
+  try { el('msg'); el('imp').onchange({ target: input }); } finally { globalThis.confirm = realConfirm; }
+  return { asked, input };
+}
+test('import: asks first with a summary of the file and the current data; cancel changes nothing', () => {
+  T = boot();
+  go('#/review/free/1'); answer(true);
+  T.S.cards['v:region'] = card(NOW + DAY); T.S.settings.newPerDay = 33; T.save();
+  const file = T.clone(T.DEFAULTS);
+  file.cards = { 'v:region': card(NOW + DAY), 'v:availability zone': card(NOW + DAY), 'v:edge location': card(NOW + DAY) };
+  file.exams = [{ date: NOW, n: 65, ids: [], ans: {}, correct: 50 }, { date: NOW, n: 65, ids: [], ans: {}, correct: 40 }];
+  file.settings.newPerDay = 5;
+  go('#/settings');
+  const before = snap(T.S), stored = store[KEY];
+  let r = importFile(JSON.stringify(file), false);
+  assert.strictEqual(r.asked.length, 1, 'confirm shown once');
+  assert(/File: 3 thẻ đã học, 2 bài thi thử, ngôn ngữ Tiếng Việt/.test(r.asked[0]), r.asked[0]);
+  assert(/Hiện tại: 1 thẻ đã học, 0 bài thi thử/.test(r.asked[0]), r.asked[0]);
+  assert(!/\{\w+\}/.test(r.asked[0]), 'no unreplaced placeholder');
+  assert.strictEqual(snap(T.S), before, 'cancel: state unchanged'); assert.strictEqual(store[KEY], stored, 'cancel: nothing saved');
+  assert.strictEqual(r.input.value, '', 'cancel: the file input is cleared so the same file can be picked again');
+  r = importFile(JSON.stringify(file), true);
+  assert.strictEqual(r.asked.length, 1);
+  assert.strictEqual(Object.keys(T.S.cards).length, 3); assert.strictEqual(T.S.exams.length, 2); assert.strictEqual(T.S.settings.newPerDay, 5);
+  assert.deepStrictEqual(T.S.free, {}, 'confirm: the file replaces everything');
+  assert.strictEqual(Object.keys(JSON.parse(store[KEY]).cards).length, 3);
+  const kept = snap(T.S);
+  r = importFile('{"not":"a backup"}', true);
+  assert.strictEqual(r.asked.length, 0, 'an invalid file is rejected without asking'); assert.strictEqual(snap(T.S), kept);
+});
+test('recovery screen: the export includes the review log; reset clears the progress and the log', () => {
+  T = boot();
+  const LOG = KEY + '-log';
+  store[KEY] = JSON.stringify({ cards: { 'v:region': card(NOW + DAY) } });
+  store[LOG] = JSON.stringify([[NOW - DAY, 'v:region', 3, 0], [NOW, 'v:region', 4, 0]]);
+  const realErr = console.error; console.error = () => {};   // showRecovery logs the error
+  try { T.showRecovery(new Error('boom')); } finally { console.error = realErr; }
+  el('rcExp').onclick();
+  const file = JSON.parse(downloads[0]);
+  assert(file.cards['v:region'], 'progress in the backup'); assert.strictEqual(file.log.length, 2, 'review log in the backup');
+  assert.strictEqual(T.normalize(file).log.length, 2, 'the backup can be imported');
+  // progress that cannot be parsed is kept as text, next to the log
+  downloads.length = 0; store[KEY] = '{"cards":';
+  el('rcExp').onclick();
+  assert.deepStrictEqual(Object.keys(JSON.parse(downloads[0])).sort(), ['log', 'raw']); assert.strictEqual(JSON.parse(downloads[0]).raw, '{"cards":');
+  el('rcReset').onclick();
+  assert.deepStrictEqual(JSON.parse(store[KEY]).cards, {});
+  assert(!(LOG in store) || store[LOG] === '[]', 'the old review log is gone');
+  assert.deepStrictEqual(T.load().log, [], 'and does not come back on the next load');
+});
+
+/* ───── 19. keyboard / screen reader support ───── */
+test('answer options: radio/checkbox roles, aria-checked, result announced; page title follows the route', () => {
+  T = boot();
+  el('live');   // the aria-live region of index.html
+  for (const multi of [false, true]) {
+    const q = T.D.questions.find(x => (x.ans.length > 1) === multi);
+    T.S.cards = {}; T.D.questions.forEach(x => { if (x !== q) T.S.cards['q:' + x.id] = card(NOW + DAY); });
+    go('#/practice/' + q.d);
+    assert.strictEqual(window.__cur.ref, q);
+    let h = app().innerHTML;
+    assert(h.includes(`<ul class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="qtext">`) && h.includes('id="qtext"'), 'group role + label');
+    const opt = i => (h.match(new RegExp(`<li class="[^"]*" data-i="${i}"[^>]*>`)) || [''])[0];
+    q.opts.forEach((_, i) => assert(opt(i).includes(`role="${multi ? 'checkbox' : 'radio'}" aria-checked="false" tabindex="0"`), 'option ' + i + ': ' + opt(i)));
+    assert(!/class="kw" tabindex/.test(h), 'keywords are not Tab stops');
+    click('opt', q.ans[0]); h = app().innerHTML;
+    assert(opt(q.ans[0]).includes('aria-checked="true"') && opt(q.ans[0]).includes('class="opt sel"'), 'selected option is checked');
+    q.ans.slice(1).forEach(i => click('opt', i));
+    assert.strictEqual(el('live').textContent, '', 'nothing announced before Check');
+    click('a', 'check'); h = app().innerHTML;
+    assert(el('live').textContent.includes('Chính xác'), 'result announced: ' + el('live').textContent);
+    assert(opt(q.ans[0]).includes('aria-disabled="true"') && !/<li class="opt[^>]*tabindex/.test(h), 'answered options are no longer Tab stops');
+    assert(h.includes('<span class="sr-only"> (đáp án đúng)</span>'), 'correct option is labelled for screen readers');
+  }
+  go('#/practice'); assert.strictEqual(document.title, 'Luyện tập · CLF-C02 Study');
+  go('#/'); assert.strictEqual(document.title, 'Trang chủ · CLF-C02 Study');
+  go('#/exam'); el('start').onclick();
+  const h = app().innerHTML;
+  assert(/<ul class="opts" role="(radiogroup|group)" aria-labelledby="qtext">/.test(h) && /<li class="opt " data-i="\d+" role="(radio|checkbox)" aria-checked="false" tabindex="0">/.test(h), 'exam options have roles');
+  assert.strictEqual((h.match(/data-a="submit"/g) || []).length, 2, 'Submit is also in the sticky exam bar');
+});
+test('redraw keeps keyboard focus: same option after a toggle, the result once the focused control is gone', () => {
+  T = boot();
+  go('#/practice/all');
+  const q = window.__cur.ref, i = q.ans[0];
+  let focused = null, attr = null;
+  const fake = (sel, has) => ({ tagName: 'LI', hasAttribute: () => has, setAttribute: (k, v) => { attr = [k, v]; }, focus: o => { focused = [sel, o]; } });
+  app().contains = () => true;
+  app().querySelector = sel => sel.includes('[data-i=') ? fake(sel, true) : null;
+  document.activeElement = { dataset: { i: String(i) } };
+  try {
+    click('opt', i);
+    assert.deepStrictEqual(focused, [`.opt[data-i="${i}"][tabindex]`, { preventScroll: true }], 'focus back on the toggled option, without scrolling');
+    // Check pressed: the Check button no longer exists after the redraw → focus goes to the result
+    focused = null; q.ans.slice(1).forEach(x => click('opt', x));
+    app().querySelector = sel => sel === '.result, .back' ? fake(sel, false) : null;
+    document.activeElement = { dataset: { a: 'check' } };
+    click('a', 'check');
+    assert.deepStrictEqual(focused && focused[0], '.result, .back'); assert.deepStrictEqual(attr, ['tabindex', '-1']);
+    // nothing in the page had focus (mouse / hotkey user): focus is left alone
+    focused = null; document.activeElement = undefined;
+    click('g', 3);
+    assert.strictEqual(focused, null);
+  } finally { delete document.activeElement; }
+});
+
+/* ───── 20. first run, lesson quiz ending ───── */
+test('home: first run puts "start lesson" and the how-to first; the usual layout returns after the first lesson or any study', () => {
+  T = boot();
+  const first = T.COURSE[0].id;
+  go('#/');
+  let h = app().innerHTML;
+  assert(h.includes('Mới bắt đầu?') && h.includes(`<a class="btn primary" href="#/lesson/${first}">`), 'primary action = first lesson');
+  assert(h.indexOf('Cách dùng') < h.indexOf('class="grid"'), 'how-to above the statistics');
+  assert(/<a class="btn " href="#\/review">/.test(h), 'Start review is not the primary action yet');
+  assert(!h.includes('id="bkNudge"'), 'no backup reminder for a new learner');
+  const usual = () => { go('#/'); h = app().innerHTML;
+    return !h.includes('Mới bắt đầu?') && h.includes('<a class="btn primary" href="#/review">') && h.indexOf('Cách dùng') > h.indexOf('class="grid"'); };
+  T.S.done[first] = NOW; assert(usual(), 'after the first lesson is marked done');
+  T = boot(); T.S.cards[T.ITEMS[0].id] = card(NOW + DAY); assert(usual(), 'after studying a card');
+});
+test('lesson quiz: the end screen links back to the lesson and on to the next one', () => {
+  T = boot();
+  const next = T.COURSE[T.COURSE.findIndex(l => l.id === lesson.id) + 1];
+  assert(next, 'test lesson has a next lesson');
+  go('#/lesson/' + lesson.id); click('a', 'quiz'); drain();
+  assert(finished());
+  let h = app().innerHTML;
+  assert(h.includes(`<a class="btn primary" href="#/lesson/${next.id}">`) && h.includes(`href="#/lesson/${lesson.id}">`), 'next lesson (primary) + back to lesson');
+  go('#/practice/4'); drain(); h = app().innerHTML;
+  assert(finished() && !h.includes('#/lesson/') && h.includes('<a class="btn primary" href="#/">'), 'other sessions end as before');
+});
+
+/* ───── 21. storage durability ───── */
+test('storage: persist() is requested once per device, after the first study activity', () => {
+  let calls = 0;
+  navigator.storage = { persist: () => { calls++; return Promise.resolve(true); } };
+  try {
+    T = boot();
+    go('#/'); go('#/practice/1');
+    assert.strictEqual(calls, 0, 'not on page load');
+    answer(true); assert.strictEqual(calls, 1);
+    answer(true); answer(false);
+    T = boot({ ...JSON.parse(store[KEY]) }); store[KEY + '-persist'] = '1';   // same device, next visit
+    go('#/practice/1'); answer(true);
+    assert.strictEqual(calls, 1, 'asked only once');
+    delete navigator.storage; T = boot(); go('#/practice/1'); answer(true);   // browser without the API
+  } finally { delete navigator.storage; }
+});
+test('backup reminder: shown on Home after 14 days without an export; Export records the time; Later snoozes it', () => {
+  const saved = days => ({ cards: { [T.ITEMS[0].id]: card(NOW + DAY) }, activity: { [ymdOf(NOW - days * DAY)]: 3 }, settings: { ui: 'vi' } });
+  const nudge = () => { go('#/'); return app().innerHTML.includes('id="bkNudge"'); };
+  T = boot(saved(5)); assert(!nudge(), 'studying for 5 days: no reminder');
+  T = boot(saved(20));
+  assert(nudge() && app().innerHTML.includes('chưa sao lưu'), 'never exported, first activity 20 days ago');
+  el('bkLater').onclick();
+  assert.strictEqual(T.S.settings.backupSnooze, NOW); assert(!app().innerHTML.includes('id="bkNudge"'), 'dismissed');
+  NOW += 13 * DAY; assert(!nudge(), 'still snoozed');
+  NOW += 2 * DAY; assert(nudge(), 'back after 14 days');
+  el('tmp').click = () => {};   // the download link
+  el('bkExp').onclick();
+  assert.strictEqual(T.S.settings.lastExport, NOW); assert.strictEqual(JSON.parse(store[KEY]).settings.lastExport, NOW, 'saved');
+  assert(!app().innerHTML.includes('id="bkNudge"'), 'gone after exporting');
+  T = boot(JSON.parse(store[KEY]));
+  NOW += 15 * DAY;
+  assert(nudge() && app().innerHTML.includes('<b>15 ngày trước</b>'), 'reminds again 14+ days after the last export');
+  go('#/settings'); assert(app().innerHTML.includes('Lần xuất gần nhất'), 'Settings shows the last export date');
+  assert.strictEqual(T.normalize({ settings: { lastExport: 'x', backupSnooze: -5 } }).settings.lastExport, 0, 'junk export time is sanitized');
 });
 
 Date.now = RealNow;

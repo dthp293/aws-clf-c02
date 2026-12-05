@@ -81,7 +81,8 @@ function mkEl(id) {
     scrollIntoView() {}, click() {}, matches() { return false; }, closest() { return null; } };
 }
 function boot(ui, opts = {}) {
-  const store = { 'clf-c02-study-v1': JSON.stringify({ cards: {}, settings: { ui, lang: opts.mode || 'bi' } }) };
+  // opts.fresh: first visit (nothing saved); opts.languages: navigator.languages
+  const store = opts.fresh ? {} : { 'clf-c02-study-v1': JSON.stringify({ cards: {}, settings: { ui, lang: opts.mode || 'bi' } }) };
   const els = {}, injected = [];
   const navSpans = ['nav.home', 'nav.review', 'nav.practice'].map(k => { const e = mkEl('nav'); e.dataset.i18n = k; return e; });
   const root = { lang: 'vi' };
@@ -100,7 +101,7 @@ function boot(ui, opts = {}) {
     } }
   };
   const ctx = { document, localStorage: { getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
-    location: { hash: '#/', protocol: 'file:', hostname: '', reload() { reloaded++; } }, navigator: { userAgent: 'node', platform: 'x', maxTouchPoints: 0 }, console,
+    location: { hash: '#/', protocol: 'file:', hostname: '', reload() { reloaded++; } }, navigator: { userAgent: 'node', platform: 'x', maxTouchPoints: 0, languages: opts.languages }, console,
     matchMedia: () => ({ matches: false }), addEventListener() {}, scrollTo() {}, innerWidth: 1000, innerHeight: 800, setInterval, clearInterval, setTimeout,
     confirm: () => true, alert() {}, URL: { createObjectURL: () => 'blob:', revokeObjectURL() {} }, Blob: function () {}, Date, Math, JSON };
   ctx.window = ctx; vm.createContext(ctx);
@@ -173,6 +174,13 @@ const leak = h => { const x = h.replace(/Tiếng Việt/g, '').replace(/Ngôn ng
   // settings radios are found via $app.querySelectorAll in a browser; emulate by calling the handler path directly
   r.ctx.__T.S.settings.ui = 'en';
   ok(r.ctx.__T.UI === 'vi', 'UI fixed for the session (switch applies on reload)');
+  // first visit: language from navigator.languages (first of vi/en/ja, else vi); a saved choice always wins
+  const firstUi = async (languages, o = {}) => { const b = boot(o.ui || 'vi', { fresh: !o.ui, languages }); await new Promise(res => setTimeout(res, 50)); return b.ctx.__T.UI + '/' + b.root.lang + '/' + b.injected.length; };
+  ok(await firstUi(['ja-JP', 'en-US']) === 'ja/ja/16' && await firstUi(['fr-FR', 'en-GB', 'vi']) === 'en/en/16', 'first visit: UI language follows navigator.languages (ja, en)');
+  ok(await firstUi(['vi-VN', 'en']) === 'vi/vi/0' && await firstUi(['fr', 'de']) === 'vi/vi/0' && await firstUi(undefined) === 'vi/vi/0', 'first visit: vi for Vietnamese, unsupported or unknown browser languages');
+  ok(await firstUi(['en-US'], { ui: 'vi' }) === 'vi/vi/0' && await firstUi(['vi'], { ui: 'ja' }) === 'ja/ja/16', 'a saved language choice wins over the browser language');
+  r = boot('vi', { fresh: true, languages: ['en-US'] }); await new Promise(res => setTimeout(res, 50));
+  ok(r.ctx.__T.S.settings.ui === 'en', 'the detected language is part of the state that gets saved');
   // t(): params and plural
   const T2 = boot('en'); await new Promise(res => setTimeout(res, 50));
   const t = T2.ctx.__T.t;
