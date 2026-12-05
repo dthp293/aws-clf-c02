@@ -205,7 +205,7 @@ L.course["4-3"]={title:"Cost management tools and AWS Organizations",goals:["Kno
 <h4>AWS Cost Explorer: analyze the past and forecast</h4>
 <p><b>AWS Cost Explorer</b> shows charts of your costs over time. You filter and group by service, linked account (member account), Region, tag… to see where the money goes. It also <b>forecasts</b> future costs based on your earlier usage. Cost Explorer also has utilization/coverage reports for RIs and Savings Plans (for viewing), and <b>Savings Plans recommendations</b>: based on your real usage history, it suggests how many USD/hour you should commit to and how much you would save.</p>
 <h4>AWS Cost and Usage Report (CUR)</h4>
-<p><b>AWS Cost and Usage Report</b> is the <b>most detailed</b> data source: every usage line item, every resource, by hour or by day. The report is delivered to an <b>S3 bucket</b> of yours. From there you can analyze it with tools such as Amazon Athena or Amazon Quick (formerly Amazon QuickSight). Today CUR is configured through the Data Exports feature in the Billing console.</p>
+<p><b>AWS Cost and Usage Report</b> is the <b>most detailed</b> data source: every usage line item, every resource, by hour or by day. The report is delivered to an <b>S3 bucket</b> of yours. From there you can analyze it with tools such as Amazon Athena or AWS Quick (formerly Amazon Quick / Amazon QuickSight; the Exam Guide still says Amazon Quick). Today CUR is configured through the Data Exports feature in the Billing console.</p>
 <h4>Billing dashboard</h4>
 <p>The <b>Billing and Cost Management</b> page in the AWS Management Console is where you see this month's total cost, bills from previous months, payment methods, and where you open the tools above.</p>
 <table>

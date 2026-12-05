@@ -250,7 +250,7 @@ L.course["3-11"]={title:"Application integration and other service groups",goals
 <tr><th></th><th>SQS Standard queue</th><th>SQS FIFO queue</th></tr>
 <tr><td>Ordering</td><td>Tries to keep the order (best-effort), but it can be off</td><td><b>Exactly the order sent</b> (First-In-First-Out)</td></tr>
 <tr><td>Duplicates</td><td>Each message is delivered <b>at least once</b>, and occasionally delivered twice</td><td>Processed <b>exactly once</b>, duplicates are removed automatically</td></tr>
-<tr><td>Throughput</td><td>Nearly unlimited</td><td>Limited, lower than Standard</td></tr>
+<tr><td>Throughput</td><td>Nearly unlimited</td><td>Limited, lower than Standard (turn on <i>high throughput</i> mode to go beyond the default limit)</td></tr>
 <tr><td>Use when</td><td>The default for most work</td><td>Trade orders, payments: order matters and nothing may be done twice</td></tr>
 </table>
 <h4>Amazon SNS (Simple Notification Service)</h4>
