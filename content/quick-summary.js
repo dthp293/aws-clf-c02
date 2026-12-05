@@ -283,9 +283,9 @@
       t: "Các nhóm dịch vụ khác (Task 3.8)",
       h: `
 <ul><li><b>Application integration</b>: EventBridge (event bus, lịch chạy), SNS (thông báo pub/sub), SQS (hàng đợi), Step Functions (workflow).</li>
-<li><b>Business applications</b>: Amazon Connect (contact center), Amazon SES (gửi email).</li>
+<li><b>Business applications</b>: Amazon Connect (contact center; tài liệu AWS nay gọi là Amazon Connect Customer), Amazon SES (gửi email).</li>
 <li><b>Developer tools</b>: CodeBuild (build/test), CodePipeline (CI/CD), X-Ray (truy vết), AWS CLI.</li>
-<li><b>End-user computing</b>: WorkSpaces (desktop ảo), WorkSpaces Applications, tên cũ AppStream 2.0 (stream ứng dụng), WorkSpaces Secure Browser (trình duyệt an toàn).</li>
+<li><b>End-user computing</b>: WorkSpaces (desktop ảo), WorkSpaces Applications, tên cũ AppStream 2.0 (stream ứng dụng), WorkSpaces Secure Browser (trình duyệt an toàn; ngừng nhận khách hàng mới từ 29/10/2026).</li>
 <li><b>Frontend web & mobile</b>: AWS Amplify. <b>IoT</b>: AWS IoT Core.</li>
 <li><b>Customer enablement</b>: AWS Support.</li></ul>`,
     },

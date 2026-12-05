@@ -274,7 +274,7 @@ L.course["3-11"]={title:"Application integration and other service groups",goals
 <h3>3. Business applications and developer tools</h3>
 <h4>Business applications</h4>
 <ul>
-<li><b>Amazon Connect</b>: set up a <b>contact center</b> (a customer service call center) in the cloud that takes calls and chats, with no physical phone system to buy.</li>
+<li><b>Amazon Connect</b>: set up a <b>contact center</b> (a customer service call center) in the cloud that takes calls and chats, with no physical phone system to buy. AWS documentation now calls this product <b>Amazon Connect Customer</b> (Amazon Connect is now the name of a family of agentic AI solutions); the Exam Guide and the exam still use the name Amazon Connect.</li>
 <li><b>Amazon SES</b> (Simple Email Service): send email in bulk, both marketing email and transactional email such as order confirmations.</li>
 </ul>
 <h4>Developer tools</h4>
@@ -292,7 +292,7 @@ L.course["3-11"]={title:"Application integration and other service groups",goals
 <ul>
 <li><b>Amazon WorkSpaces</b>: provides Windows or Linux <b>virtual desktops</b>. Employees sign in from any device and see a complete "computer".</li>
 <li><b>Amazon AppStream 2.0</b> (now <b>Amazon WorkSpaces Applications</b>, renamed in November 2025; <b>the Exam Guide and the exam use the old name AppStream 2.0</b>): <b>streams one specific application</b> to the user's browser, without handing out a whole computer.</li>
-<li><b>Amazon WorkSpaces Secure Browser</b> (formerly WorkSpaces Web): gives employees a <b>secure browser</b> for reaching internal websites, and no data stays behind on personal devices.</li>
+<li><b>Amazon WorkSpaces Secure Browser</b> (formerly WorkSpaces Web): gives employees a <b>secure browser</b> for reaching internal websites, and no data stays behind on personal devices. Since October 29, 2026 AWS <b>no longer accepts new customers</b> for this service (existing customers keep using it; AWS suggests WorkSpaces Applications with a self-managed Chrome image instead). The Exam Guide still lists it, so the exam may still ask about it.</li>
 </ul>
 <h4>AWS Amplify</h4>
 <p><b>Amplify</b> helps frontend (the user interface part) and mobile developers quickly <b>build, deploy and host</b> full-stack web/mobile applications, with sign-in, storage and APIs ready to use.</p>

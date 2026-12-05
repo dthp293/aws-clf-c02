@@ -5020,6 +5020,32 @@
    "checks": 1,
    "quote": "When you use Amazon SES to receive mail, you can develop software solutions such as email autoresponders, email unsubscribe systems, and applications that generate customer support tickets from incoming emails.",
    "note": "Added with the review-round content (Dec 2026); not blind-solved yet."
+  },
+  {
+   "id": "F636",
+   "where": "service Amazon Connect, question d3-59, lesson 3-11",
+   "claim": "Tài liệu AWS hiện gọi sản phẩm là Amazon Connect Customer; Exam Guide vẫn ghi Amazon Connect.",
+   "result": "fixed",
+   "quote": "Amazon Connect Customer is the current name for the product previously called Amazon Connect.",
+   "note": "Content updated Dec 2026 with a note; the exam-guide name is kept in questions.",
+   "sources": [
+    "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F637",
+   "where": "service Amazon WorkSpaces Secure Browser, question d3-91, lesson 3-11",
+   "claim": "Secure Browser ngừng nhận khách hàng mới từ 29/10/2026; khách cũ vẫn dùng; vẫn có trong Exam Guide.",
+   "result": "fixed",
+   "quote": "we decided to close Amazon WorkSpaces Secure Browser to new customers starting October 29, 2026.",
+   "note": "Content updated Dec 2026 with a note; the exam-guide name is kept in questions.",
+   "sources": [
+    "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html"
+   ],
+   "checks": 1
   }
  ]
 }

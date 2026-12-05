@@ -404,7 +404,7 @@
 <h3>3. Ứng dụng doanh nghiệp và công cụ lập trình viên</h3>
 <h4>Business applications (ứng dụng doanh nghiệp)</h4>
 <ul>
-<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý.</li>
+<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý. Tài liệu AWS hiện gọi sản phẩm này là <b>Amazon Connect Customer</b> (Amazon Connect nay là tên chung của một nhóm giải pháp AI); Exam Guide và đề thi vẫn dùng tên Amazon Connect.</li>
 <li><b>Amazon SES</b> (Simple Email Service): gửi email hàng loạt, cả email marketing lẫn email giao dịch như xác nhận đơn hàng.</li>
 </ul>
 <h4>Developer tools (công cụ cho lập trình viên)</h4>
@@ -422,7 +422,7 @@
 <ul>
 <li><b>Amazon WorkSpaces</b>: cung cấp <b>máy tính để bàn ảo</b> (virtual desktop) Windows hoặc Linux. Nhân viên đăng nhập từ bất kỳ thiết bị nào và thấy cả một "máy tính" đầy đủ.</li>
 <li><b>Amazon AppStream 2.0</b> (nay là <b>Amazon WorkSpaces Applications</b>, đổi tên từ 11/2025; <b>Exam Guide và đề thi dùng tên cũ AppStream 2.0</b>): <b>stream một ứng dụng</b> cụ thể tới trình duyệt người dùng, không cấp cả máy tính.</li>
-<li><b>Amazon WorkSpaces Secure Browser</b> (trước đây là WorkSpaces Web): cho nhân viên một <b>trình duyệt an toàn</b> để vào các trang web nội bộ, dữ liệu không nằm lại trên máy cá nhân.</li>
+<li><b>Amazon WorkSpaces Secure Browser</b> (trước đây là WorkSpaces Web): cho nhân viên một <b>trình duyệt an toàn</b> để vào các trang web nội bộ, dữ liệu không nằm lại trên máy cá nhân. Từ 29/10/2026 AWS <b>ngừng nhận khách hàng mới</b> cho dịch vụ này (khách cũ vẫn dùng bình thường; AWS gợi ý chuyển sang WorkSpaces Applications với image Chrome tự quản lý). Exam Guide vẫn liệt kê nên đề vẫn có thể hỏi.</li>
 </ul>
 <h4>AWS Amplify</h4>
 <p><b>Amplify</b> giúp lập trình viên frontend (phần giao diện) và mobile nhanh chóng <b>xây dựng, triển khai và host</b> ứng dụng web/mobile full-stack, có sẵn đăng nhập, lưu trữ, API.</p>

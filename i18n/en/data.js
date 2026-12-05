@@ -191,13 +191,13 @@ Object.assign(L.services,{
 "Amazon Quick":{desc:"BI: dashboards and data visualization. Renamed AWS Quick on November 9, 2026 (earlier QuickSight); the Exam Guide still says Amazon Quick.",confuse:""},
 "Amazon EventBridge":{desc:"Serverless event bus: routes events by rules and runs jobs on a schedule.",confuse:"SNS, SQS"},
 "AWS Step Functions":{desc:"Orchestrates multi-step workflows.",confuse:"EventBridge"},
-"Amazon Connect":{desc:"Contact center in the cloud.",confuse:""},
+"Amazon Connect":{desc:"Contact center in the cloud. AWS documentation now calls this product Amazon Connect Customer (Amazon Connect is now the name of a family of agentic AI solutions); the Exam Guide still says Amazon Connect.",confuse:""},
 "Amazon SES":{desc:"Sends marketing and transactional email.",confuse:"SNS"},
 "AWS CodeBuild / CodePipeline":{desc:"CodeBuild: build and test. CodePipeline: orchestrates CI/CD.",confuse:""},
 "AWS X-Ray":{desc:"Traces requests to debug distributed applications.",confuse:"CloudWatch, CloudTrail"},
 "Amazon WorkSpaces":{desc:"Virtual desktops (DaaS).",confuse:"WorkSpaces Applications (AppStream 2.0)"},
 "Amazon WorkSpaces Applications (AppStream 2.0)":{desc:"Streams desktop applications to a browser. Renamed from AppStream 2.0 in November 2025.",confuse:"WorkSpaces"},
-"Amazon WorkSpaces Secure Browser":{desc:"A secure browser for accessing internal websites and SaaS.",confuse:"WorkSpaces"},
+"Amazon WorkSpaces Secure Browser":{desc:"A secure browser for accessing internal websites and SaaS. Closed to new customers since October 29, 2026 (existing customers keep using it); the Exam Guide still lists it.",confuse:"WorkSpaces"},
 "AWS Amplify":{desc:"Build and host full-stack web/mobile apps.",confuse:"Elastic Beanstalk"},
 "AWS IoT Core":{desc:"Connects and manages IoT devices.",confuse:""},
 "Amazon API Gateway":{desc:"Create, publish, and secure APIs.",confuse:"ELB"},
@@ -416,9 +416,9 @@ L.lessons[3]=[
 <tr><td>Data warehouse</td><td>Amazon Redshift</td></tr></table>`},
 {t:"Other service categories (Task 3.8)",h:`
 <ul><li><b>Application integration</b>: EventBridge (event bus, schedules), SNS (pub/sub notifications), SQS (queues), Step Functions (workflows).</li>
-<li><b>Business applications</b>: Amazon Connect (contact center), Amazon SES (sending email).</li>
+<li><b>Business applications</b>: Amazon Connect (contact center; AWS documentation now calls it Amazon Connect Customer), Amazon SES (sending email).</li>
 <li><b>Developer tools</b>: CodeBuild (build/test), CodePipeline (CI/CD), X-Ray (tracing), AWS CLI.</li>
-<li><b>End-user computing</b>: WorkSpaces (virtual desktops), WorkSpaces Applications, formerly AppStream 2.0 (application streaming), WorkSpaces Secure Browser (secure browser).</li>
+<li><b>End-user computing</b>: WorkSpaces (virtual desktops), WorkSpaces Applications, formerly AppStream 2.0 (application streaming), WorkSpaces Secure Browser (secure browser; closed to new customers since October 29, 2026).</li>
 <li><b>Frontend web & mobile</b>: AWS Amplify. <b>IoT</b>: AWS IoT Core.</li>
 <li><b>Customer enablement</b>: AWS Support.</li></ul>`},
 {t:"More on networking (Task 3.5)",h:`

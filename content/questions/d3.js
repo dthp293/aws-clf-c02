@@ -1082,7 +1082,7 @@
       ["Amazon Lex", "Amazon Lex"],
     ],
     ans: [0],
-    exp: "Contact center thì chọn Amazon Connect.",
+    exp: "Contact center thì chọn Amazon Connect (tài liệu AWS hiện gọi là Amazon Connect Customer; đề thi dùng tên Amazon Connect).",
     why: [
       "Đúng: Amazon Connect là contact center trên cloud để nhận và xử lý cuộc gọi khách hàng.",
       "Sai: SES dùng để gửi email số lượng lớn, không phải contact center xử lý cuộc gọi.",
@@ -1622,7 +1622,7 @@
       ["AWS Client VPN", "AWS Client VPN"],
     ],
     ans: [0],
-    exp: "Phân biệt 3 dịch vụ: chỉ cần trình duyệt an toàn thì chọn Secure Browser. Cần stream một ứng dụng desktop thì chọn WorkSpaces Applications (tên cũ AppStream 2.0). Cần cả desktop thì chọn WorkSpaces.",
+    exp: "Phân biệt 3 dịch vụ: chỉ cần trình duyệt an toàn thì chọn Secure Browser. Cần stream một ứng dụng desktop thì chọn WorkSpaces Applications (tên cũ AppStream 2.0). Cần cả desktop thì chọn WorkSpaces. Lưu ý 12/2026: Secure Browser ngừng nhận khách hàng mới từ 29/10/2026 (khách cũ vẫn dùng), nhưng Exam Guide CLF-C02 vẫn liệt kê nó, nên đề vẫn có thể hỏi tình huống này và đáp án vẫn là Secure Browser.",
     why: [
       "Đúng: Secure Browser cung cấp trình duyệt được quản lý để truy cập web nội bộ và SaaS, không cần desktop ảo.",
       "Sai: WorkSpaces cấp cả một desktop ảo đầy đủ, đúng thứ mà đề nói không muốn cung cấp.",
