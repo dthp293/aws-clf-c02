@@ -34,17 +34,30 @@ function missingFrom(f, texts) {
   return perPage.sort((a, b) => a.length - b.length)[0] || need;
 }
 
-async function get(url) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
+// A failed load is tried again after a pause: network errors, timeouts, and statuses that are often temporary on
+// docs.aws.amazon.com (404 while a page is being republished, 429 rate limiting, 5xx). In one run from GitHub's runners
+// three pages returned 404 that loaded fine minutes later, which opened a false facts-watch issue.
+const RETRY_STATUS = s => s === 404 || s === 408 || s === 429 || s >= 500;
+const RETRY_WAIT = [5000, 20000];   // pause before the 2nd and the 3rd attempt
+// At most this many retries per run: if AWS (or the network) is really down, the run still ends well within the job's
+// 20-minute timeout and reports the pages instead of timing out.
+const RETRY_BUDGET = 20;
+const budget = { left: RETRY_BUDGET };
+// fetchPage and wait are parameters so the retry logic can be unit-tested without network or real pauses
+async function get(url, fetchPage = fetch, wait = ms => new Promise(r => setTimeout(r, ms)), retries = budget) {
+  let last = null;
+  for (let attempt = 0; attempt <= RETRY_WAIT.length; attempt++) {
+    if (attempt) { if (retries.left <= 0) break; retries.left--; await wait(RETRY_WAIT[attempt - 1]); }
     try {
-      const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; study-site-facts-watch)' } });
+      const res = await fetchPage(url, { redirect: 'follow', signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; study-site-facts-watch)' } });
       const body = await res.text();
-      return { status: res.status, finalUrl: res.url, text: res.ok ? pageText(body) : '' };
+      last = { status: res.status, finalUrl: res.url, text: res.ok ? pageText(body) : '', attempts: attempt + 1 };
+      if (res.ok || !RETRY_STATUS(res.status)) return last;
     } catch (e) {
-      if (attempt === 2) return { status: 0, error: e.message, text: '' };
-      await new Promise(r => setTimeout(r, 3000));
+      last = { status: 0, error: e.message, text: '', attempts: attempt + 1 };
     }
   }
+  return last;
 }
 
 async function main() {
@@ -65,7 +78,7 @@ async function main() {
   const lines = [`Loaded ${urls.length} source pages from \`tests/facts.json\`. Page content was checked for ${checked.length} of ${R.facts.length} facts (those with a verbatim quote or watch terms); for the other ${rest} facts, only that their source pages still load.`, ''];
   if (down.length) {
     lines.push(`### Pages that could not be loaded (${down.length})`, '');
-    down.forEach(u => lines.push(`- ${u} (${pages[u].status ? 'HTTP ' + pages[u].status : pages[u].error})`));
+    down.forEach(u => lines.push(`- ${u} (${pages[u].status ? 'HTTP ' + pages[u].status : pages[u].error}; ${pages[u].attempts} ${pages[u].attempts === 1 ? 'attempt' : 'attempts'})`));
     lines.push('');
   }
   if (missing.length) {
@@ -86,5 +99,5 @@ if (require.main === module) {
     process.exit(code);
   });
 } else {
-  module.exports = { decode, norm, pageText, fragments, needles, missingFrom };
+  module.exports = { decode, norm, pageText, fragments, needles, missingFrom, get, RETRY_STATUS };
 }
