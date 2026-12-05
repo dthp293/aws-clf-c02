@@ -80,7 +80,7 @@
   { name: "Amazon Quick", d: 3, vi: "BI: dashboard và trực quan hóa dữ liệu. Từ 9/11/2026 đổi tên thành AWS Quick (trước nữa là QuickSight); Exam Guide vẫn ghi Amazon Quick.", confuse: "" },
   { name: "Amazon EventBridge", d: 3, vi: "Event bus serverless, định tuyến sự kiện theo rule, chạy job theo lịch.", confuse: "SNS, SQS" },
   { name: "AWS Step Functions", d: 3, vi: "Điều phối workflow nhiều bước.", confuse: "EventBridge" },
-  { name: "Amazon Connect", d: 3, vi: "Contact center trên cloud. Tài liệu AWS hiện gọi sản phẩm này là Amazon Connect Customer (Amazon Connect nay là tên chung của một nhóm giải pháp AI); Exam Guide vẫn ghi Amazon Connect.", confuse: "" },
+  { name: "Amazon Connect", d: 3, vi: "Contact center trên cloud. Tài liệu AWS hiện gọi sản phẩm này là Amazon Connect Customer (Amazon Connect nay là tên chung của một nhóm giải pháp AI dạng agent); Exam Guide vẫn ghi Amazon Connect.", confuse: "" },
   { name: "Amazon SES", d: 3, vi: "Gửi email marketing và email giao dịch.", confuse: "SNS" },
   { name: "AWS CodeBuild / CodePipeline", d: 3, vi: "CodeBuild: build và test. CodePipeline: điều phối CI/CD.", confuse: "" },
   { name: "AWS X-Ray", d: 3, vi: "Truy vết request để debug ứng dụng phân tán.", confuse: "CloudWatch, CloudTrail" },

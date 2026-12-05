@@ -404,7 +404,7 @@
 <h3>3. Ứng dụng doanh nghiệp và công cụ lập trình viên</h3>
 <h4>Business applications (ứng dụng doanh nghiệp)</h4>
 <ul>
-<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý. Tài liệu AWS hiện gọi sản phẩm này là <b>Amazon Connect Customer</b> (Amazon Connect nay là tên chung của một nhóm giải pháp AI); Exam Guide và đề thi vẫn dùng tên Amazon Connect.</li>
+<li><b>Amazon Connect</b>: dựng <b>contact center</b> (tổng đài chăm sóc khách hàng) trên đám mây, nhận cuộc gọi và chat, không cần mua tổng đài vật lý. Tài liệu AWS hiện gọi sản phẩm này là <b>Amazon Connect Customer</b> (Amazon Connect nay là tên chung của một nhóm giải pháp AI dạng agent); Exam Guide và đề thi vẫn dùng tên Amazon Connect.</li>
 <li><b>Amazon SES</b> (Simple Email Service): gửi email hàng loạt, cả email marketing lẫn email giao dịch như xác nhận đơn hàng.</li>
 </ul>
 <h4>Developer tools (công cụ cho lập trình viên)</h4>

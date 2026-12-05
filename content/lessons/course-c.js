@@ -26,7 +26,7 @@
 <p>Bên trong mỗi Region có nhiều <b>Availability Zone</b> (AZ, vùng sẵn sàng). Một AZ là <b>một hoặc nhiều data center tách biệt</b>, có nguồn điện, hệ thống mạng và kết nối dự phòng riêng. Thông thường một Region có <b>ít nhất 3 AZ</b>.</p>
 <p>Điểm mấu chốt: các AZ trong cùng Region nằm cách nhau đủ xa để một sự cố (cháy, lụt, mất điện khu vực) ở AZ này không kéo theo AZ kia. Nói theo ngôn ngữ đề thi: các AZ <b>không dùng chung single point of failure</b> (điểm hỏng duy nhất). Đồng thời chúng vẫn đủ gần và nối với nhau bằng mạng tốc độ cao, độ trễ thấp, nên ứng dụng có thể chạy song song ở nhiều AZ một cách mượt mà.</p>
 
-<p>Con số AWS công bố: mỗi Region có <b>tối thiểu 3 AZ</b>; các AZ cách nhau nhiều km nhưng đều nằm <b>trong phạm vi 100 km</b>, nối với nhau bằng cáp quang riêng có dự phòng. Vì vậy nếu cần một site dự phòng ở cách xa hàng trăm km (disaster recovery) thì phải dùng <b>Region thứ hai</b>, không phải thêm AZ. AWS cũng <b>không tự sao chép</b> tài nguyên sang Region khác: việc đó do bạn chủ động làm.</p><div class="flow"><span>Hạ tầng toàn cầu AWS</span><span>Region (vd: Singapore)</span><span>Nhiều AZ (thường ≥ 3)</span><span>Mỗi AZ = 1 hoặc nhiều data center</span></div>
+<p>Con số AWS công bố: mỗi Region có <b>tối thiểu 3 AZ</b>; các AZ cách nhau nhiều km nhưng đều nằm <b>trong phạm vi 100 km</b>, nối với nhau bằng cáp quang riêng có dự phòng. Vì vậy nếu cần một site dự phòng ở cách xa hàng trăm km (disaster recovery) thì phải dùng <b>Region thứ hai</b>, không phải thêm AZ. AWS cũng <b>không tự sao chép</b> tài nguyên sang Region khác: việc đó do bạn chủ động làm.</p><div class="flow"><span>Hạ tầng toàn cầu AWS</span><span>Region (vd: Singapore)</span><span>Nhiều AZ (tối thiểu 3)</span><span>Mỗi AZ = 1 hoặc nhiều data center</span></div>
 
 <h4>Multi-AZ: chống sự cố trong một Region</h4>
 <p>Nếu bạn chỉ chạy ứng dụng trên một máy chủ ở một AZ, khi AZ đó gặp sự cố thì ứng dụng "chết" theo. Cách làm chuẩn là đặt các bản sao ứng dụng ở <b>ít nhất 2 AZ</b>. Một AZ hỏng, AZ còn lại vẫn phục vụ khách. Đây chính là <b>high availability</b> (tính sẵn sàng cao).</p>
@@ -100,7 +100,7 @@
 `,
     summary: [
       "Region = khu vực địa lý độc lập; dữ liệu không tự rời Region nếu bạn không sao chép.",
-      "Availability Zone = một hoặc nhiều data center tách biệt trong Region; một Region thường có ít nhất 3 AZ, không dùng chung điểm hỏng.",
+      "Availability Zone = một hoặc nhiều data center tách biệt trong Region; một Region có tối thiểu 3 AZ, không dùng chung điểm hỏng.",
       "Multi-AZ → high availability; multi-Region → disaster recovery, độ trễ thấp toàn cầu, chủ quyền dữ liệu.",
       "Chọn Region theo 4 yếu tố: compliance, độ gần khách hàng (latency), dịch vụ có sẵn, giá.",
       "Edge location dùng cho CloudFront (cache nội dung), Route 53, Global Accelerator; số lượng nhiều hơn Region.",
