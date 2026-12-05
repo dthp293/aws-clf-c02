@@ -10,7 +10,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel an older run only for pull requests (a new push replaces it). On main every merge keeps its own run, so
+  # each commit that GitHub Pages deploys has a CI result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
