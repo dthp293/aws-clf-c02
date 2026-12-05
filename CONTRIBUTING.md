@@ -4,6 +4,8 @@ These rules cover commit messages, branch names, pull request titles and pull re
 
 The README exists in two languages: `README.md` (English, shown on GitHub) and `README.vi.md` (Vietnamese). When one changes, update the other in the same PR.
 
+Licensing: code is under the MIT License (`LICENSE`) and study content in `content/` and `i18n/` under CC BY 4.0 (`LICENSE-CONTENT.md`). By contributing, you agree that your contribution is licensed the same way.
+
 ## 1. Commit messages
 
 Format, based on [Conventional Commits](https://www.conventionalcommits.org/):

@@ -226,3 +226,9 @@ Repo dùng **GitHub Pages** (nhánh `main`, thư mục gốc). Chỉ cần `git 
 ## Lưu ý
 - Đây là tài liệu tự học cá nhân, **không phải tài liệu chính thức của AWS**. AWS thường xuyên đổi tên dịch vụ, gói Support và chính sách Free Tier, nên hãy đối chiếu với [Exam Guide CLF-C02](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) và trang chính thức của AWS.
 - Không tài liệu nào đảm bảo chắc chắn đỗ. Hãy kết hợp với **AWS Skill Builder** (Cloud Practitioner Essentials, Official Practice Question Set) và thực hành trên tài khoản AWS.
+
+## Giấy phép
+
+- **Code** (`js/`, `sw.js`, `index.html`, `style.css`, `tests/`, `scripts/`): [MIT](LICENSE).
+- **Nội dung học** (`content/`, `i18n/`: bài học, câu hỏi, giải thích và bản dịch): [CC BY 4.0](LICENSE-CONTENT.md). Được dùng lại và chỉnh sửa, kể cả cho mục đích thương mại, miễn là ghi nguồn dthp293 kèm link tới repo này.
+- Đây là dự án không chính thức, không liên quan tới AWS. AWS và tên các dịch vụ AWS là thương hiệu của Amazon.com, Inc. hoặc các công ty liên kết.

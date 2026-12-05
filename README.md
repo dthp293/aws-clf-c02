@@ -306,3 +306,9 @@ The repo is published with **GitHub Pages** from the `main` branch root. Merging
 
 - This is personal study material, **not official AWS documentation**. AWS often renames services, Support plans and Free Tier rules, so check against the [CLF-C02 Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) and AWS's official pages.
 - No material guarantees a pass. Combine this site with **AWS Skill Builder** (Cloud Practitioner Essentials, Official Practice Question Set) and hands-on practice in an AWS account.
+
+## License
+
+- **Code** (`js/`, `sw.js`, `index.html`, `style.css`, `tests/`, `scripts/`): [MIT](LICENSE).
+- **Study content** (`content/`, `i18n/`: lessons, questions, explanations and their translations): [CC BY 4.0](LICENSE-CONTENT.md). You may reuse and adapt it, including commercially, with credit to dthp293 and a link to this repository.
+- Unofficial project, not affiliated with AWS. AWS and the AWS service names are trademarks of Amazon.com, Inc. or its affiliates.

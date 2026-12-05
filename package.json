@@ -1,6 +1,7 @@
 {
   "name": "aws-clf-c02",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Static study site for AWS CLF-C02. No build step; npm is only used for lint and tests.",
   "scripts": {
     "lint": "eslint",
