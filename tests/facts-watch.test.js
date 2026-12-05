@@ -18,6 +18,8 @@ eq(norm('“A” „B" ‘c’ `d`'), '"a" "b" \'c\' \'d\'', 'norm: curly quotes
 eq(norm('1–2 — 3 − 4'), '1-2 - 3 - 4', 'norm: en/em dash and minus become a hyphen');
 eq(norm('Basic | Core checks • Health · API'), 'basic core checks health api', 'norm: table and list separators become spaces');
 eq(norm('&lt; 30&nbsp;mins'), '< 30 mins', 'norm: entities are decoded first');
+eq(pageText('These PoPs host <a href="x">Amazon CloudFront</a>, a CDN (<a>Amazon Route 53</a> ) and more.'),
+  'these pops host amazon cloudfront, a cdn (amazon route 53) and more.', 'pageText: no stray space where a link meets punctuation');
 
 // pageText
 eq(pageText('<html><head><style>p { color: red }</style><script>var x = "<b>no</b>";</script></head><body><h1>S3</h1><p>Up to <b>50&nbsp;TB</b></p></body></html>'),

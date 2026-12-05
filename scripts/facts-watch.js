@@ -11,9 +11,11 @@ const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt
   .replace(/&quot;/g, '"').replace(/&apos;|&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"')
   .replace(/&ndash;|&mdash;/g, '-').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n))
   .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, '&');
-// Compare text loosely: lower case, unify quotes/dashes, collapse whitespace and table separators
+// Compare text loosely: lower case, unify quotes/dashes, collapse whitespace and table separators. Also drop the space
+// before , . ; : ) and after ( — pageText turns every tag into a space, so a link such as "<a>Amazon CloudFront</a>, a CDN"
+// becomes "Amazon CloudFront , a CDN" and would never match the quote.
 const norm = s => decode(s).toLowerCase().replace(/[“”„"]/g, '"').replace(/[‘’`]/g, "'").replace(/[–—−]/g, '-')
-  .replace(/[|•·]/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/[|•·]/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.;:)])/g, '$1').replace(/\( /g, '(').trim();
 const pageText = html => norm(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
 // A quote may be abridged with "…": every fragment of 3+ words must be on the page. (A table row quoted with "|" is one
 // fragment: norm drops the separators on both sides.)
