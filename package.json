@@ -8,7 +8,8 @@
     "test": "node tests/run.js",
     "check": "npm run lint && npm test",
     "facts:watch": "node scripts/facts-watch.js",
-    "i18n:stamp": "node scripts/i18n-stamp.js"
+    "i18n:stamp": "node scripts/i18n-stamp.js",
+    "sw:stamp": "node scripts/sw-stamp.js"
   },
   "engines": {
     "node": ">=20"
