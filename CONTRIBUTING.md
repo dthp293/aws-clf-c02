@@ -132,7 +132,7 @@ npm install
 npm run check
 ```
 
-- `npm run lint`: ESLint (recommended rules only, no style rules) on `js/`, `sw.js` and `tests/`. Content data files (`content/`, `i18n/`) are not linted.
+- `npm run lint`: ESLint (recommended rules only, no style rules) on `js/`, `sw.js`, `tests/` and `scripts/`. Content data files (`content/`, `i18n/`) are not linted.
 - `npm test` runs `tests/run.js`, which covers:
   - `node --check` on every JS file
   - i18n keys and placeholders identical in vi/en/ja
