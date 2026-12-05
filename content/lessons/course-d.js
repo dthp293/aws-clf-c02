@@ -380,7 +380,7 @@
 <tr><th></th><th>SQS Standard queue</th><th>SQS FIFO queue</th></tr>
 <tr><td>Thứ tự</td><td>Cố gắng giữ thứ tự (best-effort), có thể lệch</td><td><b>Đúng thứ tự gửi</b> (First-In-First-Out)</td></tr>
 <tr><td>Trùng lặp</td><td>Mỗi tin được giao <b>ít nhất một lần</b> (at-least-once), hiếm khi bị giao 2 lần</td><td>Xử lý <b>đúng một lần</b> (exactly-once), tự loại tin trùng</td></tr>
-<tr><td>Thông lượng</td><td>Gần như không giới hạn</td><td>Có giới hạn, thấp hơn Standard</td></tr>
+<tr><td>Thông lượng</td><td>Gần như không giới hạn</td><td>Có giới hạn, thấp hơn Standard (bật chế độ <i>high throughput</i> để vượt giới hạn mặc định)</td></tr>
 <tr><td>Dùng khi</td><td>Mặc định cho hầu hết việc</td><td>Lệnh giao dịch, thanh toán: thứ tự quan trọng, không được làm hai lần</td></tr>
 </table>
 <h4>Amazon SNS (Simple Notification Service)</h4>

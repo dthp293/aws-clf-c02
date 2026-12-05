@@ -222,7 +222,7 @@
   },
   {
    "id": "F163",
-   "where": "lesson 3-13",
+   "where": "lesson 3-13, lesson 4-3, q d4-19 exp",
    "claim": "Bảng tổng hợp Bước Dịch vụ Từ khóa trong đề Thu thập Amazon Kinesis (Data Streams) real-time streaming, clickstream, IoT telemetry Thu thập → nạp Amazon Data Firehose deliver streaming data to S3/Redshift, no code Lưu…",
    "result": "fixed",
    "quote": "Amazon Quick, the AI workspace built only for work, is now AWS Quick,",
@@ -3663,7 +3663,7 @@
   },
   {
    "id": "F321",
-   "where": "q d3-39 exp, q d3-40 exp",
+   "where": "q d3-39 exp, q d3-40 exp, lesson 1-5 summary",
    "claim": "Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
    "result": "confirmed",
    "checks": 1,
@@ -4434,7 +4434,8 @@
    ],
    "watch": [
     "up to the last 13 months"
-   ]
+   ],
+   "quote": "Cost Explorer by default can display up to 13 months of historical data"
   },
   {
    "id": "F590",
@@ -5044,6 +5045,22 @@
    "sources": [
     "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html",
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F638",
+   "where": "lesson 3-11",
+   "claim": "SQS FIFO có giới hạn thông lượng mặc định; chế độ high throughput vượt được giới hạn này; Standard gần như không giới hạn.",
+   "result": "fixed",
+   "quote": "By switching to high throughput mode, you can surpass this default limit.",
+   "watch": [
+    "By switching to high throughput mode, you can surpass this default limit",
+    "nearly unlimited number of API calls per second"
+   ],
+   "note": "Added Dec 2026 after the full-content review.",
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
    ],
    "checks": 1
   }

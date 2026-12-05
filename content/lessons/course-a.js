@@ -895,7 +895,7 @@
       "AWS CAF có 6 perspective: Business, People, Governance (kinh doanh) và Platform, Security, Operations (kỹ thuật).",
       "4 business outcome: reduced business risk, improved ESG performance, increased revenue, increased operational efficiency.",
       "CAF: 4 transformation domains (Technology, Process, Organization, Product); 4 phases (Envision, Align, Launch, Scale).",
-      "Migration Evaluator: business case; Application Discovery Service: khảo sát máy chủ; Migration Hub: theo dõi tiến độ.",
+      "Migration Evaluator: business case; Application Discovery Service: khảo sát máy chủ; Migration Hub: theo dõi tiến độ (ngừng nhận khách hàng mới từ 7/11/2025).",
       "Application Migration Service: rehost máy chủ; DMS: chuyển database ít downtime; SCT: chuyển schema; DataSync: chuyển file qua mạng; MAP: chương trình hỗ trợ migration lớn."
     ],
     terms: [

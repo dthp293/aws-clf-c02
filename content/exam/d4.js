@@ -389,7 +389,7 @@
       ["AWS Cost and Usage Report", "AWS Cost and Usage Report"],
     ],
     ans: [0],
-    exp: "Cost Explorer: giao diện trực quan để xem, lọc, nhóm chi phí theo dịch vụ, tài khoản, tag… với dữ liệu lịch sử tới 13 tháng (có thể mở rộng) và dự báo chi phí tương lai.",
+    exp: "Cost Explorer: giao diện trực quan để xem, lọc, nhóm chi phí theo dịch vụ, tài khoản, tag… với dữ liệu lịch sử mặc định tới 13 tháng và dự báo chi phí tương lai.",
     why: [
       "Đúng: xem xu hướng, lọc/nhóm và dự báo chi phí ngay trên giao diện.",
       "Sai: Pricing Calculator ước tính chi phí trước khi dùng, không xem chi phí thực tế.",

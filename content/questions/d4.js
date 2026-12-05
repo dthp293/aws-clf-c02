@@ -379,7 +379,7 @@
       ["AWS Pricing Calculator", "AWS Pricing Calculator"],
     ],
     ans: [0],
-    exp: "CUR là dữ liệu chi tiết nhất, có thể kèm cost allocation tags, và phân tích được bằng Athena hoặc Amazon Quick (trước đây là Amazon QuickSight). Hiện CUR 2.0 được tạo qua AWS Data Exports.",
+    exp: "CUR là dữ liệu chi tiết nhất, có thể kèm cost allocation tags, và phân tích được bằng Athena hoặc AWS Quick (trước đây là Amazon Quick / Amazon QuickSight). Hiện CUR 2.0 được tạo qua AWS Data Exports.",
     why: [
       "Đúng: Cost and Usage Report chứa dữ liệu chi phí và mức dùng chi tiết nhất, được gửi định kỳ vào S3 bucket.",
       "Sai: giao diện phân tích và biểu đồ.",
