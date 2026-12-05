@@ -83,27 +83,30 @@ function renderRead(it, header, done) {
     $app.innerHTML = `${header}<div class="card">
       <div class="qmeta"><span>${t('read.step1')}</span><span id="rtimer" class="timer small">0s</span></div>
       <p class="muted small">${t('read.hint')}</p>
-      <div class="qtext read">${words.map((w, i) => /\S/.test(w) ? `<span class="tok ${marked.has(i) ? 'mk' : ''}" data-w="${i}">${esc(w)}</span>` : w).join('')}</div>
+      <div class="qtext read">${words.map((w, i) => /\S/.test(w) ? `<span class="tok ${marked.has(i) ? 'mk' : ''}" data-w="${i}" role="button" tabindex="${i ? -1 : 0}" aria-pressed="${marked.has(i)}">${esc(w)}</span>` : w).join('')}</div>
       <div class="row" style="margin-top:14px"><button class="btn primary" data-a="reveal">${t('read.reveal')}</button>
         <span class="muted small">${t('read.goal')}</span></div></div>`;
   };
   drawStep1();
   tick = setInterval(() => { const el = document.getElementById('rtimer'); if (!el) return clearInterval(tick); el.textContent = Math.round((Date.now() - start) / 1000) + 's'; }, 1000);
+  const reveal = () => {
+    clearInterval(tick);
+    const secs = Math.round((Date.now() - start) / 1000);
+    const mine = [...marked].sort((a, b) => a - b).map(i => words[i].replace(/[.,;:?()"]/g, '')).join(', ');
+    const kws = [...new Set((q.en.match(KW_RE) || []).map(m => m.toLowerCase().replace(/s$/, '')))]
+      .map(k => GMAP.get(k) || GMAP.get(k + 's')).filter(Boolean);
+    const box = `<div class="card read-review">
+      <div class="small">${t(secs > 80 ? 'read.timeSlow' : 'read.time', { secs })}
+        ${t('read.yours', { words: mine ? esc(mine) : t('read.none') })}</div>
+      ${kws.length ? `<div class="small" style="margin-top:6px">${t('read.keywords')} ${kws.map(g => `<span class="kw">${esc(g.term)}</span> = ${esc(gMeaning(g))}${gHint(g) ? ` <span class="muted">(${esc(gHint(g))})</span>` : ''}`).join(' · ')}</div>` : ''}
+      ${qLang() === 'en-only' ? '' : `<div class="vi" style="margin-top:6px">${esc(q.vi)}</div>`}</div>`;
+    renderQuestion(it, header + box, done);   // đặt lại $app.onclick và onKey cho bước trả lời
+  };
   $app.onclick = e => {
     const tk = e.target.closest('.tok');
-    if (tk) { const i = +tk.dataset.w; if (marked.has(i)) marked.delete(i); else marked.add(i); tk.classList.toggle('mk'); return; }
-    if (e.target.closest('[data-a="reveal"]')) {
-      clearInterval(tick);
-      const secs = Math.round((Date.now() - start) / 1000);
-      const mine = [...marked].sort((a, b) => a - b).map(i => words[i].replace(/[.,;:?()"]/g, '')).join(', ');
-      const kws = [...new Set((q.en.match(KW_RE) || []).map(m => m.toLowerCase().replace(/s$/, '')))]
-        .map(k => GMAP.get(k) || GMAP.get(k + 's')).filter(Boolean);
-      const box = `<div class="card read-review">
-        <div class="small">${t(secs > 80 ? 'read.timeSlow' : 'read.time', { secs })}
-          ${t('read.yours', { words: mine ? esc(mine) : t('read.none') })}</div>
-        ${kws.length ? `<div class="small" style="margin-top:6px">${t('read.keywords')} ${kws.map(g => `<span class="kw">${esc(g.term)}</span> = ${esc(gMeaning(g))}${gHint(g) ? ` <span class="muted">(${esc(gHint(g))})</span>` : ''}`).join(' · ')}</div>` : ''}
-        ${qLang() === 'en-only' ? '' : `<div class="vi" style="margin-top:6px">${esc(q.vi)}</div>`}</div>`;
-      renderQuestion(it, header + box, done);
-    }
+    if (tk) { const i = +tk.dataset.w; if (marked.has(i)) marked.delete(i); else marked.add(i); tk.classList.toggle('mk'); tk.setAttribute('aria-pressed', String(marked.has(i))); return; }
+    if (e.target.closest('[data-a="reveal"]')) reveal();
   };
+  // Bước đọc đề: Enter = xem lựa chọn. Phải đặt ở đây, nếu không phím tắt của thẻ trước vẫn còn hiệu lực (Enter sẽ bỏ qua thẻ này).
+  onKey = e => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } };
 }

@@ -197,7 +197,8 @@ function examRun() {
   clearInterval(examTimer);
   examTimer = setInterval(examTick, 1000);
 
-  function draw() {
+  function draw(pref) { keepFocus(paint, pref); }
+  function paint() {
     const id = E.ids[E.cur], q = QBY.get(id), sel = E.ans[id] || [], need = q.ans.length, flagged = E.flag.includes(id);
     if (!E.seen.includes(id)) { E.seen.push(id); save(); }   // câu đã xem: được tính nếu hủy bài (xem examDiscard)
     const isFull = x => (E.ans[x] || []).length >= QBY.get(x).ans.length;
@@ -205,11 +206,12 @@ function examRun() {
     $app.innerHTML = `
       <div class="card exambar"><b>${t('exam.qOf', { i: E.cur + 1, n })}</b>
         <span id="timer" class="timer ${remaining() < 5 * MIN ? 'low' : ''}">⏱ ${fmtTime(remaining())}</span>
-        <button class="btn" data-a="flag">${flagged ? t('exam.unflag') : t('exam.flag')}</button></div>
+        <span class="row"><button class="btn" data-a="flag">${flagged ? t('exam.unflag') : t('exam.flag')}</button>
+          <button class="btn" data-a="submit">${t('exam.submit')}</button></span></div>
       <div class="card ${need > 1 ? 'multi' : ''}">
-        <div class="qtext">${esc(qStem(q))}</div>
-        <ul class="opts">${E.order[id].map((oi, k) => `<li class="opt ${sel.includes(oi) ? 'sel' : ''}" data-i="${oi}">
-          <span class="mark">${String.fromCharCode(65 + k)}</span><div>${esc(qOpt(q, oi))}</div></li>`).join('')}</ul>
+        <div class="qtext" id="qtext">${esc(qStem(q))}</div>
+        <ul class="opts" ${optsAttrs(need > 1)}>${E.order[id].map((oi, k) => `<li class="opt ${sel.includes(oi) ? 'sel' : ''}" data-i="${oi}" ${optAttrs(need > 1, sel.includes(oi))}>
+          <span class="mark" aria-hidden="true">${String.fromCharCode(65 + k)}</span><div>${esc(qOpt(q, oi))}</div></li>`).join('')}</ul>
         <div class="row"><button class="btn" data-a="prev" ${E.cur ? '' : 'disabled'}>${t('exam.prev')}</button>
           <button class="btn primary" data-a="next" ${E.cur < n - 1 ? '' : 'disabled'}>${t('exam.next')}</button>
           <span class="muted small">${t('exam.keys', { last: String.fromCharCode(64 + E.order[id].length) })}</span></div>
@@ -227,7 +229,7 @@ function examRun() {
     if (need === 1) a = [oi];
     else if (a.includes(oi)) a = a.filter(x => x !== oi);
     else if (a.length < need) a.push(oi);
-    E.ans[id] = a; save(); draw();
+    E.ans[id] = a; save(); draw(optSel(oi));
   }
   const go = i => { if (i >= 0 && i < n) { E.cur = i; save(); draw(); window.scrollTo(0, 0); } };
   const flag = () => { const id = E.ids[E.cur]; E.flag = E.flag.includes(id) ? E.flag.filter(x => x !== id) : [...E.flag, id]; save(); draw(); };

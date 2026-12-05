@@ -1,7 +1,9 @@
 /* Exam keyword highlighting and tooltips. */
 'use strict';
 
-/* ───────── Tô màu từ khóa + tooltip ───────── */
+/* ───────── Tô màu từ khóa + tooltip ─────────
+   Từ khóa không nhận focus bằng Tab (một đề có nhiều từ khóa, đứng trước cả các lựa chọn): xem nghĩa bằng cách rê chuột
+   hoặc chạm; người dùng bàn phím tra ở trang Từ vựng. */
 const GMAP = new Map(D.glossary.map(g => [g.term.toLowerCase(), g]));
 const KW_RE = new RegExp('\\b(' + D.glossary.map(g => g.term).sort((a, b) => b.length - a.length)
   .map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(s?)\\b', 'gi');
@@ -10,7 +12,7 @@ function hl(text) {
   if (!S.settings.kw) return e;
   return e.replace(KW_RE, (m, t, s) => {
     const g = GMAP.get(t.toLowerCase());
-    return g ? `<span class="kw" tabindex="0" data-k="${esc(g.term.toLowerCase())}">${t}${s}</span>` : m;
+    return g ? `<span class="kw" data-k="${esc(g.term.toLowerCase())}">${t}${s}</span>` : m;
   });
 }
 function showTip(el) {
@@ -26,7 +28,7 @@ function showTip(el) {
 const hideTip = () => { tip.hidden = true; };
 document.addEventListener('mouseover', e => { const k = e.target.closest('.kw'); if (k) showTip(k); });
 document.addEventListener('mouseout', e => { if (e.target.closest('.kw')) hideTip(); });
-document.addEventListener('focusin', e => { const k = e.target.closest('.kw'); if (k) showTip(k); });
-document.addEventListener('focusout', e => { if (e.target.closest('.kw')) hideTip(); });
 document.addEventListener('click', e => { const k = e.target.closest('.kw'); if (k) showTip(k); else hideTip(); });
 addEventListener('scroll', hideTip, { passive: true });
+// Trang vẽ lại (innerHTML) thì từ khóa đang trỏ tới biến mất mà không có 'mouseout': ẩn tooltip
+if (typeof MutationObserver !== 'undefined') new MutationObserver(hideTip).observe($app, { childList: true });

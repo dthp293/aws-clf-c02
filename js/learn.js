@@ -43,7 +43,8 @@ function viewLearn(arg) {
       <div class="bar" style="margin-top:10px"><i style="width:${doneN / COURSE.length * 100}%"></i></div>
       <p class="muted small" style="margin-bottom:0">${t('learn.tip')}</p>
     </div>${mods}`;
-  if (arg && document.getElementById('mod-' + arg)) document.getElementById('mod-' + arg).scrollIntoView();
+  // Trả về module cần cuộn tới: route() cuộn sau khi vẽ xong (cuộn ở đây sẽ bị scrollTo(0, 0) của route() ghi đè)
+  return (arg && document.getElementById('mod-' + arg)) || null;
 }
 
 function viewSummary(d) {
@@ -95,7 +96,7 @@ function viewLesson(id) {
       if (S.done[l.id]) delete S.done[l.id]; else { S.done[l.id] = Date.now(); logActivity(); }
       save(); draw();
     }
-    if (b.dataset.a === 'quiz') startPractice(qs, t('lesson.quizTitle', { id: l.id }), {}, '#/lesson/' + l.id);
+    if (b.dataset.a === 'quiz') startPractice(qs, t('lesson.quizTitle', { id: l.id }), { lesson: l.id }, '#/lesson/' + l.id);
   };
 }
 

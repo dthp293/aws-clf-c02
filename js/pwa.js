@@ -6,7 +6,7 @@ let installEvt = null;
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (location.hash.startsWith('#/settings')) route(); });
-addEventListener('appinstalled', () => { installEvt = null; if (location.hash.startsWith('#/settings')) route(); });
+addEventListener('appinstalled', () => { installEvt = null; keepStorage(); if (location.hash.startsWith('#/settings')) route(); });
 let updateRequested = false;
 function showUpdateBar(sw) {
   if (document.getElementById('updbar')) return;
