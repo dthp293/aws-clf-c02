@@ -3,6 +3,8 @@
 // those files reaches them only when VERSION changes. tests/sw-stamp.json stores { version, hash } where hash covers
 // the bytes of every file in FILES; tests/sw-stamp.test.js fails when the files changed but VERSION did not.
 // After bumping VERSION in sw.js, run:  npm run sw:stamp
+// Still unreleased (the VERSION on main is older)? `npm run sw:stamp -- --force` re-stamps the same VERSION after more
+// edits in the same pull request.
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const FILE = path.join(__dirname, '..', 'tests', 'sw-stamp.json');
 
@@ -28,8 +30,9 @@ module.exports = { swInfo, filesHash, current, readStamp, FILE };
 
 if (require.main === module) {
   const now = current(path.join(__dirname, '..')), old = readStamp();
-  if (old.hash && old.hash !== now.hash && old.version === now.version) {
+  if (old.hash && old.hash !== now.hash && old.version === now.version && !process.argv.includes('--force')) {
     console.log(`The app files changed but VERSION is still ${now.version}. Bump VERSION in sw.js first, then run this again.`);
+    console.log('(If this VERSION has not been released yet — main still has an older one — use: npm run sw:stamp -- --force)');
     process.exit(1);
   }
   fs.writeFileSync(FILE, JSON.stringify(now, null, 1) + '\n');
