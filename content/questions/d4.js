@@ -269,7 +269,7 @@
     why: [
       "Đúng: Health Dashboard hiển thị sự kiện dịch vụ và lịch bảo trì ảnh hưởng tới tài nguyên trong tài khoản của bạn.",
       "Sai: metric của tài nguyên của bạn.",
-      "Sai: API calls.",
+      "Sai: CloudTrail ghi lại API call trong tài khoản, không thông báo sự kiện hay lịch bảo trì của dịch vụ AWS.",
       "Sai: khuyến nghị best practice.",
     ],
   },
@@ -383,8 +383,8 @@
     why: [
       "Đúng: Cost and Usage Report chứa dữ liệu chi phí và mức dùng chi tiết nhất, được gửi định kỳ vào S3 bucket.",
       "Sai: giao diện phân tích và biểu đồ.",
-      "Sai: cảnh báo ngân sách.",
-      "Sai: ước tính trước.",
+      "Sai: AWS Budgets đặt ngân sách và gửi cảnh báo, không cung cấp bộ dữ liệu chi tiết giao vào S3.",
+      "Sai: Pricing Calculator ước tính chi phí trước khi dùng, không báo cáo mức sử dụng thực tế.",
     ],
   },
   {
@@ -441,9 +441,9 @@
     exp: "Prescriptive Guidance là hướng dẫn chi tiết, có tính chỉ dẫn, do AWS và đối tác viết.",
     why: [
       "Đúng: Prescriptive Guidance cung cấp chiến lược, hướng dẫn và pattern đã kiểm chứng cho migration và hiện đại hóa.",
-      "Sai: báo cáo tuân thủ.",
-      "Sai: hỏi đáp cộng đồng.",
-      "Sai: mua phần mềm.",
+      "Sai: Artifact cung cấp báo cáo tuân thủ của AWS, không có hướng dẫn và pattern cho migration.",
+      "Sai: re:Post là cộng đồng hỏi đáp, không phải bộ chiến lược và pattern đã kiểm chứng do AWS biên soạn.",
+      "Sai: Marketplace là nơi mua phần mềm của bên thứ ba, không cung cấp hướng dẫn migration.",
     ],
   },
   {
@@ -451,17 +451,17 @@
     en: "A company wants to hire an AWS partner company to help design and migrate its workloads to AWS. Where should the company look?",
     vi: "Công ty muốn thuê một công ty đối tác của AWS để hỗ trợ thiết kế và migration. Nên tìm ở đâu?",
     opts: [
-      ["AWS Partner Network (APN)", "AWS Partner Network (APN)"],
+      ["AWS Partner Network", "AWS Partner Network"],
       ["AWS Professional Services consultants", "Chuyên gia tư vấn AWS Professional Services"],
       ["AWS Trust & Safety team", "Đội AWS Trust & Safety"],
       ["AWS Support Center", "AWS Support Center"],
     ],
     ans: [0],
-    exp: "APN gồm system integrators (công ty dịch vụ, tư vấn) và ISVs (công ty phần mềm). Professional Services là đội của chính AWS, không phải công ty đối tác.",
+    exp: "AWS Partner Network (APN) gồm system integrators (công ty dịch vụ, tư vấn) và ISVs (công ty phần mềm). Professional Services là đội của chính AWS, không phải công ty đối tác.",
     why: [
       "Đúng: APN có các system integrator và consulting partner chuyên thiết kế và migration lên AWS.",
       "Sai: Professional Services là đội chuyên gia của chính AWS, không phải một công ty đối tác như đề yêu cầu.",
-      "Sai: dùng để báo cáo lạm dụng.",
+      "Sai: Trust & Safety tiếp nhận báo cáo lạm dụng tài nguyên AWS, không giới thiệu công ty đối tác.",
       "Sai: Support Center để mở case hỗ trợ kỹ thuật, không phải nơi tìm và thuê công ty đối tác.",
     ],
   },
@@ -479,9 +479,9 @@
     exp: "Professional Services là chuyên gia của chính AWS (có phí). Có thể làm việc cùng đối tác APN.",
     why: [
       "Đúng: Professional Services là đội chuyên gia toàn cầu của AWS, đồng hành cùng khách hàng trong các dự án lớn như migration.",
-      "Sai: xử lý lạm dụng.",
+      "Sai: Trust & Safety xử lý báo cáo lạm dụng tài nguyên AWS, không hỗ trợ dự án migration.",
       "Sai: hỗ trợ miễn phí cơ bản.",
-      "Sai: cộng đồng hỏi đáp.",
+      "Sai: re:Post là cộng đồng hỏi đáp, không phải đội chuyên gia AWS làm việc trực tiếp với khách hàng.",
     ],
   },
   {
@@ -635,9 +635,9 @@
     why: [
       "Đúng: re:Post là cộng đồng hỏi đáp mở cho mọi người.",
       "Đúng: tài liệu, whitepaper, blog của AWS miễn phí cho tất cả.",
-      "Sai: chỉ có ở gói cao.",
-      "Sai: là dịch vụ có phí.",
-      "Sai: cần gói trả phí.",
+      "Sai: Technical Account Manager chỉ có ở các gói hỗ trợ cao nhất, không có ở Basic Support.",
+      "Sai: Professional Services là dịch vụ tư vấn có phí, không miễn phí cho mọi khách hàng.",
+      "Sai: mở case kỹ thuật 24/7 với kỹ sư hỗ trợ cần gói trả phí, Basic Support không có.",
     ],
   },
   {
@@ -655,8 +655,8 @@
     why: [
       "Đúng: AWS Health API cung cấp sự kiện (như lịch bảo trì) ảnh hưởng tài khoản để tích hợp bằng code.",
       "Sai: khuyến nghị best practice.",
-      "Sai: chi phí.",
-      "Sai: báo cáo tuân thủ.",
+      "Sai: Cost Explorer phân tích chi phí và mức sử dụng, không cung cấp sự kiện bảo trì của EC2.",
+      "Sai: Artifact cung cấp báo cáo tuân thủ, không có sự kiện bảo trì ảnh hưởng tới tài nguyên.",
     ],
   },
   {
@@ -674,7 +674,7 @@
     why: [
       "Đúng: AWS Marketplace cho phép khách hàng mua phần mềm và trả tiền qua hóa đơn AWS.",
       "Sai: Partner Solutions Finder chỉ giúp khách tìm đối tác, không xử lý mua bán qua hóa đơn AWS.",
-      "Sai: danh mục nội bộ.",
+      "Sai: Service Catalog là danh mục nội bộ cho chính tổ chức mình, không bán sản phẩm cho khách hàng AWS khác.",
       "Sai: Billing Conductor dùng để tính lại hóa đơn nội bộ hoặc cho khách của reseller, không bán sản phẩm cho khách AWS.",
     ],
   },

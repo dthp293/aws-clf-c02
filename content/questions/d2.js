@@ -194,7 +194,7 @@
       "Đúng: Macie dùng ML và pattern matching để tìm và báo cáo dữ liệu nhạy cảm như PII trong S3.",
       "Sai: GuardDuty phát hiện mối đe dọa từ log, không phân loại dữ liệu trong object.",
       "Sai: Inspector quét lỗ hổng phần mềm.",
-      "Sai: Shield chống DDoS.",
+      "Sai: Shield bảo vệ trước tấn công DDoS, không tìm dữ liệu nhạy cảm trong S3.",
     ],
   },
   {
@@ -413,13 +413,13 @@
     en: "Which security feature adds an extra layer of sign-in protection by requiring a code from a device in addition to a password?",
     vi: "Tính năng bảo mật nào thêm một lớp bảo vệ khi đăng nhập, yêu cầu mã từ thiết bị ngoài mật khẩu?",
     opts: [
-      ["Multi-factor authentication (MFA)", "Xác thực đa yếu tố (MFA)"],
+      ["Multi-factor authentication for the IAM user", "Xác thực đa yếu tố cho IAM user"],
       ["Long-term access keys for the IAM user", "Access key dài hạn cho IAM user"],
       ["IAM identity-based permission policies", "IAM policy cấp quyền gắn với danh tính"],
       ["A strong IAM account password policy", "Password policy mạnh cho tài khoản"],
     ],
     ans: [0],
-    exp: "MFA yêu cầu thứ bạn biết (mật khẩu) và thứ bạn có (thiết bị).",
+    exp: "Xác thực đa yếu tố (MFA) yêu cầu thứ bạn biết (mật khẩu) và thứ bạn có (thiết bị).",
     why: [
       "Đúng: MFA yêu cầu thêm mã từ thiết bị ngoài mật khẩu khi đăng nhập.",
       "Sai: access key dùng cho truy cập bằng CLI/SDK, không phải lớp bảo vệ đăng nhập thứ hai.",
@@ -558,7 +558,7 @@
     why: [
       "Đúng: Firewall Manager áp và quản lý tập trung rule WAF, Shield Advanced, security group, Network Firewall cho mọi tài khoản trong Organizations.",
       "Sai: tổng hợp cảnh báo, không quản lý rule tường lửa.",
-      "Sai: chống DDoS cơ bản.",
+      "Sai: Shield Standard chỉ chống DDoS cơ bản, không quản lý tập trung rule WAF cho nhiều tài khoản.",
       "Sai: network ACL là tường lửa cấp subnet, cấu hình riêng trong từng VPC chứ không quản lý tập trung nhiều tài khoản.",
     ],
   },
@@ -595,7 +595,7 @@
     exp: "Thấy “dedicated HSM” thì chọn CloudHSM. KMS là dịch vụ managed, dùng chung hạ tầng.",
     why: [
       "Đúng: CloudHSM cấp HSM chuyên dụng (single-tenant), khách hàng toàn quyền kiểm soát khóa.",
-      "Sai: dùng để lưu bí mật.",
+      "Sai: Secrets Manager lưu và xoay vòng bí mật như mật khẩu database, không cung cấp HSM chuyên dụng.",
       "Sai: dùng cho chứng chỉ SSL/TLS.",
       "Sai: dùng để tải báo cáo tuân thủ.",
     ],
@@ -614,9 +614,9 @@
     exp: "Credential report là một loại access report của IAM, dùng cho việc audit danh tính.",
     why: [
       "Đúng: credential report là file CSV liệt kê mọi IAM user và trạng thái mật khẩu, access key, MFA.",
-      "Sai: báo cáo chi phí.",
+      "Sai: Cost and Usage Report là báo cáo chi phí và mức sử dụng, không liệt kê trạng thái credential của IAM user.",
       "Sai: báo cáo tuân thủ của AWS.",
-      "Sai: hiển thị metric.",
+      "Sai: CloudWatch dashboard hiển thị metric vận hành, không có trạng thái mật khẩu, access key hay MFA.",
     ],
   },
   {
@@ -710,7 +710,7 @@
     why: [
       "Đúng: Control Tower tự dựng landing zone nhiều tài khoản theo best practice và áp guardrail (control) để quản trị.",
       "Sai: là nền tảng quản lý tài khoản, không tự dựng landing zone theo best practice.",
-      "Sai: theo dõi cấu hình.",
+      "Sai: AWS Config ghi lại và đánh giá cấu hình tài nguyên, không dựng landing zone nhiều tài khoản.",
       "Sai: danh mục sản phẩm IT.",
     ],
   },
@@ -752,8 +752,8 @@
     why: [
       "Đúng: AWS vá hạ tầng, khách hàng vá hệ điều hành và ứng dụng của mình.",
       "Sai: chỉ AWS (khách hàng thừa hưởng).",
-      "Sai: chỉ khách hàng.",
-      "Sai: chỉ AWS.",
+      "Sai: phân loại dữ liệu khách hàng hoàn toàn là trách nhiệm của khách hàng, không phải shared control.",
+      "Sai: tiêu hủy phần cứng lưu trữ hoàn toàn do AWS đảm nhận, không phải shared control.",
     ],
   },
   {
@@ -789,9 +789,9 @@
     exp: "Config rules đánh giá liên tục cấu hình tài nguyên so với quy tắc mong muốn.",
     why: [
       "Đúng: Config rule (ví dụ encrypted-volumes) đánh giá liên tục và đánh dấu tài nguyên không tuân thủ.",
-      "Sai: ghi lại API calls.",
+      "Sai: CloudTrail ghi lại API call (ai làm gì), không liên tục đánh giá cấu hình mã hóa của EBS.",
       "Sai: quét lỗ hổng phần mềm.",
-      "Sai: tìm PII trong S3.",
+      "Sai: Macie tìm dữ liệu nhạy cảm (PII) trong S3, không kiểm tra EBS volume có mã hóa hay không.",
     ],
   },
   {
@@ -869,7 +869,7 @@
       "Đúng: AWS RAM cho phép chia sẻ subnet của VPC với các tài khoản khác trong Organizations.",
       "Sai: kết nối hai VPC, không chia sẻ subnet.",
       "Sai: thiết lập landing zone.",
-      "Sai: giới hạn quyền.",
+      "Sai: SCP giới hạn quyền tối đa của các tài khoản, không chia sẻ subnet hay tài nguyên nào.",
     ],
   },
   {
@@ -907,9 +907,9 @@
     why: [
       "Đúng: KMS tạo và quản lý khóa trên hạ tầng do AWS quản lý.",
       "Đúng: CloudHSM cung cấp HSM riêng để khách hàng tự quản lý khóa.",
-      "Sai: chống DDoS.",
+      "Sai: Shield chống tấn công DDoS, không quản lý khóa mã hóa cho dữ liệu at rest.",
       "Sai: Route 53 là dịch vụ DNS, không quản lý khóa mã hóa.",
-      "Sai: tường lửa web.",
+      "Sai: WAF là tường lửa ứng dụng web lọc request HTTP, không quản lý khóa mã hóa.",
     ],
   },
   {
@@ -926,9 +926,9 @@
     exp: "Người dùng cuối của ứng dụng thì chọn Cognito. Nhân viên đăng nhập vào AWS thì chọn IAM Identity Center.",
     why: [
       "Đúng: Cognito user pool hỗ trợ đăng ký, đăng nhập cho hàng triệu người dùng và liên kết Google, Facebook…",
-      "Sai: dành cho nhân viên.",
+      "Sai: IAM Identity Center dành cho nhân viên (workforce) truy cập tài khoản AWS, không phải khách hàng của ứng dụng.",
       "Sai: không dùng IAM user cho khách hàng của ứng dụng.",
-      "Sai: Active Directory.",
+      "Sai: Directory Service cung cấp Microsoft Active Directory được quản lý, không lo đăng ký/đăng nhập bằng tài khoản mạng xã hội.",
     ],
   },
   {
@@ -1661,7 +1661,7 @@
       "Đúng: Inspector quét liên tục và tự đánh giá lại khi CVE mới xuất hiện.",
       "Đúng: Inspector hỗ trợ EC2, ECR và Lambda.",
       "Sai: đó là Amazon GuardDuty.",
-      "Sai: đó là Amazon Macie.",
+      "Sai: tìm dữ liệu cá nhân trong S3 bucket là việc của Amazon Macie, không phải Inspector.",
       "Sai: Inspector chỉ phát hiện và báo cáo, không chặn lưu lượng; chặn ở edge là AWS WAF/Shield.",
     ],
   },
@@ -1855,7 +1855,7 @@
     why: [
       "Đúng: Patch Manager vá hàng loạt theo lịch, không cần đăng nhập từng máy.",
       "Sai: Inspector chỉ phát hiện và báo cáo lỗ hổng, không cài bản vá.",
-      "Sai: Shield chống DDoS.",
+      "Sai: Shield bảo vệ trước tấn công DDoS, không cài bản vá lên hệ điều hành của EC2.",
       "Sai: Artifact cung cấp báo cáo tuân thủ.",
     ],
   },

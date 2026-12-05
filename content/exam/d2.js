@@ -1100,7 +1100,7 @@
     why: [
       "Đúng: mặc định chặn inbound, cho phép outbound.",
       "Sai: inbound bị chặn cho tới khi thêm rule allow.",
-      "Sai: ngược với mặc định.",
+      "Sai: ngược với mặc định; security group mới chặn mọi inbound và cho phép mọi outbound.",
       "Sai: không có cổng nào được mở sẵn cho inbound.",
     ],
   },
