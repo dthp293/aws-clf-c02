@@ -32,7 +32,7 @@ Object.assign(L.glossary,{
 "provisioning":{meaning:"setting up and preparing resources ahead of use",hint:"“without provisioning” → serverless"},
 "serverless":{meaning:"you do not manage any servers",hint:"Lambda, Fargate, DynamoDB, S3"},
 "rarely accessed":{meaning:"almost never read or used",hint:"S3 IA / Glacier"},
-"archive":{meaning:"keep for a long time, mostly untouched",hint:"S3 Glacier"},
+"archive":{meaning:"keep for a long time, mostly untouched",hint:"S3 Glacier storage classes (Instant / Flexible Retrieval / Deep Archive)"},
 "retrieval time":{meaning:"how long it takes to get the data back",hint:"A long wait is acceptable → Glacier Deep Archive"},
 "MOST cost-effective":{meaning:"the best value for money",hint:"Pick the cheapest answer that still meets the requirements"},
 "fully managed":{meaning:"AWS runs and maintains it entirely for you",hint:""},
@@ -168,7 +168,7 @@ Object.assign(L.services,{
 "AWS Backup":{desc:"Centralized backup for many services.",confuse:"Elastic Disaster Recovery"},
 "AWS Elastic Disaster Recovery":{desc:"Continuously replicates servers for fast recovery after a disaster.",confuse:"AWS Backup"},
 "AWS DMS / AWS SCT":{desc:"DMS: migrates database data (with continuous replication). SCT: converts the schema between database types.",confuse:"Mixing up DMS and SCT"},
-"AWS Application Migration Service":{desc:"Rehosts (lift and shift) servers to AWS.",confuse:"DMS"},
+"AWS Application Migration Service":{desc:"Rehosts (lift and shift) servers to AWS. Renamed AWS Transform MGN in June 2026.",confuse:"DMS"},
 "AWS Application Discovery Service":{desc:"Collects information about on-premises servers to plan a migration. Closed to new customers since November 2025 (replaced by AWS Transform).",confuse:"Migration Evaluator"},
 "AWS Migration Hub":{desc:"Tracks migration progress in one place. Closed to new customers since November 2025 (replaced by AWS Transform).",confuse:""},
 "Migration Evaluator":{desc:"Builds the business case and cost estimate for moving to AWS.",confuse:"Pricing Calculator"},
@@ -232,7 +232,7 @@ L.lessons[1]=[
 {t:"The six advantages of cloud computing",h:`
 <table><tr><th>Term</th><th>Meaning</th></tr>
 <tr><td><b>Trade fixed expense for variable expense</b></td><td>No upfront hardware purchase; you pay only for what you use</td></tr>
-<tr><td><b>Benefit from massive economies of scale</b></td><td>AWS buys in huge volumes, so prices are lower for every customer</td></tr>
+<tr><td><b>Benefit from massive economies of scale</b></td><td>Usage from hundreds of thousands of customers is pooled, so AWS reaches large economies of scale and pay-as-you-go prices are lower than doing it yourself</td></tr>
 <tr><td><b>Stop guessing capacity</b></td><td>No need to predict capacity in advance; scale up and down with demand</td></tr>
 <tr><td><b>Increase speed and agility</b></td><td>Create resources in minutes and experiment quickly</td></tr>
 <tr><td><b>Stop spending money running and maintaining data centers</b></td><td>Focus on your business instead of running data centers</td></tr>
@@ -253,13 +253,13 @@ L.lessons[1]=[
 <tr><td><b>Cost Optimization</b></td><td>avoid unnecessary costs</td></tr>
 <tr><td><b>Sustainability</b></td><td>reduce environmental impact</td></tr></table>`},
 {t:"Migration strategies (the 7 Rs)",h:`
-<ul><li><b>Rehost</b> (lift and shift): move as is, the fastest option</li>
+<ul><li><b>Rehost</b> (lift and shift): move as is, without changing the application</li>
 <li><b>Replatform</b>: small optimizations, for example moving the database to RDS</li>
 <li><b>Refactor / Re-architect</b>: rewrite, for example to serverless</li>
 <li><b>Repurchase</b>: switch to a SaaS product</li>
 <li><b>Retire</b>: shut it down</li>
 <li><b>Retain</b>: keep it on-premises</li>
-<li><b>Relocate</b>: move the infrastructure (for example VMware) to the cloud</li></ul>`},
+<li><b>Relocate</b>: move the infrastructure (for example VMware) to the cloud without buying new hardware or changing the application; AWS calls this the quickest way</li></ul>`},
 {t:"AWS CAF: 6 perspectives",h:`
 <p>Business group: <b>Business</b>, <b>People</b>, <b>Governance</b>.<br>Technical group: <b>Platform</b>, <b>Security</b>, <b>Operations</b>.</p>`},
 {t:"Concepts that are easy to mix up",h:`
@@ -276,7 +276,7 @@ L.lessons[1]=[
 <li><b>Automation</b>: IaC, Auto Scaling, and automatically shutting down unused resources reduce effort and waste.</li></ul>`},
 {t:"AWS CAF: business benefits & migration resources (Task 1.3)",h:`
 <p>The 4 business outcomes: <b>reduced business risk</b>, <b>improved ESG performance</b>, <b>increased revenue</b>, <b>increased operational efficiency</b>.</p>
-<p>Migration tools: Migration Evaluator (business case) → Application Discovery Service (collect information) → Application Migration Service (rehost servers) / DMS + SCT (databases) → Migration Hub (track progress).</p>
+<p>Migration tools: Migration Evaluator (business case) → Application Discovery Service (collect information) → Application Migration Service (rehost servers; now AWS Transform MGN) / DMS + SCT (databases) → Migration Hub (track progress).</p>
 <p class="note">Note: since November 7, 2025, AWS Migration Hub and AWS Application Discovery Service no longer accept new customers (AWS Transform is the successor). The exam guide still lists both services, so the exam may ask about them using the old descriptions.</p>`}
 ];
 L.lessons[2]=[
@@ -461,7 +461,7 @@ L.lessons[4]=[
 <li><b>SCP</b> (Service Control Policies): limit the maximum permissions of member accounts.</li></ul>`},
 {t:"Support plans & Trusted Advisor",h:`
 <p>The current CLF-C02 Exam Guide lists these support options: <b>Basic Support</b> (free, included with every account), <b>AWS Business Support+</b>, <b>AWS Enterprise Support</b>, <b>AWS Unified Operations</b>, plus customer service and community channels.</p>
-<p>You may still see the old plan names in study materials: Developer, Business, Enterprise On-Ramp, Enterprise. The higher the plan, the faster the response and the more dedicated experts you get (for example a TAM, Technical Account Manager).</p>
+<p>You may still see the old plan names in study materials: Developer, Business, Enterprise On-Ramp (discontinued from January 1, 2027; Enterprise On-Ramp customers move up to Enterprise Support). The higher the plan, the faster the response and the more dedicated experts you get (for example a TAM, Technical Account Manager).</p>
 <ul><li><b>Trusted Advisor</b>: checks 6 categories: cost optimization, performance, security, fault tolerance, service limits, operational excellence. Paid plans get the fuller set of checks.</li></ul>
 <p class="note">AWS recently restructured its Support plans. Check the detailed benefits against the official AWS Support Plans page.</p>`},
 {t:"More on EC2 purchasing options (Task 4.1)",h:`
