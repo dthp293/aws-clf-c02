@@ -144,10 +144,12 @@ npm run check
   - stale translations (`i18n-stamps.test.js`): no Vietnamese source text was edited after its en/ja translation was last synced (see "Keeping translations in sync" below)
   - the text helpers of the weekly facts watch (`facts-watch.test.js`)
   - the service worker (`sw.test.js`): precaching, en/ja translation files fetched network-first (never a stale copy while online), offline fallback, cache clean-up on update
+  - the service worker version rule (`sw-stamp.test.js`): the files in `FILES` did not change without a `VERSION` bump (`npm run sw:stamp` records the current state)
+  - the Content Security Policy (`csp.test.js`): the policy in `index.html` exists, allows only the site's own scripts, and the hash of the inline script matches
 
 `.github/workflows/facts-watch.yml` runs every Monday (and on demand from the Actions tab). It re-opens every source page in `tests/facts.json` and checks, for each fact with a verbatim `quote` or `watch` terms, that the text is still on one of the fact's source pages. A quote must be found whole on one page; each `watch` term (a short exact string such as `up to 72%` or `< 30 mins`) must be on at least one of them. Facts with neither are only checked for their source pages still loading; the report states both counts. When a page is gone or text no longer matches (usually because AWS changed something), it opens or updates one issue labelled `facts-watch`; it closes that issue once everything matches again. Run it locally with `npm run facts:watch`.
 
-GitHub disables scheduled workflows after 60 days without repository activity. On each scheduled run the workflow re-enables itself through the API (`actions: write` permission), which restarts that countdown without pushing commits. If it ever shows as disabled in the Actions tab, enable it there by hand.
+GitHub disables scheduled workflows after 60 days without repository activity. On each scheduled run a separate `keepalive` job re-enables the workflow through the API (only that job has `actions: write`), which restarts that countdown without pushing commits. The job that fetches the AWS pages has only `contents: read` and `issues: write`, and does not keep the token in `.git/config`. A report longer than an issue allows is cut, with a link to the full run log. If it ever shows as disabled in the Actions tab, enable it there by hand.
 
 `.github/dependabot.yml` opens at most one grouped pull request a week for the npm devDependencies and one for the GitHub Actions versions.
 
@@ -173,6 +175,8 @@ There is no formatter. Keep the existing style of the file you edit.
 
 ## 6. Release checklist (in the PR)
 
-- **Any change to a file in `FILES`** (code, styles, Vietnamese content, `i18n/vi/ui.js`, icons): bump `VERSION` in `sw.js`. Installed apps serve these files only from the versioned cache, so without a bump they never see the change. A new or renamed file also goes into `FILES`. en/ja files under `i18n/` are fetched network-first, cached on demand and not listed.
+- **Any change to a file in `FILES`** (code, styles, Vietnamese content, `i18n/vi/ui.js`, icons): bump `VERSION` in `sw.js`, then run `npm run sw:stamp`. Installed apps serve these files only from the versioned cache, so without a bump they never see the change; `tests/sw-stamp.test.js` fails when the files changed but `VERSION` did not. A new or renamed file also goes into `FILES`. en/ja files under `i18n/` are fetched network-first, cached on demand and not listed.
+- **Existing question ids:** never reorder, remove or re-key their options. Saved mock-exam answers store option indexes, and en/ja translations (network-first) can briefly be paired with an older cached app, so a reordered question would be scored against the wrong key. Fix a wrong option by editing its text, or retire the id and add a new one.
+- **Content Security Policy:** `index.html` allows only the site's own scripts plus its one inline script by hash. Don't add inline `on…=` handlers or third-party scripts; if you edit the inline script, update its hash in the CSP meta tag (`tests/csp.test.js` prints it).
 - **Changed question, lesson, glossary, service or quick summary text:** update `i18n/en` and `i18n/ja` for the same ids, then run `npm run i18n:stamp`.
 - **New UI string:** add the key to all three `i18n/*/ui.js` files.
