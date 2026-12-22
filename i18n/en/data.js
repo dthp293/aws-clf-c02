@@ -169,8 +169,8 @@ Object.assign(L.services,{
 "AWS Elastic Disaster Recovery":{desc:"Continuously replicates servers for fast recovery after a disaster.",confuse:"AWS Backup"},
 "AWS DMS / AWS SCT":{desc:"DMS: migrates database data (with continuous replication). SCT: converts the schema between database types.",confuse:"Mixing up DMS and SCT"},
 "AWS Application Migration Service":{desc:"Rehosts (lift and shift) servers to AWS. Renamed AWS Transform MGN in June 2026.",confuse:"DMS"},
-"AWS Application Discovery Service":{desc:"Collects information about on-premises servers to plan a migration. Closed to new customers since November 2025 (replaced by AWS Transform).",confuse:"Migration Evaluator"},
-"AWS Migration Hub":{desc:"Tracks migration progress in one place. Closed to new customers since November 2025 (replaced by AWS Transform).",confuse:""},
+"AWS Application Discovery Service":{desc:"Collects information about on-premises servers to plan a migration. Closed to new customers since November 2025; retires on March 31, 2027 (replaced by AWS Transform).",confuse:"Migration Evaluator"},
+"AWS Migration Hub":{desc:"Tracks migration progress in one place. Closed to new customers since November 2025; retires on March 31, 2027 (replaced by AWS Transform).",confuse:""},
 "Migration Evaluator":{desc:"Builds the business case and cost estimate for moving to AWS.",confuse:"Pricing Calculator"},
 "Amazon DocumentDB":{desc:"MongoDB-compatible document database.",confuse:"DynamoDB"},
 "Amazon Neptune":{desc:"Graph database for highly connected data.",confuse:"DocumentDB"},
@@ -277,7 +277,7 @@ L.lessons[1]=[
 {t:"AWS CAF: business benefits & migration resources (Task 1.3)",h:`
 <p>The 4 business outcomes: <b>reduced business risk</b>, <b>improved ESG performance</b>, <b>increased revenue</b>, <b>increased operational efficiency</b>.</p>
 <p>Migration tools: Migration Evaluator (business case) → Application Discovery Service (collect information) → Application Migration Service (rehost servers; now AWS Transform MGN) / DMS + SCT (databases) → Migration Hub (track progress).</p>
-<p class="note">Note: since November 7, 2025, AWS Migration Hub and AWS Application Discovery Service no longer accept new customers (AWS Transform is the successor). The exam guide still lists both services, so the exam may ask about them using the old descriptions.</p>`}
+<p class="note">Note: since November 7, 2025, AWS Migration Hub and AWS Application Discovery Service no longer accept new customers, and both retire on March 31, 2027 (AWS Transform is the successor). The exam guide still lists both services, so the exam may ask about them using the old descriptions.</p>`}
 ];
 L.lessons[2]=[
 {t:"Shared Responsibility Model",h:`
