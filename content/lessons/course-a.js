@@ -865,11 +865,11 @@
 <table>
 <tr><th>Công cụ</th><th>Làm gì</th><th>Giai đoạn</th></tr>
 <tr><td><b>Migration Evaluator</b></td><td>Phân tích hệ thống hiện tại, xây dựng business case và ước tính chi phí khi chuyển lên AWS</td><td>Đánh giá</td></tr>
-<tr><td><b>AWS Application Discovery Service</b></td><td>Thu thập thông tin máy chủ on-prem: cấu hình, mức sử dụng, phụ thuộc giữa các máy (lưu ý: từ 7/11/2025 ngừng nhận khách hàng mới, AWS khuyên dùng AWS Transform; đề thi vẫn có thể hỏi theo mô tả này)</td><td>Khảo sát</td></tr>
+<tr><td><b>AWS Application Discovery Service</b></td><td>Thu thập thông tin máy chủ on-prem: cấu hình, mức sử dụng, phụ thuộc giữa các máy (lưu ý: từ 7/11/2025 ngừng nhận khách hàng mới, ngừng hẳn ngày 31/3/2027, AWS khuyên dùng AWS Transform; đề thi vẫn có thể hỏi theo mô tả này)</td><td>Khảo sát</td></tr>
 <tr><td><b>AWS Application Migration Service</b></td><td>Chuyển máy chủ lên AWS theo kiểu rehost (lift and shift), sao chép liên tục để giảm downtime (từ 6/2026 đổi tên thành AWS Transform MGN; exam guide vẫn dùng tên cũ)</td><td>Di chuyển máy chủ</td></tr>
 <tr><td><b>AWS DMS</b> (Database Migration Service)</td><td>Di chuyển database; database nguồn vẫn hoạt động bình thường trong lúc chuyển; hỗ trợ cùng loại engine (MySQL → MySQL) và khác loại (Oracle → PostgreSQL); sao chép thay đổi liên tục để downtime tối thiểu</td><td>Di chuyển database</td></tr>
 <tr><td><b>AWS SCT</b> (Schema Conversion Tool)</td><td>Chuyển đổi cấu trúc (schema) database khi đổi sang loại database khác, ví dụ Oracle sang PostgreSQL</td><td>Di chuyển database</td></tr>
-<tr><td><b>AWS Migration Hub</b></td><td>Một nơi duy nhất để theo dõi tiến độ migration qua nhiều công cụ (lưu ý: từ 7/11/2025 dịch vụ ngừng nhận khách hàng mới, AWS khuyên dùng AWS Transform; nhưng đề thi vẫn có thể hỏi theo mô tả này)</td><td>Theo dõi</td></tr>
+<tr><td><b>AWS Migration Hub</b></td><td>Một nơi duy nhất để theo dõi tiến độ migration qua nhiều công cụ (lưu ý: từ 7/11/2025 dịch vụ ngừng nhận khách hàng mới, ngừng hẳn ngày 31/3/2027, AWS khuyên dùng AWS Transform; nhưng đề thi vẫn có thể hỏi theo mô tả này)</td><td>Theo dõi</td></tr>
 <tr><td><b>AWS DataSync</b></td><td>Chuyển lượng lớn <i>file</i> qua mạng (internet hoặc Direct Connect) từ file server on-prem (NFS, SMB…) lên S3, EFS, FSx; tự động lên lịch, mã hóa khi truyền, kiểm tra toàn vẹn dữ liệu (lưu ý: DataSync không có trong danh sách in-scope hiện tại của CLF-C02, nhưng vẫn hay gặp trong đề luyện)</td><td>Di chuyển dữ liệu file</td></tr>
 <tr><td><b>AWS Snowball</b> (họ AWS Snow Family)</td><td>Thiết bị <b>vật lý</b> AWS gửi tới tận nơi: chép dữ liệu vào rồi gửi trả, AWS đưa lên S3. Dùng khi phải chuyển hàng <b>TB tới PB</b> mà đường mạng quá chậm hoặc quá đắt (lưu ý: từ 7/11/2025 Snowball Edge ngừng nhận khách hàng mới, AWS khuyên dùng DataSync hoặc AWS Data Transfer Terminal; Snow Family cũng không còn trong danh sách in-scope hiện tại của CLF-C02, nhưng đề luyện rất hay hỏi "petabytes, limited bandwidth, offline transfer" → Snowball)</td><td>Di chuyển dữ liệu offline</td></tr>
 </table>
@@ -895,7 +895,7 @@
       "AWS CAF có 6 perspective: Business, People, Governance (kinh doanh) và Platform, Security, Operations (kỹ thuật).",
       "4 business outcome: reduced business risk, improved ESG performance, increased revenue, increased operational efficiency.",
       "CAF: 4 transformation domains (Technology, Process, Organization, Product); 4 phases (Envision, Align, Launch, Scale).",
-      "Migration Evaluator: business case; Application Discovery Service: khảo sát máy chủ; Migration Hub: theo dõi tiến độ (ngừng nhận khách hàng mới từ 7/11/2025).",
+      "Migration Evaluator: business case; Application Discovery Service: khảo sát máy chủ; Migration Hub: theo dõi tiến độ. Application Discovery Service và Migration Hub ngừng nhận khách hàng mới từ 7/11/2025, ngừng hẳn ngày 31/3/2027.",
       "Application Migration Service: rehost máy chủ; DMS: chuyển database ít downtime; SCT: chuyển schema; DataSync: chuyển file qua mạng; MAP: chương trình hỗ trợ migration lớn."
     ],
     terms: [

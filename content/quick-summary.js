@@ -81,7 +81,7 @@
       h: `
 <p>4 kết quả kinh doanh: <b>reduced business risk</b>, <b>improved ESG performance</b>, <b>increased revenue</b>, <b>increased operational efficiency</b>.</p>
 <p>Công cụ migration: Migration Evaluator (business case) → Application Discovery Service (thu thập thông tin) → Application Migration Service (rehost server; nay là AWS Transform MGN) / DMS + SCT (database) → Migration Hub (theo dõi tiến độ).</p>
-<p class="note">Lưu ý: từ 7/11/2025, AWS Migration Hub và AWS Application Discovery Service ngừng nhận khách hàng mới (AWS Transform là dịch vụ kế nhiệm). Exam guide vẫn liệt kê hai dịch vụ này nên đề có thể hỏi theo mô tả cũ.</p>`,
+<p class="note">Lưu ý: từ 7/11/2025, AWS Migration Hub và AWS Application Discovery Service ngừng nhận khách hàng mới và sẽ ngừng hẳn ngày 31/3/2027 (AWS Transform là dịch vụ kế nhiệm). Exam guide vẫn liệt kê hai dịch vụ này nên đề có thể hỏi theo mô tả cũ.</p>`,
     },
   ],
   "2": [

@@ -6,7 +6,7 @@
  * - File dịch i18n/en, i18n/ja: ưu tiên mạng (xem networkFirst bên dưới).
  * Sửa bất kỳ file nào trong FILES, hoặc thêm file mới vào website (thêm vào FILES) → tăng VERSION.
  */
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = 'clf-c02-' + VERSION;
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
