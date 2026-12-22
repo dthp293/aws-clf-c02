@@ -817,14 +817,20 @@
   {
    "id": "F596",
    "where": "service AWS Application Discovery Service, service AWS Migration Hub",
-   "claim": "Ngừng nhận khách hàng mới từ 11/2025 (thay bằng AWS Transform).",
+   "claim": "Ngừng nhận khách hàng mới từ 11/2025, ngừng hẳn ngày 31/3/2027 (thay bằng AWS Transform).",
    "result": "confirmed",
-   "quote": "AWS Migration Hub has stopped accepting new customers as of November 7, 2025.",
-   "note": "Application Discovery Service also closed to new customers Nov 7, 2025; both point to AWS Transform.",
+   "quote": "Migration Hub stopped accepting new customers",
+   "note": "Application Discovery Service also closed to new customers Nov 7, 2025; both point to AWS Transform. Re-checked 22 Dec 2026 after the weekly facts watch.",
    "sources": [
     "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
    ],
-   "checks": 2
+   "checks": 2,
+   "watch": [
+    "November 7, 2025",
+    "Migration Hub stopped accepting new customers",
+    "March 31, 2027",
+    "Migration Hub and AWS Application Discovery Service retire"
+   ]
   },
   {
    "id": "F86",
@@ -2265,15 +2271,20 @@
   {
    "id": "F284",
    "where": "quick 1/8",
-   "claim": "Lưu ý: từ 7/11/2025, AWS Migration Hub và AWS Application Discovery Service ngừng nhận khách hàng mới (AWS Transform là dịch vụ kế nhiệm).",
+   "claim": "Lưu ý: từ 7/11/2025, AWS Migration Hub và AWS Application Discovery Service ngừng nhận khách hàng mới và sẽ ngừng hẳn ngày 31/3/2027 (AWS Transform là dịch vụ kế nhiệm).",
    "result": "confirmed",
-   "checks": 1,
+   "checks": 2,
    "sources": [
     "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
    ],
    "watch": [
-    "stopped accepting new customers as of November 7, 2025"
-   ]
+    "November 7, 2025",
+    "Migration Hub stopped accepting new customers",
+    "March 31, 2027",
+    "Migration Hub and AWS Application Discovery Service retire"
+   ],
+   "note": "Re-checked 22 Dec 2026 after the weekly facts watch.",
+   "quote": "Migration Hub and AWS Application Discovery Service retire"
   },
   {
    "id": "F309",
@@ -2336,13 +2347,16 @@
    "where": "q d1-31 why1",
    "claim": "Sai: theo dõi tiến độ migration (ngừng nhận khách hàng mới từ 11/2025).",
    "result": "confirmed",
-   "checks": 1,
+   "checks": 2,
    "sources": [
     "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
    ],
    "watch": [
-    "stopped accepting new customers as of November 7, 2025"
-   ]
+    "November 7, 2025",
+    "Migration Hub stopped accepting new customers"
+   ],
+   "note": "Re-checked 22 Dec 2026 after the weekly facts watch.",
+   "quote": "Migration Hub stopped accepting new customers"
   },
   {
    "id": "F332",
@@ -3670,16 +3684,20 @@
   {
    "id": "F321",
    "where": "q d3-39 exp, q d3-40 exp, lesson 1-5 summary",
-   "claim": "Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
+   "claim": "Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới và sẽ ngừng hẳn ngày 31/3/2027 (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
    "result": "confirmed",
-   "checks": 1,
+   "checks": 2,
    "sources": [
     "https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html",
     "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
    ],
    "watch": [
-    "starting November 7, 2025"
-   ]
+    "starting November 7, 2025",
+    "March 31, 2027",
+    "Migration Hub and AWS Application Discovery Service retire"
+   ],
+   "note": "Re-checked 22 Dec 2026 after the weekly facts watch.",
+   "quote": "Application Discovery Service will stop accepting new customers starting November 7, 2025"
   },
   {
    "id": "F322",

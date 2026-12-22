@@ -459,7 +459,7 @@
       ["AWS Application Migration Service (AWS MGN)", "AWS Application Migration Service (AWS MGN)"],
     ],
     ans: [0],
-    exp: "Discovery Service dùng ở giai đoạn lập kế hoạch migration. Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
+    exp: "Discovery Service dùng ở giai đoạn lập kế hoạch migration. Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới và sẽ ngừng hẳn ngày 31/3/2027 (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
     why: [
       "Đúng: Application Discovery Service thu thập cấu hình, mức sử dụng và phụ thuộc của server tại chỗ để lập kế hoạch migration.",
       "Sai: ghi lại API calls trên AWS.",
@@ -478,7 +478,7 @@
       ["AWS Systems Manager", "AWS Systems Manager"],
     ],
     ans: [0],
-    exp: "Migration Hub là bảng theo dõi tiến độ migration. Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
+    exp: "Migration Hub là bảng theo dõi tiến độ migration. Lưu ý: từ 7/11/2025, dịch vụ này ngừng nhận khách hàng mới và sẽ ngừng hẳn ngày 31/3/2027 (AWS khuyên dùng AWS Transform), nhưng đề thi vẫn có thể hỏi theo mô tả này.",
     why: [
       "Đúng: Migration Hub gom trạng thái migration từ nhiều công cụ AWS và đối tác về một chỗ.",
       "Sai: thiết lập môi trường nhiều tài khoản.",
