@@ -7,7 +7,7 @@ A self-study website for the **AWS Certified Cloud Practitioner (CLF-C02)** exam
 👉 **Open the site:** https://dthp293.github.io/aws-clf-c02/
 
 - **39 lessons** (about 57,000 words): IT basics, the 4 exam domains, and 5 optional hands-on labs.
-- **387 practice questions**, plus a **separate pool of 199 mock-exam questions**: enough for 3 completely fresh 65-question exams that never show up in practice.
+- **389 practice questions**, plus a **separate pool of 199 mock-exam questions**: enough for 3 completely fresh 65-question exams that never show up in practice.
 - **Spaced repetition (SRS)** review, 65-question / 90-minute mock exams, and stats per task statement.
 - Works **offline** on your phone (PWA). No account needed; your progress stays on your device.
 - **Interface languages:** Tiếng Việt / English / 日本語, chosen in Settings.
