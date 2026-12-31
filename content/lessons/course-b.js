@@ -170,7 +170,7 @@
 </ul>
 <p>Ngoài ra còn có <b>resource-based policy</b>: policy gắn vào <b>chính tài nguyên</b> thay vì vào người. Ví dụ điển hình là <b>S3 bucket policy</b>: bạn ghi ngay trên bucket rằng \"tài khoản AWS của đối tác X được phép tải file lên\", không cần tạo user hay role cho đối tác.</p>
 <h4>IAM role (vai trò)</h4>
-<p>Một <b>IAM role</b> là một \"bộ quyền\" mà ai đó hoặc thứ gì đó có thể <b>đảm nhận tạm thời</b> (assume role). Role không có mật khẩu hay access key cố định. Khi đảm nhận role, AWS cấp <b>temporary credentials</b> (thông tin đăng nhập tạm thời) tự hết hạn sau một thời gian.</p>
+<p>Một <b>IAM role</b> là một \"bộ quyền\" mà ai đó hoặc thứ gì đó có thể <b>đảm nhận tạm thời</b> (assume role). Role không có mật khẩu hay access key cố định. Khi đảm nhận role, AWS cấp <b>temporary credentials</b> (thông tin đăng nhập tạm thời) tự hết hạn sau một thời gian. Dịch vụ tạo ra các thông tin đăng nhập tạm thời này là <b>AWS STS</b> (Security Token Service).</p>
 <p>Role dùng cho: dịch vụ AWS (EC2, Lambda) cần gọi dịch vụ khác; người dùng ở <b>tài khoản AWS khác</b>; nhân viên đăng nhập qua hệ thống công ty (federation, sẽ học ở bài sau).</p>
 
 <div class="box idea"><b>🧠 Hiểu đơn giản</b><p><b>User</b> giống thẻ nhân viên có ảnh và tên bạn, dùng lâu dài. <b>Group</b> giống phòng ban: cả phòng Kế toán được vào kho hồ sơ. <b>Policy</b> là danh sách cửa được mở. <b>Role</b> giống <b>thẻ khách</b> ở quầy lễ tân: ai cần thì mượn, dùng xong trả, hết giờ thẻ tự vô hiệu.</p></div>
@@ -465,6 +465,10 @@
 <div class="flow"><span>Người dùng</span><span>Shield (chống DDoS)</span><span>WAF (lọc yêu cầu web)</span><span>NACL (subnet)</span><span>Security group (máy chủ)</span></div>
 
 <div class="box trap"><b>⚠️ Bẫy hay gặp</b><p><b>Shield</b> chống <b>DDoS</b>; <b>WAF</b> chống <b>SQL injection, XSS</b> và lọc yêu cầu web. Đề hay đặt cả hai cạnh nhau. Nếu đề nói \"free, automatically enabled\" → Shield <b>Standard</b>. Nếu đề nói \"24/7 DDoS response team\" hay \"cost protection\" → Shield <b>Advanced</b>.</p></div>
+
+<h3>Tự kiểm thử bảo mật và những điều AWS cấm</h3>
+<p><b>Penetration testing</b> (kiểm thử xâm nhập) là tự tấn công thử hệ thống của mình để tìm lỗ hổng. Với các dịch vụ trong danh sách cho phép của AWS (như EC2, RDS, CloudFront, Lambda), bạn được làm trên tài nguyên của mình mà <b>không cần xin phép trước</b>. Tấn công <b>DoS/DDoS</b> thì bị cấm; muốn mô phỏng DDoS phải theo chính sách riêng của AWS.</p>
+<p><b>AWS Acceptable Use Policy</b> (chính sách sử dụng được chấp nhận) quy định những việc không được làm trên AWS, ví dụ hoạt động phi pháp, xâm phạm bảo mật hệ thống khác, gửi email hàng loạt không được yêu cầu.</p>
 
 <h3>Công cụ bảo mật bên thứ ba: AWS Marketplace</h3>
 <p>Ngoài dịch vụ của AWS, bạn có thể dùng sản phẩm của các hãng bảo mật khác (tường lửa thế hệ mới, phát hiện xâm nhập, chống virus…). <b>AWS Marketplace</b> là \"chợ\" phần mềm, nơi bạn tìm, mua và triển khai các sản phẩm này lên AWS, và <b>tiền được tính chung vào hóa đơn AWS</b>.</p>

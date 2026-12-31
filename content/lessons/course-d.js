@@ -49,6 +49,7 @@
 <ul>
 <li><b>On-demand capacity</b> (dung lượng theo nhu cầu): không cần đoán trước lượng truy cập; DynamoDB tự đáp ứng khi tải tăng vọt (ví dụ flash sale) và tính tiền theo số lượt đọc/ghi thực tế.</li>
 <li><b>Global tables</b> (bảng toàn cầu): tự nhân bản bảng sang <b>nhiều Region</b>, và <b>mọi Region đều nhận cả đọc lẫn ghi</b> (multi-active). Người dùng ở Mỹ, châu Âu, châu Á đều đọc/ghi ở Region gần mình với độ trễ thấp.</li>
+<li><b>DynamoDB Accelerator (DAX)</b>: cache trong bộ nhớ dành riêng cho DynamoDB, giảm thời gian đọc xuống cỡ <b>micro giây</b>. Chỉ cần nhận ra tên.</li>
 </ul>
 <h4>Amazon DocumentDB</h4>
 <p>Database dạng document, <b>tương thích MongoDB</b> (MongoDB là một database document mã nguồn mở rất phổ biến). Công ty đang dùng MongoDB muốn lên AWS dạng managed thì chọn DocumentDB.</p>
@@ -386,6 +387,9 @@
 <h4>Amazon SNS (Simple Notification Service)</h4>
 <p><b>SNS</b> theo mô hình <b>publish/subscribe</b> (xuất bản/đăng ký, gọi tắt pub/sub). Một bên "đăng" thông báo lên một <b>topic</b> (chủ đề), và SNS <b>đẩy</b> (push) ngay tới <b>tất cả</b> người đăng ký: email, SMS, thông báo trên điện thoại, hàm Lambda, hàng đợi SQS... Một tin, nhiều người nhận cùng lúc (gọi là <b>fan-out</b>). Mô hình hay gặp: <b>SNS → nhiều hàng đợi SQS</b>, mỗi hệ thống phía sau có hàng đợi riêng, cùng nhận một tin nhưng xử lý độc lập.</p>
 <div class="box idea"><b>🧠 Hiểu đơn giản</b><p><b>SQS</b> là thanh treo phiếu order: phiếu chờ ở đó, mỗi phiếu một đầu bếp nhận. <b>SNS</b> là cái loa phát thanh: nói một lần, ai đăng ký nghe đều nghe thấy ngay.</p></div>
+<h4>Amazon MQ</h4>
+<p><b>Amazon MQ</b> là message broker (trung gian chuyển tin) được quản lý cho <b>Apache ActiveMQ</b> và <b>RabbitMQ</b>. Hợp khi công ty đang dùng hai phần mềm này và muốn chuyển lên AWS mà không viết lại code gửi nhận tin. Ứng dụng viết mới cho AWS thì thường dùng SQS và SNS. Chỉ cần nhận ra tên.</p>
+
 <h4>Amazon EventBridge</h4>
 <p><b>EventBridge</b> là <b>event bus</b> (xe buýt sự kiện) serverless. <b>Event</b> (sự kiện) là "một điều gì đó vừa xảy ra", ví dụ "có file mới trong S3", "đơn hàng vừa thanh toán xong", hoặc sự kiện từ ứng dụng SaaS bên ngoài. Bạn đặt <b>rule</b> (quy tắc) kiểu "nếu có sự kiện loại X thì gửi tới đích Y". Ngoài ra <b>Amazon EventBridge Scheduler</b> là bộ lập lịch serverless: chạy một việc <b>theo lịch</b> (một lần hoặc định kỳ, kiểu cron), ví dụ "1 giờ sáng mỗi ngày gọi hàm Lambda dọn dữ liệu tạm", không cần dựng máy chủ nào để hẹn giờ.</p>
 <h4>AWS Step Functions</h4>

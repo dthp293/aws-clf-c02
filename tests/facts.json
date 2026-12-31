@@ -5168,6 +5168,114 @@
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
    ],
    "checks": 1
+  },
+  {
+   "id": "F645",
+   "where": "lesson 2-2, question d2-110",
+   "claim": "AWS STS tạo temporary security credentials, dùng được từ vài phút đến vài giờ rồi hết hạn.",
+   "result": "confirmed",
+   "quote": "They can be configured to last for anywhere from a few minutes to several hours",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F646",
+   "where": "lesson 3-8",
+   "claim": "DAX là cache trong bộ nhớ cho DynamoDB, độ trễ đọc cỡ micro giây.",
+   "result": "confirmed",
+   "quote": "DAX provides access to eventually consistent data from DynamoDB tables, with microsecond latency",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F647",
+   "where": "lesson 3-11",
+   "claim": "Amazon MQ là message broker được quản lý cho Apache ActiveMQ và RabbitMQ.",
+   "result": "confirmed",
+   "quote": "Amazon MQ is a managed message broker service for Apache ActiveMQ Classic and RabbitMQ",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F648",
+   "where": "lesson 3-7",
+   "claim": "EBS Snapshots Archive rẻ hơn tới 75% cho snapshot giữ từ 90 ngày.",
+   "result": "confirmed",
+   "quote": "offers up to 75 percent lower snapshot storage costs for snapshots that you plan to store for 90 days or longer",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F649",
+   "where": "lesson 3-7",
+   "claim": "EBS Snapshots Archive: khôi phục có thể mất tới 72 giờ, giữ tối thiểu 90 ngày.",
+   "result": "confirmed",
+   "quote": "It can take up to 72 hours to restore an archived snapshot from the archive tier to the standard tier",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive-considerations.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F650",
+   "where": "lesson 3-7",
+   "claim": "Recycle Bin khôi phục được EBS snapshot bị xóa nhầm.",
+   "result": "confirmed",
+   "quote": "Recycle Bin is a data recovery feature that enables you to restore accidentally deleted",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F651",
+   "where": "lesson 2-4",
+   "claim": "Khách hàng được penetration test tài nguyên của mình trên các dịch vụ cho phép mà không cần xin phép trước.",
+   "result": "confirmed",
+   "quote": "penetration tests of their AWS infrastructure without prior approval",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://aws.amazon.com/security/penetration-testing/"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F652",
+   "where": "lesson 2-4",
+   "claim": "Acceptable Use Policy cấm hoạt động phi pháp, xâm phạm bảo mật hệ thống khác, gửi email hàng loạt không được yêu cầu.",
+   "result": "confirmed",
+   "quote": "facilitate the sending of unsolicited mass email",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://aws.amazon.com/aup/"
+   ],
+   "checks": 1
+  },
+  {
+   "id": "F653",
+   "where": "lesson 3-7, question d3-184",
+   "claim": "Pilot light chưa xử lý được request nếu chưa làm thêm bước nào; warm standby nhận traffic ngay với công suất thấp.",
+   "result": "confirmed",
+   "quote": "whereas warm standby can handle traffic (at reduced capacity levels) immediately",
+   "note": "Added Dec 2026 with topics found by comparing with a course outline.",
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ],
+   "checks": 1
   }
  ]
 }
