@@ -510,6 +510,7 @@ L.course["3-7"]={title:"Disks, shared files, backup and disaster recovery",goals
 <h4>EBS snapshot</h4>
 <p>A <b>snapshot</b> is a backup of an EBS volume at a point in time, stored durably by AWS (on S3, managed by AWS). Snapshots are <b>incremental</b>: each later one saves only what changed, which saves money. From a snapshot you can create a new volume, even in a different AZ, and you can <b>copy a snapshot to another Region</b> to protect against disasters.</p>
 <p>Because a volume cannot attach across AZs, to get data from AZ A to an instance in AZ B you: <b>create a snapshot → create a new volume from the snapshot in AZ B → attach it to the instance</b>.</p>
+<p>Two features where you only need to recognize the name: <b>EBS Snapshots Archive</b> moves rarely used snapshots to a storage tier that costs up to 75% less, but you must keep them for at least 90 days and a restore can take up to 72 hours. <b>Recycle Bin</b> keeps deleted snapshots for a period you choose, so you can restore them after an accidental deletion.</p>
 
 <div class="box idea"><b>🧠 In plain terms</b>
 <p>An EBS volume is like an external hard drive: you can unplug it and plug it into another machine, and the data is still there when the machine is off. A snapshot is like taking a photo of that entire drive and putting it in a safe. <b>Instance store</b> is like the whiteboard in a meeting room: quick to write on, quick to erase, and wiped clean when the meeting ends (the instance stops).</p>
@@ -554,7 +555,14 @@ L.course["3-7"]={title:"Disks, shared files, backup and disaster recovery",goals
 <li><b>RPO</b> (Recovery Point Objective): the maximum amount of data you can accept losing, measured in time (for example, at most 1 hour of data).</li>
 <li><b>RTO</b> (Recovery Time Objective): how quickly recovery must be finished (for example, within 4 hours).</li>
 </ul>
-<p>DR strategies, from cheap and slow to expensive and fast: <b>backup and restore</b> (back up, then restore) → <b>pilot light</b> (keep a minimal core ready) → <b>warm standby</b> (a scaled-down copy always running) → <b>multi-site active/active</b> (running at full scale in multiple places at once).</p>
+<p>The four DR strategies, from cheap and slow to expensive and fast:</p>
+<ul>
+<li><b>Backup and restore</b>: keep only backups, and rebuild the system after a disaster.</li>
+<li><b>Pilot light</b> (keep a minimal core ready): data is replicated continuously, but the application servers are not running. You must turn on more resources before it can serve users.</li>
+<li><b>Warm standby</b> (a scaled-down copy always running): it can handle requests <b>immediately</b> at reduced capacity, then scale up.</li>
+<li><b>Multi-site active/active</b> (running at full scale in multiple places at once): all sites serve users, and recovery time is near zero.</li>
+</ul>
+<p>To tell the two in the middle apart: if the recovery site <b>cannot handle requests</b> until you turn something on → pilot light; if it can <b>right away</b> → warm standby.</p>
 <p><b>AWS Elastic Disaster Recovery</b> (AWS DRS) continuously <b>replicates</b> servers (on premises, on another cloud, or EC2 in another Region) to AWS in a cost-effective form. When an incident happens, you launch the replicated machines on AWS within minutes, minimizing downtime and data loss.</p>
 
 <div class="box example"><b>🍰 Example: BanhNgon Bakery</b>

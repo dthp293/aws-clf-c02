@@ -119,7 +119,7 @@ L.course["2-2"]={title:"IAM: users, groups, roles, policies, and least privilege
 </ul>
 <p>There are also <b>resource-based policies</b>: policies attached to <b>the resource itself</b> instead of to a person. The classic example is an <b>S3 bucket policy</b>: you state right on the bucket that "partner X's AWS account may upload files", with no need to create a user or role for the partner.</p>
 <h4>IAM role</h4>
-<p>An <b>IAM role</b> is a "set of permissions" that someone or something can <b>take on temporarily</b> (assume the role). A role has no fixed password or access key. When the role is assumed, AWS issues <b>temporary credentials</b> that expire on their own after a while.</p>
+<p>An <b>IAM role</b> is a "set of permissions" that someone or something can <b>take on temporarily</b> (assume the role). A role has no fixed password or access key. When the role is assumed, AWS issues <b>temporary credentials</b> that expire on their own after a while. The service that creates these temporary credentials is <b>AWS STS</b> (Security Token Service).</p>
 <p>Roles are used for: AWS services (EC2, Lambda) that need to call other services; users in <b>another AWS account</b>; employees who sign in through the company's system (federation, covered in the next lesson).</p>
 
 <div class="box idea"><b>🧠 In plain terms</b><p>A <b>user</b> is like an employee badge with your photo and name, used long term. A <b>group</b> is like a department: the whole Accounting department can enter the records room. A <b>policy</b> is the list of doors that may be opened. A <b>role</b> is like a <b>visitor badge</b> at the front desk: whoever needs it borrows it, returns it when done, and the badge deactivates itself when time is up.</p></div>
@@ -327,6 +327,10 @@ L.course["2-4"]={title:"Protecting networks and applications: Security Groups, N
 <div class="flow"><span>User</span><span>Shield (DDoS protection)</span><span>WAF (filters web requests)</span><span>NACL (subnet)</span><span>Security group (server)</span></div>
 
 <div class="box trap"><b>⚠️ Common trap</b><p><b>Shield</b> defends against <b>DDoS</b>; <b>WAF</b> defends against <b>SQL injection and XSS</b> and filters web requests. The exam likes to put the two side by side. If the question says "free, automatically enabled" → Shield <b>Standard</b>. If the question says "24/7 DDoS response team" or "cost protection" → Shield <b>Advanced</b>.</p></div>
+
+<h3>Testing your own security, and what AWS forbids</h3>
+<p><b>Penetration testing</b> means attacking your own system on purpose to find its weaknesses. For the services on AWS's permitted list (such as EC2, RDS, CloudFront, and Lambda), you may do this on your own resources <b>without prior approval</b>. <b>DoS/DDoS</b> attacks are prohibited; to simulate a DDoS attack, you must follow a separate AWS policy.</p>
+<p>The <b>AWS Acceptable Use Policy</b> states what you must not do on AWS, such as illegal activity, violating the security of other systems, or sending unsolicited mass email.</p>
 
 <h3>Third-party security tools: AWS Marketplace</h3>
 <p>Besides AWS's own services, you can use products from other security vendors (next-generation firewalls, intrusion detection, antivirus…). <b>AWS Marketplace</b> is a software "marketplace" where you find, buy, and deploy these products on AWS, and <b>the cost is added to your AWS bill</b>.</p>
