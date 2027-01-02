@@ -550,6 +550,7 @@
 <p>Một <b>vulnerability</b> (lỗ hổng) là điểm yếu trong phần mềm mà kẻ xấu có thể lợi dụng. Các lỗ hổng được công bố công khai mỗi ngày.</p>
 <p><b>Amazon Inspector</b> <b>tự động và liên tục quét</b> các <b>EC2 instance</b>, <b>container image</b> trong Amazon ECR và <b>Lambda function</b> để tìm lỗ hổng phần mềm đã biết (CVE, kể cả trong thư viện mã nguồn mở mà code dùng) và việc vô tình mở mạng ra ngoài (unintended network exposure). Khi có lỗ hổng mới được công bố, Inspector tự quét lại, nên bạn nhanh chóng biết hàm Lambda hay image nào bị ảnh hưởng. Nó chấm mức độ nghiêm trọng để bạn biết cái nào cần vá trước.</p>
 <p><i>Cập nhật: từ 6/2025 Inspector có thêm <b>code security</b>: quét kho mã nguồn (ví dụ GitHub, GitLab) để tìm lỗi trong code tự viết (SAST), lỗ hổng trong thư viện phụ thuộc (SCA) và cấu hình sai trong mẫu hạ tầng dạng code (IaC).</i></p>
+<div class="box trap"><b>⚠️ Bẫy hay gặp</b><p><b>Inspector chỉ tìm và báo lỗ hổng, không cài bản vá.</b> Muốn vá hệ điều hành cho hàng loạt máy chủ <b>theo lịch</b>, không phải đăng nhập từng máy, dùng <b>Patch Manager</b>, một công cụ trong <b>AWS Systems Manager</b> (học kỹ hơn ở bài 3-14). Inspector giống bác sĩ khám và báo bệnh, Patch Manager là người phát thuốc cho cả đội máy. Hỏi \"find vulnerabilities\" → Inspector. Hỏi \"apply patches\" → Patch Manager.</p></div>
 
 <h3>Amazon Macie: tìm dữ liệu nhạy cảm</h3>
 <p><b>PII</b> (Personally Identifiable Information, thông tin định danh cá nhân) là dữ liệu có thể xác định một người: họ tên kèm địa chỉ, số điện thoại, số thẻ ngân hàng…</p>
@@ -591,13 +592,14 @@
 <li>\"Recommendations: open security group ports, root MFA, S3 bucket permissions\" (kể cả với Basic Support, không thêm phí) → <b>AWS Trusted Advisor</b></li>
 <li>\"Alert when S3 objects are read from malicious IPs / credentials misused to pull data\" → <b>GuardDuty S3 Protection</b>; \"which buckets contain credit card or passport numbers\" → <b>Macie</b></li>
 <li>\"Find Lambda functions and ECR images with a vulnerable library, continuously\" → <b>Amazon Inspector</b></li>
+<li>\"Apply missing OS patches across many EC2 instances on a schedule, without logging in to each one\" → <b>AWS Systems Manager Patch Manager</b></li>
 <li>\"Compare accounts against CIS Benchmark + one place for GuardDuty/Inspector/Macie findings\" → <b>AWS Security Hub</b></li>
 <li>\"Check configuration against CIS / AWS Foundational Security Best Practices (FSBP)\" → nếu đáp án có <b>AWS Security Hub CSPM</b> thì chọn nó; nếu không thì chọn <b>AWS Security Hub</b></li>
 </ul></div>
 `,
     summary: [
       "GuardDuty: phát hiện mối đe dọa bằng ML từ CloudTrail, VPC Flow Logs, DNS logs, không cần agent; S3 Protection phát hiện truy cập S3 đáng ngờ (khác Macie là tìm dữ liệu nhạy cảm).",
-      "Inspector: tự động quét lỗ hổng phần mềm trên EC2, container image, Lambda (và từ 2025 cả kho mã nguồn).",
+      "Inspector: tự động quét lỗ hổng phần mềm trên EC2, container image, Lambda (và từ 2025 cả kho mã nguồn). Inspector chỉ báo lỗ hổng; cài bản vá hàng loạt theo lịch là việc của Systems Manager Patch Manager.",
       "Macie: tìm dữ liệu nhạy cảm (PII) trong S3.",
       "Detective: điều tra, tìm nguyên nhân gốc của sự cố bảo mật.",
       "Security Hub: gom cảnh báo từ nhiều dịch vụ và nhiều tài khoản, chấm điểm theo tiêu chuẩn bảo mật.",
@@ -615,6 +617,7 @@
       ["VPC Flow Logs", "nhật ký lưu lượng mạng trong VPC"],
       ["Amazon GuardDuty", "dịch vụ phát hiện mối đe dọa"],
       ["Amazon Inspector", "dịch vụ quét lỗ hổng"],
+      ["AWS Systems Manager Patch Manager", "công cụ cài bản vá hàng loạt theo lịch"],
       ["Amazon Macie", "dịch vụ tìm dữ liệu nhạy cảm trong S3"],
       ["Amazon Detective", "dịch vụ điều tra sự cố bảo mật"],
       ["AWS Security Hub", "trung tâm tổng hợp cảnh báo bảo mật"],
