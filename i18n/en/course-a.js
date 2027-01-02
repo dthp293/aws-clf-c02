@@ -233,6 +233,16 @@ L.course["1-1"]={title:"What is cloud computing: IaaS, PaaS, SaaS, and deploymen
 </ul>
 <div class="box idea"><b>🧠 In plain terms</b><p>It is like electricity: you do not build a power plant, you just plug in and the power is there, and at the end of the month you pay for the amount you used.</p></div>
 
+<h3>Five characteristics of the cloud</h3>
+<p>By the definition of NIST (the US standards institute), a service counts as cloud when it has all five of these characteristics:</p>
+<ul>
+<li><b>On-demand self-service</b>: you create resources yourself, without waiting for the provider's staff.</li>
+<li><b>Broad network access</b>: you use the service over the network from many kinds of devices.</li>
+<li><b>Resource pooling</b>: many customers share the same physical infrastructure, while their data stays separate.</li>
+<li><b>Rapid elasticity</b>: resources grow and shrink quickly with demand.</li>
+<li><b>Measured service</b>: usage is measured, so you pay for exactly what you used.</li>
+</ul>
+
 <h3>Three service models: IaaS, PaaS, SaaS</h3>
 <p>The cloud comes in several "levels of service". The higher you go, the more the provider takes care of and the less you do. Think about eating pizza:</p>
 <ul>

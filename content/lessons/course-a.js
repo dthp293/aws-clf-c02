@@ -384,6 +384,16 @@
 </ul>
 <div class="box idea"><b>🧠 Hiểu đơn giản</b><p>Giống tiền điện: bạn không xây nhà máy điện, chỉ cắm phích là có điện, cuối tháng trả theo số điện đã dùng.</p></div>
 
+<h3>Năm đặc điểm của cloud</h3>
+<p>Theo định nghĩa của NIST (viện tiêu chuẩn của Mỹ), một dịch vụ được gọi là cloud khi có đủ năm đặc điểm:</p>
+<ul>
+<li><b>On-demand self-service</b> (tự phục vụ theo yêu cầu): tự tạo tài nguyên, không cần chờ người của nhà cung cấp.</li>
+<li><b>Broad network access</b> (truy cập rộng qua mạng): dùng được qua mạng từ nhiều loại thiết bị.</li>
+<li><b>Resource pooling</b> (gộp tài nguyên): nhiều khách hàng dùng chung hạ tầng vật lý, dữ liệu vẫn tách biệt.</li>
+<li><b>Rapid elasticity</b> (co giãn nhanh): tăng giảm tài nguyên nhanh theo nhu cầu.</li>
+<li><b>Measured service</b> (đo lường mức dùng): mức dùng được đo, nên trả tiền đúng phần đã dùng.</li>
+</ul>
+
 <h3>Ba mô hình dịch vụ: IaaS, PaaS, SaaS</h3>
 <p>Cloud có nhiều "mức độ dịch vụ". Càng lên cao, nhà cung cấp lo càng nhiều, bạn lo càng ít. Hãy nghĩ về chuyện ăn pizza:</p>
 <ul>

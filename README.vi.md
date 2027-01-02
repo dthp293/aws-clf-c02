@@ -7,7 +7,7 @@ Website tự học cá nhân để ôn thi **AWS Certified Cloud Practitioner (C
 👉 **Mở website:** https://dthp293.github.io/aws-clf-c02/
 
 - 39 bài học (khoảng 57.000 từ): nền tảng IT → 4 domain của đề thi → 5 bài thực hành
-- 387 câu luyện tập + 199 câu **kho đề thi thử riêng** (đủ cho 3 đề 65 câu hoàn toàn mới, không lẫn vào phần luyện tập)
+- 389 câu luyện tập + 199 câu **kho đề thi thử riêng** (đủ cho 3 đề 65 câu hoàn toàn mới, không lẫn vào phần luyện tập)
 - Ôn tập theo **lặp lại ngắt quãng (SRS)**, thi thử 65 câu / 90 phút, thống kê theo task statement
 - Chạy **offline** trên điện thoại (PWA), không cần tài khoản, dữ liệu lưu ngay trên máy
 - Giao diện **Tiếng Việt / English / 日本語** (chọn trong Cài đặt)

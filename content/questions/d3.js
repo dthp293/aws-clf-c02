@@ -3074,4 +3074,23 @@
       "Sai: edge location dùng để cache nội dung và DNS, không chạy được EC2 hay database làm site dự phòng.",
     ],
   },
+  {
+    id: "d3-184", d: 3, lvl: 2,
+    en: "A company prepares a second AWS Region for disaster recovery. Data is replicated there continuously, and a smaller copy of the full application is always running, so that Region can handle some requests immediately if the primary Region fails. Which disaster recovery strategy is this?",
+    vi: "Công ty chuẩn bị Region thứ hai cho disaster recovery. Dữ liệu được sao chép liên tục sang đó, và một bản thu nhỏ của toàn bộ ứng dụng luôn chạy, nên Region đó xử lý được ngay một phần request nếu Region chính gặp sự cố. Đây là chiến lược disaster recovery nào?",
+    opts: [
+      ["Warm standby", "Dự phòng ấm (warm standby)"],
+      ["Pilot light", "Mồi lửa sẵn (pilot light)"],
+      ["Backup and restore", "Sao lưu và khôi phục (backup and restore)"],
+      ["Multi-site active/active", "Nhiều site cùng hoạt động (multi-site active/active)"],
+    ],
+    ans: [0],
+    exp: "Warm standby luôn chạy một bản thu nhỏ nhưng đầy đủ chức năng, nên nhận được request ngay với công suất thấp rồi tăng dần. Pilot light chỉ giữ phần cốt lõi (thường là dữ liệu), phải bật thêm máy chủ ứng dụng thì mới phục vụ được.",
+    why: [
+      "Đúng: bản thu nhỏ luôn chạy và nhận request được ngay là đặc điểm của warm standby.",
+      "Sai: với pilot light, máy chủ ứng dụng chưa chạy nên chưa nhận được request nếu chưa bật thêm.",
+      "Sai: backup and restore chỉ giữ bản sao lưu, có sự cố mới dựng lại hệ thống.",
+      "Sai: với active/active, các Region cùng phục vụ người dùng ngay từ đầu, không chỉ khi Region chính gặp sự cố.",
+    ],
+  },
 ]);

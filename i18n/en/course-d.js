@@ -38,6 +38,7 @@ L.course["3-8"]={title:"Databases on AWS",goals:["Understand what a database is 
 <ul>
 <li><b>On-demand capacity</b>: no need to predict traffic in advance; DynamoDB keeps up by itself when load spikes (a flash sale, for example) and charges for the reads and writes you actually make.</li>
 <li><b>Global tables</b>: automatically replicate a table to <b>multiple Regions</b>, and <b>every Region accepts both reads and writes</b> (multi-active). Users in the US, Europe, and Asia all read and write in the Region nearest to them with low latency.</li>
+<li><b>DynamoDB Accelerator (DAX)</b>: an in-memory cache built for DynamoDB that cuts read times to <b>microseconds</b>. You only need to recognize the name.</li>
 </ul>
 <h4>Amazon DocumentDB</h4>
 <p>A document database that is <b>MongoDB-compatible</b> (MongoDB is a very popular open-source document database). A company already using MongoDB that wants a managed version on AWS chooses DocumentDB.</p>
@@ -256,6 +257,9 @@ L.course["3-11"]={title:"Application integration and other service groups",goals
 <h4>Amazon SNS (Simple Notification Service)</h4>
 <p><b>SNS</b> follows the <b>publish/subscribe</b> model (pub/sub for short). One side "publishes" a notification to a <b>topic</b>, and SNS immediately <b>pushes</b> it to <b>all</b> subscribers: email, SMS, mobile push notifications, Lambda functions, SQS queues... One message, many receivers at the same time (this is called <b>fan-out</b>). A common pattern: <b>SNS → several SQS queues</b>, where each downstream system has its own queue, receives the same message, but processes it independently.</p>
 <div class="box idea"><b>🧠 In plain terms</b><p><b>SQS</b> is the order ticket rail: tickets wait there, and each ticket is picked up by one chef. <b>SNS</b> is the loudspeaker: say it once, and everyone who signed up to listen hears it right away.</p></div>
+<h4>Amazon MQ</h4>
+<p><b>Amazon MQ</b> is a managed message broker for <b>Apache ActiveMQ</b> and <b>RabbitMQ</b>. It fits when a company already uses one of these two and wants to move to AWS without rewriting its messaging code. New applications built for AWS usually use SQS and SNS. You only need to recognize the name.</p>
+
 <h4>Amazon EventBridge</h4>
 <p><b>EventBridge</b> is a serverless <b>event bus</b> (a central channel that carries events). An <b>event</b> is "something that just happened", for example "a new file arrived in S3", "an order was just paid", or an event from an outside SaaS application. You set up a <b>rule</b> such as "if an event of type X arrives, send it to target Y". In addition, <b>Amazon EventBridge Scheduler</b> is a serverless scheduler: it runs a task <b>on a schedule</b> (once or recurring, cron-style), for example "call a Lambda function at 1 a.m. every day to clean up temporary data", with no server to set up just to keep time.</p>
 <h4>AWS Step Functions</h4>

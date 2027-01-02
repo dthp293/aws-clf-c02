@@ -1859,4 +1859,23 @@
       "Sai: Artifact cung cấp báo cáo tuân thủ.",
     ],
   },
+  {
+    id: "d2-110", d: 2, lvl: 1,
+    en: "A company wants to give trusted users credentials that expire after a limited time, instead of long-term access keys. Which AWS service creates these temporary security credentials?",
+    vi: "Công ty muốn cấp cho người dùng tin cậy thông tin đăng nhập tự hết hạn sau một thời gian, thay vì access key dài hạn. Dịch vụ AWS nào tạo ra các temporary security credentials này?",
+    opts: [
+      ["AWS Security Token Service (AWS STS)", "AWS Security Token Service (AWS STS)"],
+      ["AWS Secrets Manager", "AWS Secrets Manager"],
+      ["AWS Key Management Service (AWS KMS)", "AWS Key Management Service (AWS KMS)"],
+      ["AWS Certificate Manager (ACM)", "AWS Certificate Manager (ACM)"],
+    ],
+    ans: [0],
+    exp: "AWS STS tạo temporary security credentials: thông tin đăng nhập ngắn hạn, dùng được từ vài phút đến vài giờ rồi tự hết hạn. Khi một user hay dịch vụ đảm nhận IAM role, STS là dịch vụ cấp thông tin đăng nhập phía sau.",
+    why: [
+      "Đúng: STS là dịch vụ cấp thông tin đăng nhập tạm thời, tự hết hạn.",
+      "Sai: Secrets Manager lưu và xoay vòng secret như mật khẩu database, không phải dịch vụ cấp thông tin đăng nhập tạm thời của IAM.",
+      "Sai: KMS tạo và quản lý khóa mã hóa dữ liệu, không cấp thông tin đăng nhập.",
+      "Sai: ACM cấp và quản lý chứng chỉ SSL/TLS cho website, không cấp thông tin đăng nhập.",
+    ],
+  },
 ]);

@@ -772,6 +772,7 @@
 <h4>EBS snapshot</h4>
 <p><b>Snapshot</b> (ảnh chụp nhanh) là bản sao lưu của một EBS volume tại một thời điểm, được AWS lưu bền vững (trên S3, do AWS quản lý). Snapshot là <b>incremental</b> (tăng dần): lần sau chỉ lưu phần thay đổi, tiết kiệm chi phí. Từ snapshot, bạn tạo lại volume mới, kể cả ở AZ khác, và có thể <b>sao chép snapshot sang Region khác</b> để phòng thảm họa.</p>
 <p>Vì volume không gắn được sang AZ khác, muốn đưa dữ liệu từ AZ A sang instance ở AZ B thì: <b>tạo snapshot → tạo volume mới từ snapshot ở AZ B → gắn vào instance</b>.</p>
+<p>Hai tính năng chỉ cần nhận ra tên: <b>EBS Snapshots Archive</b> chuyển snapshot ít dùng sang tầng lưu trữ rẻ hơn tới 75%, đổi lại phải giữ tối thiểu 90 ngày và khôi phục có thể mất tới 72 giờ. <b>Recycle Bin</b> (thùng rác) giữ lại snapshot bị xóa trong khoảng thời gian bạn đặt, để khôi phục nếu lỡ xóa nhầm.</p>
 
 <div class="box idea"><b>🧠 Hiểu đơn giản</b>
 <p>EBS volume giống một chiếc ổ cứng gắn ngoài: rút ra cắm sang máy khác được, tắt máy dữ liệu vẫn còn. Snapshot giống việc chụp ảnh toàn bộ ổ cứng đó và cất vào két sắt. <b>Instance store</b> thì giống bảng trắng trong phòng họp: viết nhanh, xóa nhanh, hết buổi họp (stop instance) là bị lau sạch.</p>
@@ -816,7 +817,14 @@
 <li><b>RPO</b> (Recovery Point Objective): chấp nhận mất tối đa bao nhiêu dữ liệu, tính bằng thời gian (ví dụ mất tối đa 1 giờ dữ liệu).</li>
 <li><b>RTO</b> (Recovery Time Objective): phải khôi phục xong trong bao lâu (ví dụ trong 4 giờ).</li>
 </ul>
-<p>Các chiến lược DR từ rẻ, chậm đến đắt, nhanh: <b>backup and restore</b> (sao lưu rồi khôi phục) → <b>pilot light</b> (giữ sẵn phần cốt lõi tối thiểu) → <b>warm standby</b> (một bản thu nhỏ luôn chạy) → <b>multi-site active/active</b> (chạy đầy đủ ở nhiều nơi cùng lúc).</p>
+<p>Bốn chiến lược DR, từ rẻ và chậm đến đắt và nhanh:</p>
+<ul>
+<li><b>Backup and restore</b> (sao lưu rồi khôi phục): chỉ giữ bản sao lưu, có sự cố mới dựng lại hệ thống.</li>
+<li><b>Pilot light</b> (giữ sẵn phần cốt lõi tối thiểu): dữ liệu được sao chép liên tục, nhưng máy chủ ứng dụng chưa chạy. Phải bật thêm thì mới phục vụ được.</li>
+<li><b>Warm standby</b> (một bản thu nhỏ luôn chạy): nhận được request <b>ngay</b> với công suất thấp, rồi tăng dần lên.</li>
+<li><b>Multi-site active/active</b> (chạy đầy đủ ở nhiều nơi cùng lúc): các nơi cùng phục vụ người dùng, thời gian khôi phục gần bằng 0.</li>
+</ul>
+<p>Cách phân biệt hai cái ở giữa: site dự phòng <b>chưa nhận được request</b> nếu chưa bật thêm gì → pilot light; <b>nhận được ngay</b> → warm standby.</p>
 <p><b>AWS Elastic Disaster Recovery</b> (AWS DRS) liên tục <b>sao chép</b> máy chủ (tại chỗ hoặc trên cloud khác, hoặc EC2 ở Region khác) sang AWS ở dạng tiết kiệm chi phí. Khi có sự cố, bạn khởi chạy các máy đã sao chép trên AWS trong vài phút, giảm tối đa thời gian gián đoạn và lượng dữ liệu mất.</p>
 
 <div class="box example"><b>🍰 Ví dụ: BánhNgon</b>
